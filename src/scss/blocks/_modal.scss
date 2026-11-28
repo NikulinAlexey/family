@@ -1,50 +1,101 @@
 @use 'variables' as *;
 
-// Общие стили модальных окон (оверлей, карточка, шапка).
+// Модальное окно — БЭМ-блок на нативном <dialog> (showModal, см. shared/ui/Modal.jsx).
+// Структура (слоты):
+//   .modal             — сам диалог: открыт, пока смонтирован (закрыт — display:none из UA);
+//     __card           — карточка: белая подложка контента;
+//     __head           — слот шапки: заголовок + кнопка закрытия;
+//     __title          — заголовок окна;
+//     __close          — кнопка закрытия (общий Button, isSquare variant ghost);
+//     __body           — слот контента: внутри — самостоятельные БЭМ-блоки подприложений,
+//                        их стили живут в их файлах (chain, periodic, history, ...);
+//     __footer         — слот футера с кнопками: мобилка — колонкой, с sm — ряд справа;
+//   ::backdrop         — затемнение с размытием (нативный pseudo-элемент диалога).
+// Модификаторы: modal--history / modal--periodic — точки расширения подприложений,
+// modal__footer--divider — разделительная линия над кнопками.
+// Брейкпоинты (mobile-first) пишутся прямо в элементе, а не общим include в конце файла.
 
 .modal {
+  // Ресет UA-свойств dialog. display здесь НЕ задаём: в закрытом состоянии
+  // его даёт UA (dialog:not([open]) { display: none }).
+  padding: 0;
+  border: 0;
+  margin: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: inherit;
+}
+
+.modal[open] {
+  // inset: 0 при width/height auto → контейнер растягивается на весь вьюпорт.
   position: fixed;
   inset: 0;
-  background: var(--overlay-modal);
   display: flex;
-  align-items: center;
   justify-content: center;
-  padding: var(--spacing-16);
-  backdrop-filter: blur(4px);
-  z-index: 1000;
-  opacity: 0;
-  visibility: hidden;
-  transition: all .3s ease;
-}
-
-.modal.show {
-  opacity: 1;
-  visibility: visible;
-}
-
-.card {
-  background: var(--color-surface-card);
-  width: min(500px, 100%);
-  max-height: 90vh;
   overflow: auto;
-  border-radius: var(--radius-2xl);
-  // База (мобильные): компактные отступы, десктоп — в @include sm ниже.
-  padding: var(--spacing-20);
-  box-shadow: var(--shadow-lg);
+  padding: var(--spacing-16);
+  // Диалог и так в top-layer (выше всего); на случай открытия без showModal().
+  z-index: 1000;
+  backdrop-filter: blur(4px);
 }
 
-.head {
+// Затемнение вокруг карточки — нативный pseudo-элемент модального диалога.
+.modal::backdrop {
+  background: var(--overlay-modal);
+}
+
+.modal__card {
+  width: min(500px, 100%);
+  margin: auto;
+  background: var(--color-surface-card);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+  // База (мобильные): компактные отступы.
+  padding: var(--spacing-20);
+
+  @include sm {
+    padding: var(--spacing-24);
+  }
+}
+
+.modal__head {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--spacing-12);
   margin-bottom: var(--spacing-20);
 }
 
-// Крестик закрытия — общий Button (isSquare, variant ghost), см. blocks/button.
+.modal__title {
+  min-width: 0;
+}
 
-// Десктоп (>=648px): база мобильная (mobile-first).
-@include sm {
-  .card {
-    padding: var(--spacing-24);
+// Кнопка закрытия — общий Button (isSquare, variant ghost), см. blocks/button.
+
+// Слот контента: контент задаётся children — блоками подприложений, этот блок
+// их стилизует только через свои элементы/модификаторы.
+
+.modal__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-12);
+  margin-top: var(--spacing-24);
+
+  // С широким экраном кнопки выстраиваются в ряд справа (2 и больше).
+  @include sm {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
   }
+}
+
+// Модификатор футера: разделительная линия сверху (например, «Очистить историю»).
+.modal__footer--divider {
+  margin-top: var(--spacing-20);
+  padding-top: var(--spacing-16);
+  border-top: 1px solid var(--color-border-subtle);
 }

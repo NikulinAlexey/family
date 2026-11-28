@@ -1,5 +1,7 @@
 @use '../../../scss/blocks/variables' as *;
 
+/* Блок «Периодические» — контент модального окна (children слота modal__body). */
+
 .periodic-item {
   padding: var(--spacing-12) 0;
   border-bottom: 1px solid var(--color-border-subtle);
@@ -21,6 +23,10 @@
   font-weight: var(--card-title-font-weight);
   color: var(--color-text-primary);
   line-height: var(--card-title-line-height);
+
+  @include md {
+    font-size: var(--card-title-font-size-desktop);
+  }
 }
 
 /* Кнопка удаления — общий Button (isSquare, size sm, variant danger-ghost),
@@ -36,6 +42,10 @@
   border-radius: var(--radius-full);
   padding: var(--spacing-4) var(--spacing-8);
   margin-top: var(--spacing-8);
+
+  @include md {
+    font-size: var(--tag-font-size-desktop);
+  }
 }
 
 .periodic-dates {
@@ -56,6 +66,10 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-8);
+
+  @include md {
+    font-size: var(--caption-font-size-desktop);
+  }
 }
 
 .periodic-dates li:last-child {
@@ -70,41 +84,32 @@
   background: var(--color-surface-page);
   border-radius: var(--radius-sm);
   padding: var(--spacing-8) var(--spacing-12);
-}
 
-/* --- Окно «Периодические» --- */
-.modal--periodic .head h2 {
-  font-size: inherit;
-  letter-spacing: normal;
-}
-
-// Десктоп: база мобильная (mobile-first).
-@include md {
-  .periodic-title {
-    font-size: var(--card-title-font-size-desktop);
-  }
-
-  .periodic-info {
-    font-size: var(--tag-font-size-desktop);
-  }
-
-  .periodic-dates li,
-  .periodic-empty {
+  @include md {
     font-size: var(--caption-font-size-desktop);
   }
 }
 
-.modal--periodic .periodic-list {
+/* --- Окно «Периодические» --- */
+
+/* Заголовок этого окна — не крупный h2, а обычный текст карточки. */
+.modal--periodic .modal__title {
+  font-size: inherit;
+  letter-spacing: normal;
+}
+
+/* Прокручиваемая область списка внутри карточки. */
+.periodic-list {
   max-height: 62vh;
   overflow: auto;
   padding-right: var(--spacing-4);
 }
 
-.modal--periodic .periodic-list::-webkit-scrollbar {
+.periodic-list::-webkit-scrollbar {
   width: 6px;
 }
 
-.modal--periodic .periodic-list::-webkit-scrollbar-thumb {
+.periodic-list::-webkit-scrollbar-thumb {
   background: var(--color-scrollbar);
   border-radius: var(--radius-sm);
 }

@@ -1,0 +1,202 @@
+@use '../../scss/blocks/variables' as *;
+
+.dates {
+  padding-bottom: var(--spacing-48);
+}
+
+.dates-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-20);
+  padding: var(--spacing-24);
+  border-radius: var(--radius-xl);
+  background: var(--gradient-event);
+  color: var(--color-text-on-accent);
+
+  h2 {
+    margin-top: var(--spacing-4);
+    color: var(--color-text-on-accent);
+    font-size: var(--hero-title-font-size);
+    text-transform: uppercase;
+  }
+
+  p {
+    color: var(--color-text-on-accent);
+    font-size: var(--label-font-size-mobile);
+  }
+}
+
+.dates-next__label {
+  font-size: var(--label-font-size-mobile);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+
+.countdown-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 112px;
+  height: 112px;
+  border: 2px solid var(--color-border-on-accent);
+  border-radius: var(--radius-circle);
+  background: var(--color-surface-card);
+  color: var(--color-text-heading);
+  transform: rotate(3deg);
+
+  strong {
+    font-family: var(--font-display);
+    font-size: var(--display-value-font-size);
+    line-height: var(--title-line-height);
+  }
+
+  span {
+    font-size: var(--label-font-size-mobile);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+  }
+}
+
+.dates__grid {
+  display: grid;
+  gap: var(--spacing-16);
+  margin-top: var(--spacing-24);
+
+  @include md {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include xl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: var(--spacing-20);
+  border: 1px solid var(--color-border-subtle);
+  border-top: var(--spacing-8) solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-card);
+  color: var(--color-text-primary);
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+
+  &:hover {
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-md);
+    transform: translateY(calc(var(--spacing-4) * -1));
+  }
+}
+
+.event-card--wedding {
+  border-top-color: var(--color-secondary-accent);
+}
+
+.event-card--other {
+  border-top-color: var(--color-text-heading);
+}
+
+.event-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--color-accent);
+}
+
+.event-card__type {
+  font-size: var(--tag-font-size-mobile);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.event-card__title {
+  margin-top: var(--spacing-16);
+  font-family: var(--font-display);
+  font-size: var(--hero-title-font-size);
+  line-height: var(--title-line-height);
+  letter-spacing: var(--display-letter-spacing);
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.event-card__date {
+  margin-top: var(--spacing-8);
+  color: var(--color-text-secondary);
+  font-size: var(--label-font-size-mobile);
+}
+
+.event-card__countdown {
+  margin-top: var(--spacing-16);
+  padding: var(--spacing-4) var(--spacing-12);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-accent-soft);
+  color: var(--color-accent);
+  font-size: var(--label-font-size-mobile);
+  font-weight: var(--font-weight-bold);
+}
+
+.event-card__notes {
+  margin-top: var(--spacing-12);
+  color: var(--color-text-secondary);
+}
+
+.event-card__edit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin-top: auto;
+  padding-top: var(--spacing-20);
+  color: var(--color-text-label);
+  font-size: var(--label-font-size-mobile);
+  font-weight: var(--font-weight-bold);
+}
+
+.dates-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-12);
+  padding: var(--spacing-48) var(--spacing-24);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-card);
+  text-align: center;
+
+  > .icon {
+    color: var(--color-secondary-accent);
+  }
+
+  p {
+    max-width: 460px;
+    color: var(--color-text-secondary);
+  }
+
+  .btn {
+    margin-top: var(--spacing-8);
+  }
+}
+
+.event-form__row {
+  display: grid;
+  gap: 0 var(--spacing-12);
+
+  @include sm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.form-hint {
+  margin-top: var(--spacing-12);
+  color: var(--color-text-subtle);
+  font-size: var(--caption-font-size-mobile);
+}

@@ -1,18 +1,5 @@
 @use '../../../scss/blocks/variables' as *;
 
-/* --- Кнопка добавления ---
-   Это общий Button (wide, size lg, variant primary), см. scss/blocks/_button.scss.
-   Здесь только раскладка футера с кнопкой. */
-
-/* Футер с кнопкой: прижат к низу экрана, список скроллится выше */
-.add-bar {
-  flex-shrink: 0;
-  padding-top: var(--spacing-16);
-  padding-bottom: calc(var(--spacing-16) + env(safe-area-inset-bottom));
-  background: var(--color-surface-page);
-  box-shadow: var(--shadow-top);
-}
-
 /* --- Задания --- */
 .task {
   position: relative;
@@ -52,6 +39,8 @@
 }
 
 .task-text {
+  background: transparent;
+  text-align: left;
   font-size: var(--text-font-size-mobile);
   line-height: var(--text-line-height);
   flex: 1;
@@ -59,6 +48,10 @@
   color: var(--color-text-primary);
   min-width: 0;
   padding-right: var(--spacing-8);
+
+  @include md {
+    font-size: var(--text-font-size-desktop);
+  }
 }
 
 /* Значок повтора всегда прижат вправо (SVG-иконка по центру ячейки) */
@@ -141,11 +134,4 @@
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   animation: completion-outline 4s linear forwards;
-}
-
-// Десктоп: база мобильная (mobile-first).
-@include md {
-  .task-text {
-    font-size: var(--text-font-size-desktop);
-  }
 }

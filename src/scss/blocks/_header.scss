@@ -2,39 +2,57 @@
 
 .header {
   width: 100%;
-  // База (мобильные): компактные отступы, десктоп задаётся в @include md.
   padding: var(--spacing-20) 0;
+
+  @include md {
+    padding: var(--spacing-32) 0 var(--spacing-24);
+  }
 }
 
 .header__container {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--spacing-12);
 }
 
-// Заголовок растягивается между бургером слева и действиями справа.
 .header__title {
   flex: 1;
   min-width: 0;
+
+  h1 {
+    overflow-wrap: anywhere;
+    text-transform: uppercase;
+  }
+
+  p {
+    max-width: 620px;
+    margin-top: var(--spacing-4);
+    color: var(--color-text-secondary);
+    font-size: var(--label-font-size-mobile);
+    line-height: var(--body-line-height);
+  }
 }
 
-// Бургер сайдбара — общий Button (isSquare, variant ghost), см. blocks/button.
-.header__sidebar-toggle {
-  flex: 0 0 auto;
+.header__eyebrow {
+  display: block;
+  margin-bottom: var(--spacing-4);
+  color: var(--color-accent);
+  font-size: var(--tag-font-size-mobile);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: .06em;
+  text-transform: uppercase;
 }
 
-// Зона действий справа в шапке раздела (например, кнопки «История»).
 .header__actions {
   display: flex;
+  flex: 1 0 100%;
   flex-wrap: wrap;
-  gap: var(--spacing-12);
-}
+  justify-content: flex-end;
+  gap: var(--spacing-8);
 
-// Кнопки шапки — общий Button (blocks/button), здесь только отступы.
-
-@include md {
-  .header {
-    padding: var(--spacing-44) 0 var(--spacing-24);
+  @include md {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
   }
 }

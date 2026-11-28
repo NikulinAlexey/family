@@ -1,0 +1,401 @@
+@use '../../scss/blocks/variables' as *;
+
+.expenses {
+  padding-bottom: var(--spacing-48);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.expense-notice {
+  margin-bottom: var(--spacing-16);
+  padding: var(--spacing-12) var(--spacing-16);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-accent-soft);
+  color: var(--color-text-label);
+  font-weight: var(--font-weight-semibold);
+}
+
+.expense-summary {
+  display: grid;
+  gap: var(--spacing-12);
+
+  @include md {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.expense-summary__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: var(--spacing-20);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-card);
+  color: var(--color-text-primary);
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .2s, transform .2s, background .2s;
+
+  &:hover {
+    border-color: var(--color-border-hover);
+    transform: translateY(calc(var(--spacing-4) * -1));
+  }
+
+  > span {
+    color: var(--color-accent);
+    font-size: var(--tag-font-size-mobile);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+  }
+
+  small {
+    margin-top: var(--spacing-4);
+    color: var(--color-text-subtle);
+  }
+
+  strong {
+    margin-top: var(--spacing-12);
+    font-family: var(--font-display);
+    font-size: var(--hero-title-font-size);
+    font-weight: var(--font-weight-regular);
+    letter-spacing: var(--display-letter-spacing);
+    overflow-wrap: anywhere;
+  }
+}
+
+.expense-summary__card--active {
+  border-color: var(--color-accent);
+  background: var(--color-surface-accent-soft);
+}
+
+.expenses__layout {
+  display: grid;
+  gap: var(--spacing-20);
+  margin-top: var(--spacing-20);
+
+  @include xl {
+    grid-template-columns: minmax(320px, .9fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+}
+
+.expense-panel {
+  min-width: 0;
+  padding: var(--spacing-20);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.expense-panel__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  min-width: 0;
+
+  > div {
+    min-width: 0;
+  }
+
+  > div > span {
+    color: var(--color-accent);
+    font-size: var(--tag-font-size-mobile);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin-top: var(--spacing-4);
+    overflow-wrap: anywhere;
+    text-transform: uppercase;
+  }
+
+  select {
+    flex: 0 1 190px;
+    min-width: 0;
+    padding: var(--spacing-8);
+    font-size: var(--label-font-size-mobile);
+  }
+}
+
+.expense-panel__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  margin-top: var(--spacing-20);
+  padding-bottom: var(--spacing-16);
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-secondary);
+
+  strong {
+    color: var(--color-text-heading);
+    font-size: var(--heading-font-size-mobile);
+  }
+}
+
+.expense-categories {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  margin-top: var(--spacing-20);
+}
+
+.expense-category {
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-12);
+    margin-bottom: var(--spacing-8);
+    font-size: var(--label-font-size-mobile);
+  }
+
+  strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  > div > span {
+    flex: 0 0 auto;
+    color: var(--color-text-secondary);
+  }
+}
+
+.expense-category__track {
+  display: block;
+  height: var(--spacing-8);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-subtle);
+
+  > span {
+    display: block;
+    width: var(--expense-progress);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-accent);
+  }
+}
+
+.expense-category--over {
+  .expense-category__track > span {
+    background: var(--color-danger);
+  }
+
+  > div > span {
+    color: var(--color-text-danger);
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+.expense-panel--chart .expense-panel__header {
+  margin-bottom: var(--spacing-16);
+}
+
+.expense-chart {
+  width: 100%;
+  overflow-x: auto;
+
+  svg {
+    display: block;
+    width: 100%;
+    min-width: 520px;
+    height: auto;
+  }
+}
+
+.expense-chart__grid {
+  stroke: var(--color-border-subtle);
+  stroke-width: 1;
+}
+
+.expense-chart__axis,
+.expense-chart__month {
+  fill: var(--color-text-subtle);
+  font-family: var(--font-body);
+  font-size: var(--tag-font-size-mobile);
+}
+
+.expense-chart__bar {
+  fill: var(--color-accent);
+}
+
+.expense-chart__budget {
+  stroke: var(--color-secondary-accent);
+  stroke-width: 2;
+  stroke-dasharray: 8 5;
+}
+
+.expense-chart__budget-label {
+  fill: var(--color-secondary-accent);
+  font-family: var(--font-body);
+  font-size: var(--tag-font-size-mobile);
+  font-weight: var(--font-weight-bold);
+}
+
+.expense-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-16);
+  color: var(--color-text-secondary);
+  font-size: var(--caption-font-size-mobile);
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-8);
+  }
+
+  span::before {
+    content: "";
+    width: var(--spacing-16);
+    height: var(--spacing-4);
+    background: var(--color-accent);
+  }
+
+  span:last-child:not(:first-child)::before {
+    background: var(--color-secondary-accent);
+  }
+}
+
+.expense-form__row {
+  display: grid;
+  gap: 0 var(--spacing-12);
+
+  @include sm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.modal--expense-history .modal__card {
+  max-width: 900px;
+}
+
+.expense-history__filters {
+  display: grid;
+  gap: 0 var(--spacing-12);
+
+  @include sm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.expense-history__total {
+  margin-block: var(--spacing-12);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.expense-history__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8);
+    min-width: 0;
+    padding: var(--spacing-8);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-page);
+  }
+}
+
+.expense-history__edit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  flex: 1;
+  min-width: 0;
+  padding: var(--spacing-8);
+  background: transparent;
+  color: var(--color-text-primary);
+  text-align: left;
+
+  > span:first-child {
+    flex: 1;
+    min-width: 0;
+  }
+
+  > span:last-child {
+    flex: 0 0 auto;
+    text-align: right;
+  }
+
+  strong,
+  small {
+    display: block;
+  }
+
+  strong {
+    overflow-wrap: anywhere;
+  }
+
+  small {
+    color: var(--color-text-subtle);
+  }
+}
+
+.modal--budgets .modal__card {
+  max-width: 760px;
+}
+
+.budget-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  padding: var(--spacing-16);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-accent-soft);
+  color: var(--color-text-label);
+}
+
+.budget-list {
+  display: grid;
+  gap: 0 var(--spacing-16);
+
+  @include md {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .expense-panel__header {
+    align-items: stretch;
+    flex-direction: column;
+
+    select {
+      flex-basis: auto;
+      width: 100%;
+    }
+  }
+
+  .expense-history__edit {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .expense-history__edit > span:last-child {
+    text-align: left;
+  }
+}

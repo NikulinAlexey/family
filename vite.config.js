@@ -41,10 +41,16 @@ function iconSprite() {
 
 // https://vite.dev/config/
 export default defineConfig({
-  // Абсолютный base обязателен для SPA-роутинга: ассеты на /tasks и /reciept
+  // Абсолютный base обязателен для SPA-роутинга: ассеты на /tasks и /recipes
   // иначе искались бы в подкаталогах маршрута.
   base: "/",
   plugins: [react(), iconSprite()],
+  server: {
+    proxy: {
+      "/api": "http://127.0.0.1:4000",
+      "/health": "http://127.0.0.1:4000"
+    }
+  },
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url))

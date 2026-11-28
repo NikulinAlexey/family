@@ -67,7 +67,7 @@ export default function UiKitPage() {
                 <Button isSquare size="sm" variant="danger-ghost" aria-label="Квадратная danger">
                   <Icon name="delete" size={18} />
                 </Button>
-                <Button href="/tasks">Это ссылка с видом кнопки</Button>
+                <Button to="/tasks">Это ссылка с видом кнопки</Button>
               </div>
               <div className="uikit__row">
                 <Button wide variant="primary">На всю ширину (wide)</Button>

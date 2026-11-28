@@ -1,108 +1,113 @@
-Приложение «Семья»: единый фронтенд для нескольких подприложений семьи.
+Приложение «Семья»: модульный монолит с общим frontend, API и MongoDB.
 
-АРХИТЕКТУРА (расширяемая)
-=========================
-Один base URL, разделение по путям:
+АРХИТЕКТУРА
+===========
+Frontend (frontend/):
+  /          -> главная семьи: ближайшие события, срочные дела и идея рецепта
+  /tasks     -> семейные задачи, повторы, цепочки и история
+  /expenses  -> расходы, категории, бюджеты, график и резервные копии
+  /dates     -> дни рождения, годовщины и другие ежегодные семейные даты
+  /recipes   -> рецепты с поиском, тегами и избранным
+  /ui-kit    -> витрина общего UI-кита
+  /reciept   -> редирект для совместимости со старыми ссылками
 
-  /          -> редирект на /tasks
-  /tasks     -> to-do list (src/apps/tasks)
-  /reciept   -> рецепты семьи (src/apps/recipes)
-  /ui-kit    -> витрина общего UI-кита (src/apps/uikit)
+  src/app/       — shell, маршруты, авторизация, единый реестр apps.js
+  src/shared/ui/ — общие Button, Modal, ConfirmModal, Header, Icon
+  src/shared/api/— единый API-клиент и обработка ошибок
+  src/apps/      — независимые подприложения
+  src/scss/      — глобальные стили и дизайн-токены
 
-Структура:
-  src/app/      — shell приложения: router (App.jsx), реестр маршрутов
-                  (routes.jsx), layout с сайдбаром (AppLayout.jsx, Sidebar.jsx)
-  src/shared/   — ОБЩЕЕ для всех разделов:
-      ui/       — UI-кит: Modal, ConfirmModal, Header
-      lib/      — утилиты: cn, log, format
-  src/apps/     — подприложения, каждое в своём каталоге:
-      tasks/    — задачи (components/, model/, scss/)
-      recipes/  — рецепты (каркас)
-      uikit/    — страница-витрина UI-кита (/ui-kit)
+Новое подприложение добавляется записью в src/app/apps.js: id, label, description,
+icon и lazy-компонент. Маршрут и пункты навигации создаются из реестра автоматически;
+главная «Пульс семьи» подключается отдельным index-маршрутом.
 
-Как добавить новый раздел:
-  1. Создать src/apps/<name>/<Name>App.jsx (и при необходимости model/, scss/).
-  2. Добавить одну запись в src/app/routes.jsx:
-       { path: "name/*", element: <NameApp /> }  (через lazy())
-  3. Добавить пункт в NAV_ITEMS в src/app/Sidebar.jsx.
-  Общий переиспользуемый компонент — в src/shared/ui (+.demo на /ui-kit).
+Backend (backend/):
+  Express 5 + Mongoose, API /api/v1, JWT, Zod, Pino, Swagger.
+  src/modules/<module>/ содержит model, schemas, service и routes раздела.
+  routes/index.js — единая точка регистрации backend-модулей.
+  middleware/authenticate + family.middleware проверяют JWT и членство в семье.
+  Критические операции используют MongoDB-транзакции.
+  /health — liveness, /health/ready — проверка соединения с MongoDB.
 
-БРЕЙКПОИНТЫ (src/scss/blocks/_variables.scss)
-=============================================
-Mobile-first: база — мобильные стили, min-width-миксины поднимают вверх:
-  @include sm — >=648px, @include md — >=768px,
-  @include lg — >=992px, @include xl — >=1280px.
+ЛОКАЛЬНЫЙ ЗАПУСК
+================
+1. Backend:
+   cd backend
+   cp .env.example .env
+   npm ci
+   npm run dev
 
-САЙДБАР (src/app/Sidebar.jsx, src/scss/blocks/_sidebar.scss)
-=============================================================
-Схлопывание по аналогии с DeepSeek, тумблер — бургер в шапке раздела
-(shared/ui/Header.jsx, состояние живёт в AppLayout):
-  1. Десктоп (>=768px): 270px <-> полное скрытие (width: 0, колонка layout
-     схлопывается, контент занимает всю ширину).
-  2. Мобильные (<768px): выдвижной ящик слева + затемнённая подложка;
-     закрытие — по подложке или после выбора раздела.
-  3. Выбор состояния хранится в localStorage (family:sidebar-collapsed);
-     без сохранённого выбора на десктопе сайдбар развёрнут, на мобилке — свёрнут.
+2. Frontend:
+   cd frontend
+   npm ci
+   npm run dev
 
-UI-КИТ
-======
-Отдельная страница: /ui-kit. Показывает только компоненты из src/shared/,
-те же, что используют подприложения — расхождения «демо vs прод» нет.
+Vite проксирует /api и /health на http://127.0.0.1:4000.
+Можно задать VITE_API_URL, если API находится на другом адресе.
+Для development допустима standalone MongoDB с MONGODB_REQUIRE_TRANSACTIONS=false.
+Для production нужна replica set и MONGODB_REQUIRE_TRANSACTIONS=true.
 
-ДИЗАЙН-ТОКЕНЫ (src/scss/blocks/_global.scss)
-============================================
-Все цвета, отступы, радиусы и типографика — только через CSS-переменные в :root:
-  1. CORE-цвета (--core-*) — сырая палитра, в БЭМ-блоках не используются.
-  2. SEMANTIC-цвета (--color-*) — смысловые роли (текст, поверхности,
-     границы, акцент, срочность) — их используют БЭМ-блоки.
-  3. SPACING (--spacing-N) — отступы с шагом 4px, используются напрямую.
-  4. RADIUS (--radius-xs/sm/md/lg/xl/2xl/full/circle) — скругления.
-  5. TYPOGRAPHY — ядрышко начертаний (--font-weight-*) + роли
-     (title, heading, body, label, control, text, card-title, button,
-     button-sm, caption, tag, icon): у каждой роли font-size-desktop/mobile,
-     line-height, font-weight. Mobile-first: мобильные размеры — в базе, десктопные поднимаются в @include md (см. брейкпоинты выше).
-  6. ЭФФЕКТЫ — тени (--shadow-*), градиент (--gradient-*), оверлеи и кольца.
-   7. LAYOUT — ширина сайдбара (--sidebar-width).
-Правило: новый hex-код, px-отступ, radius или размер шрифта в блоках
-запрещён — только токен. Заведите соответствующий токен в _global.scss.
+ПРОВЕРКИ
+========
+  cd backend && npm run lint
+  cd backend && npm test
+  cd frontend && npm run build
 
-ЗАПУСК
-======
-  npm install
-  npm run dev      — дев-сервер Vite
-  npm run build    — прод-сборка в dist/
-  npm run preview  — локальный просмотр прод-сборки
+Интеграционные тесты используют TEST_MONGODB_URI или по умолчанию
+mongodb://127.0.0.1:27018/family_api_test. Тестовая база очищается.
+Для проверки транзакций:
+  TEST_MONGODB_URI='mongodb://127.0.0.1:27018/family_api_test?replicaSet=rs0&directConnection=true' \
+  TEST_MONGODB_REQUIRE_TRANSACTIONS=true npm test
 
-ДАННЫЕ
-======
-Мок-версия: данные задач хранятся в localStorage.
-1. Заголовок «Задачи».
-2. Кнопка «Очистить историю» в окне истории.
-3. Раздел «Периодические» показывает повторяющиеся задания и максимум 4 последние даты выполнения каждого.
-4. У срочных заданий: через 4 дня — оранжевый, через 6 дней — красный. Несрочные не окрашиваются.
-5. У повторяющихся заданий отображается значок ↻.
+ДАННЫЕ И АВТОРИЗАЦИЯ
+====================
+Данные задач, рецептов, семейных дат и расходов хранятся в MongoDB, а не в localStorage.
+В localStorage браузера сохраняются только JWT, выбранная семья и состояние сайдбара.
+Регистрация создаёт семью. Код приглашения находится в меню пользователя;
+по нему другой зарегистрированный пользователь может присоединиться к семье.
 
-ДЕПЛОЙ НА ОДИН СЕРВЕР
+ПЕРВОНАЧАЛЬНЫЙ ИМПОРТ РАСХОДОВ
+===============================
+Резервная копия находится в backend/scripts/data/expenses.seed.json и попадает в Docker-образ.
+Импорт сохраняет исходные ID, не удаляет и не перезаписывает существующие записи.
+Повторный запуск не создаёт дубликаты.
+
+Локально из каталога backend:
+  npm run seed:expenses -- --list
+  npm run seed:expenses -- --family-id=ID_СЕМЬИ
+
+Вместо ID можно использовать --family=ТОЧНОЕ_НАЗВАНИЕ. Если в базе одна семья,
+параметр можно не указывать. Другой JSON: --file=ПУТЬ_К_ФАЙЛУ.
+
+DOCKER / ОДИН VPS
+=================
+В корне проекта:
+  cp .env.example .env
+  # заменить JWT_SECRET на результат: openssl rand -hex 48
+  docker compose up -d --build
+
+Frontend будет на http://localhost:8080, MongoDB не публикуется наружу.
+Compose запускает single-node MongoDB replica set, backend и Nginx со SPA-fallback.
+Данные MongoDB сохраняются в volume mongo-data.
+
+После production-запуска импорт расходов выполняется в том же Compose-проекте:
+  docker compose -f compose.yaml -f compose.production.yaml exec backend node scripts/import-expenses.js --list
+  docker compose -f compose.yaml -f compose.production.yaml exec backend node scripts/import-expenses.js --family-id=ID_СЕМЬИ
+
+Файл seed уже находится внутри образа backend. Эти же команды выполняются при деплое,
+если расходы нужно перенести на новый сервер.
+
+Для публичного сервера дополнительно обязательны:
+  - домен и HTTPS через Caddy/Nginx/Certbot или reverse proxy хостинга;
+  - CORS_ORIGIN=https://<домен>;
+  - firewall: наружу только 80/443 и SSH, порт MongoDB закрыт;
+  - резервное копирование MongoDB и проверка восстановления;
+  - обновления ОС/образов и ограничение прав SSH.
+
+UI-КИТ И ДИЗАЙН-ТОКЕНЫ
 ======================
-Фронтенд — статика из dist/, бэкенд (API) — ваш отдельный сервер.
-Обязателен SPA-fallback: любой неизвестный путь отдаёт index.html,
-иначе прямой заход на /tasks или /reciept даст 404.
-
-Nginx:
-  server {
-    listen 80;
-    root /var/www/family/dist;
-    location /api/ {
-      proxy_pass http://127.0.0.1:3000;   # ваш API
-    }
-    location / {
-      try_files $uri $uri/ /index.html;    # SPA-fallback
-    }
-  }
-
-Express (если сервер на Node):
-  app.use(express.static(dist));
-  app.get("*", (req, res) => res.sendFile(path.join(dist, "index.html")));
-  // API-роуты регистрируются ДО fallback: app.use("/api", apiRouter)
-
-Старая vanilla-версия сохранена в legacy/ (app.js, style.css, _test_*.html).
+Общие компоненты находятся только в src/shared/ui и показаны на /ui-kit.
+Цвета, отступы, радиусы и типографика задаются переменными в
+src/scss/blocks/_global.scss. CORE-цвета используются для определения
+SEMANTIC-цветов; в блоках применяются семантические переменные.
+Брейкпоинты: sm 648px, md 768px, lg 992px, xl 1280px (mobile-first).

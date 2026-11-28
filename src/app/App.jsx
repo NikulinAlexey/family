@@ -1,9 +1,13 @@
 import { RouterProvider, createBrowserRouter } from "react-router";
+import { AuthProvider } from "./AuthContext.jsx";
 import { routes } from "./routes.jsx";
 
-// Единый router для всех подприложений семьи (реестр — в routes.jsx).
 const router = createBrowserRouter(routes);
 
 export default function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
+  );
 }

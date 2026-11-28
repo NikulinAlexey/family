@@ -30,6 +30,10 @@
   text-decoration: none;
   cursor: pointer;
   transition: background .2s, border-color .2s, color .2s, transform .2s, box-shadow .2s;
+
+  @include md {
+    font-size: var(--button-sm-font-size-desktop);
+  }
 }
 
 /* --- Варианты вида --- */
@@ -101,6 +105,10 @@
   font-size: var(--label-font-size-mobile);
   line-height: var(--label-line-height);
   font-weight: var(--font-weight-bold);
+
+  @include md {
+    font-size: var(--label-font-size-desktop);
+  }
 }
 
 .btn--text:hover {
@@ -123,6 +131,12 @@
   font-size: var(--button-font-size-mobile);
   line-height: var(--button-line-height);
   font-weight: var(--button-font-weight);
+
+  @include md {
+    min-height: var(--spacing-72);
+    border-radius: var(--radius-2xl);
+    font-size: var(--button-font-size-desktop);
+  }
 }
 
 .btn--lg:hover {
@@ -141,10 +155,19 @@
    доступное имя кнопки задаётся через aria-label/title. */
 .btn--text-md {
   padding: var(--spacing-8);
-}
 
-.btn--text-md .btn__label {
-  display: none;
+  .btn__label {
+    display: none;
+  }
+
+  @include md {
+    // Отступы возвращаются к базовым .btn, текст становится видимым.
+    padding: var(--spacing-8) var(--spacing-16);
+
+    .btn__label {
+      display: inline;
+    }
+  }
 }
 
 .btn--square {
@@ -182,30 +205,4 @@
 .btn:disabled {
   opacity: .5;
   cursor: not-allowed;
-}
-
-// Десктоп: база мобильная (mobile-first), здесь — увеличенные размеры.
-@include md {
-  .btn {
-    font-size: var(--button-sm-font-size-desktop);
-  }
-
-  .btn--text {
-    font-size: var(--label-font-size-desktop);
-  }
-
-  /* Текст кнопки-иконки появляется, отступы возвращаются к базовым .btn. */
-  .btn--text-md {
-    padding: var(--spacing-8) var(--spacing-16);
-  }
-
-  .btn--text-md .btn__label {
-    display: inline;
-  }
-
-  .btn--lg {
-    min-height: var(--spacing-72);
-    border-radius: var(--radius-2xl);
-    font-size: var(--button-font-size-desktop);
-  }
 }

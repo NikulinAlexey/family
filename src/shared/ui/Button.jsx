@@ -1,21 +1,8 @@
-// Универсальная кнопка UI-кита (единая для всех разделов).
-// Рендерится как <button> или, при наличии href, как <a> — стили одинаковые,
-// классы вешаются на оба тега. Для ссылок-типографики (текстовых) отдельный
-// компонент будет позже, сейчас только кнопки с видом кнопки.
-//
-// Пропсы:
-// - variant  — вид: default | primary | danger | danger-outline | ghost | danger-ghost | text;
-// - size     — md (по умолчанию) | sm | lg;
-// - wide     — модификация: width: 100% (без неё — width: fit-content);
-// - isSquare — квадратная кнопка под одну иконку (строго иконочная, без текста),
-//              размер стороны берётся из токенов --btn-square-size-* по size.
-// - className — дополнительные классы-модификаторы блока (например, btn--text-md:
-//              на мобильных только иконка, текст появляется с брейкпоинта md —
-//              текст при этом оборачивается в <span class="btn__label">).
-// - type     — только для <button>, по умолчанию "button".
+import { Link } from "react-router";
 import { cn } from "@/shared/lib/cn";
 
 export default function Button({
+  to,
   href,
   variant = "default",
   size = "md",
@@ -35,17 +22,13 @@ export default function Button({
     className
   );
 
-  if (href !== undefined) {
-    return (
-      <a className={classes} href={href} {...props}>
-        {children}
-      </a>
-    );
+  if (to !== undefined) {
+    return <Link className={classes} to={to} {...props}>{children}</Link>;
   }
 
-  return (
-    <button className={classes} type={type} {...props}>
-      {children}
-    </button>
-  );
+  if (href !== undefined) {
+    return <a className={classes} href={href} {...props}>{children}</a>;
+  }
+
+  return <button className={classes} type={type} {...props}>{children}</button>;
 }
