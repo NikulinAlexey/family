@@ -48,7 +48,8 @@
 }
 
 .modal__card {
-  width: min(500px, 100%);
+  width: 100%;
+  max-width: 500px;
   margin: auto;
   background: var(--color-surface-card);
   border-radius: var(--radius-2xl);

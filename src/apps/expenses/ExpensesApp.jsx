@@ -4,11 +4,13 @@ import Button from "@/shared/ui/Button.jsx";
 import Icon from "@/shared/ui/Icon.jsx";
 import ConfirmModal from "@/shared/ui/ConfirmModal.jsx";
 import { apiRequest } from "@/shared/api/client.js";
+import { useFamilyRealtime } from "@/shared/api/useFamilyRealtime.js";
 import { useAuth } from "@/app/AuthContext.jsx";
 import ExpenseModal from "./components/ExpenseModal.jsx";
 import BudgetModal from "./components/BudgetModal.jsx";
 import ExpenseHistoryModal from "./components/ExpenseHistoryModal.jsx";
-import ExpenseChart from "./components/ExpenseChart.jsx";
+import CategoryDetailsModal from "./components/CategoryDetailsModal.jsx";
+import SalaryModal from "./components/SalaryModal.jsx";
 import {
   DEFAULT_CATEGORIES,
   currentMonthKey,
@@ -28,10 +30,11 @@ export default function ExpensesApp() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [selectedMonth, setSelectedMonth] = useState(currentMonthKey);
-  const [chartCategory, setChartCategory] = useState("all");
+  const [selectedCategory, setSelectedCategory] = useState(null);
   const [editor, setEditor] = useState(null);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [budgetOpen, setBudgetOpen] = useState(false);
+  const [salaryOpen, setSalaryOpen] = useState(false);
   const [deleteId, setDeleteId] = useState(null);
   const importRef = useRef(null);
 
@@ -44,6 +47,8 @@ export default function ExpensesApp() {
     setExpenses(expenseData.items);
     setBudgetItems(budgetData.items);
   }, [familyId]);
+
+  useFamilyRealtime(familyId, refresh);
 
   useEffect(() => {
     let active = true;
@@ -160,19 +165,18 @@ export default function ExpensesApp() {
   const categoryRows = categories.map(category => {
     const amount = expenseTotal(monthExpenses.filter(expense => expense.category === category));
     return { category, amount, budget: Number(budgets[category] || 0) };
-  }).filter(row => row.amount > 0 || row.budget > 0).sort((a, b) => b.amount - a.amount || a.category.localeCompare(b.category, "ru"));
-  const chartBudget = chartCategory === "all"
-    ? Object.values(budgets).reduce((sum, amount) => sum + Number(amount), 0)
-    : Number(budgets[chartCategory] || 0);
+  }).sort((a, b) => b.amount - a.amount || DEFAULT_CATEGORIES.indexOf(a.category) - DEFAULT_CATEGORIES.indexOf(b.category));
 
   return (
     <>
       <Header
         eyebrow="Семейный бюджет"
         title="Расходы"
+        className="header--many-actions"
         actions={(
           <>
             <Button className="btn--text-md" onClick={() => setBudgetOpen(true)} aria-label="Настроить бюджеты" title="Настроить бюджеты"><Icon name="activity" size={18} /><span className="btn__label">Бюджеты</span></Button>
+            <Button className="btn--text-md" onClick={() => setSalaryOpen(true)} aria-label="Расчёт зарплаты" title="Расчёт зарплаты"><Icon name="calculator" size={18} /><span className="btn__label">Расчёт зарплаты</span></Button>
             <Button className="btn--text-md" onClick={() => setHistoryOpen(true)} aria-label="История расходов" title="История расходов"><Icon name="clock" size={18} /><span className="btn__label">История</span></Button>
             <Button className="btn--text-md" onClick={exportData} aria-label="Скачать резервную копию" title="Скачать резервную копию"><Icon name="download" size={18} /><span className="btn__label">Экспорт</span></Button>
             <Button className="btn--text-md" onClick={() => importRef.current?.click()} aria-label="Импортировать резервную копию" title="Импортировать резервную копию"><Icon name="upload" size={18} /><span className="btn__label">Импорт</span></Button>
@@ -201,37 +205,39 @@ export default function ExpensesApp() {
                 <div className="expenses__layout">
                   <section className="expense-panel">
                     <header className="expense-panel__header">
-                      <div><span>По категориям</span><h2>{monthLabel(selectedMonth)}</h2></div>
+                      <div><span>Расходы по категориям</span><h2>{monthLabel(selectedMonth)}</h2></div>
                       <select aria-label="Месяц для структуры расходов" value={selectedMonth} onChange={event => setSelectedMonth(event.target.value)}>
                         {months.map(month => <option key={month} value={month}>{monthLabel(month)}</option>)}
                       </select>
                     </header>
                     <div className="expense-panel__total"><span>Потрачено</span><strong>{formatMoney(expenseTotal(monthExpenses))}</strong></div>
-                    {categoryRows.length ? (
-                      <div className="expense-categories">
-                        {categoryRows.map(row => {
-                          const percent = row.budget > 0 ? Math.min(row.amount / row.budget * 100, 100) : Math.min(row.amount / Math.max(expenseTotal(monthExpenses), 1) * 100, 100);
-                          const overBudget = row.budget > 0 && row.amount > row.budget;
-                          return (
-                            <div className={overBudget ? "expense-category expense-category--over" : "expense-category"} key={row.category}>
-                              <div><strong>{row.category}</strong><span>{formatMoney(row.amount)}{row.budget > 0 && ` / ${formatMoney(row.budget)}`}</span></div>
-                              <span className="expense-category__track"><span style={{ "--expense-progress": `${percent}%` }} /></span>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    ) : <p className="empty">В этом месяце пока нет расходов</p>}
-                  </section>
-
-                  <section className="expense-panel expense-panel--chart">
-                    <header className="expense-panel__header">
-                      <div><span>Динамика</span><h2>Последние 8 месяцев</h2></div>
-                      <select aria-label="Категория для графика расходов" value={chartCategory} onChange={event => setChartCategory(event.target.value)}>
-                        <option value="all">Все категории</option>
-                        {categories.map(category => <option key={category} value={category}>{category}</option>)}
-                      </select>
-                    </header>
-                    <ExpenseChart expenses={expenses} category={chartCategory} budget={chartBudget} />
+                    <div className="expense-categories">
+                      {categoryRows.map(row => {
+                        const percent = row.budget > 0 ? Math.min(row.amount / row.budget * 100, 100) : 0;
+                        const overBudget = row.budget > 0 && row.amount > row.budget;
+                        const marker = overBudget ? Math.min(row.budget / row.amount * 100, 100) : 0;
+                        const title = row.budget > 0
+                          ? `${formatMoney(row.amount)} из ${formatMoney(row.budget)}`
+                          : `${formatMoney(row.amount)} · бюджет не задан`;
+                        return (
+                          <button
+                            type="button"
+                            className={overBudget ? "expense-category expense-category--over" : "expense-category"}
+                            key={row.category}
+                            onClick={() => setSelectedCategory(row.category)}
+                            aria-label={`Покупки категории ${row.category}`}
+                            title={title}
+                          >
+                            <strong className="expense-category__name">{row.category}</strong>
+                            <span className="expense-category__track">
+                              <span style={{ "--expense-progress": `${percent}%` }} />
+                              {overBudget && <i style={{ "--budget-marker": `${marker}%` }} />}
+                            </span>
+                            <span className="expense-category__amount">{formatMoney(row.amount)}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </section>
                 </div>
               </>
@@ -266,7 +272,9 @@ export default function ExpensesApp() {
           onCancel={() => setHistoryOpen(false)}
         />
       )}
-      {budgetOpen && <BudgetModal categories={categories} budgets={budgets} error={error} onSave={saveBudgets} onCancel={() => setBudgetOpen(false)} />}
+      {budgetOpen && <BudgetModal categories={categories} budgets={budgets} expenses={expenses} error={error} onSave={saveBudgets} onCancel={() => setBudgetOpen(false)} />}
+      {salaryOpen && <SalaryModal categories={categories} budgets={budgets} onCancel={() => setSalaryOpen(false)} />}
+      {selectedCategory && <CategoryDetailsModal category={selectedCategory} month={selectedMonth} expenses={expenses} onCancel={() => setSelectedCategory(null)} />}
       {deleteId && (
         <ConfirmModal
           title="Удалить расход?"

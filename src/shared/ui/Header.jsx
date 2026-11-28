@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 
-export default function Header({ eyebrow, title, description, actions }) {
+export default function Header({ eyebrow, title, description, actions, className = "" }) {
   useEffect(() => {
     document.title = `${title} — Семья`;
   }, [title]);
 
   return (
-    <header className="header">
+    <header className={`header${className ? ` ${className}` : ""}`}>
       <div className="header__container container">
         <div className="header__title">
           {eyebrow && <span className="header__eyebrow">{eyebrow}</span>}
