@@ -166,6 +166,7 @@ export default function ExpensesApp() {
     const amount = expenseTotal(monthExpenses.filter(expense => expense.category === category));
     return { category, amount, budget: Number(budgets[category] || 0) };
   }).sort((a, b) => b.amount - a.amount || DEFAULT_CATEGORIES.indexOf(a.category) - DEFAULT_CATEGORIES.indexOf(b.category));
+  const maxCategoryAmount = Math.max(...categoryRows.map(row => row.amount), 1);
 
   return (
     <>
@@ -213,7 +214,9 @@ export default function ExpensesApp() {
                     <div className="expense-panel__total"><span>Потрачено</span><strong>{formatMoney(expenseTotal(monthExpenses))}</strong></div>
                     <div className="expense-categories">
                       {categoryRows.map(row => {
-                        const percent = row.budget > 0 ? Math.min(row.amount / row.budget * 100, 100) : 0;
+                        const percent = row.budget > 0
+                          ? Math.min(row.amount / row.budget * 100, 100)
+                          : row.amount / maxCategoryAmount * 100;
                         const overBudget = row.budget > 0 && row.amount > row.budget;
                         const marker = overBudget ? Math.min(row.budget / row.amount * 100, 100) : 0;
                         const title = row.budget > 0
