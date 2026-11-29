@@ -37,6 +37,7 @@ jobs:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
+          passphrase: ${{ secrets.DEPLOY_SSH_PASSPHRASE }}
           fingerprint: ${{ secrets.DEPLOY_HOST_FINGERPRINT }}
           source: "compose.yaml,compose.production.yaml,compose.images.yaml,Caddyfile"
           target: /opt/family/
@@ -51,6 +52,7 @@ jobs:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
+          passphrase: ${{ secrets.DEPLOY_SSH_PASSPHRASE }}
           fingerprint: ${{ secrets.DEPLOY_HOST_FINGERPRINT }}
           envs: IMAGE_TAG,GHCR_DEPLOY_TOKEN,GHCR_USER
           script: |
@@ -67,6 +69,7 @@ jobs:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
+          passphrase: ${{ secrets.DEPLOY_SSH_PASSPHRASE }}
           fingerprint: ${{ secrets.DEPLOY_HOST_FINGERPRINT }}
           script: |
             set -e
