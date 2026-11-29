@@ -41,8 +41,8 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/family-backend:latest
-            ghcr.io/${{ github.repository_owner }}/family-backend:${{ github.sha }}
+            ghcr.io/nikulinalexey/family-backend:latest
+            ghcr.io/nikulinalexey/family-backend:${{ github.sha }}
 
       - name: Build and publish frontend
         uses: docker/build-push-action@v6
@@ -52,5 +52,5 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/family-frontend:latest
-            ghcr.io/${{ github.repository_owner }}/family-frontend:${{ github.sha }}
+            ghcr.io/nikulinalexey/family-frontend:latest
+            ghcr.io/nikulinalexey/family-frontend:${{ github.sha }}
