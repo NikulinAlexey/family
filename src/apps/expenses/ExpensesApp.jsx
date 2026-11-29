@@ -77,16 +77,17 @@ export default function ExpensesApp() {
     return [...values].sort((a, b) => b.localeCompare(a));
   }, [expenses]);
 
-  const saveExpense = async payload => {
+  const saveExpenses = async payloads => {
     setError("");
+    const items = Array.isArray(payloads) ? payloads : [payloads];
     try {
-      await apiRequest(editor?.id ? `/families/${familyId}/expenses/${editor.id}` : `/families/${familyId}/expenses`, {
+      await apiRequest(editor?.id ? `/families/${familyId}/expenses/${editor.id}` : items.length > 1 ? `/families/${familyId}/expenses/batch` : `/families/${familyId}/expenses`, {
         method: editor?.id ? "PATCH" : "POST",
-        body: payload,
+        body: editor?.id ? items[0] : items.length > 1 ? { expenses: items } : items[0],
       });
       await refresh();
       setEditor(null);
-      setNotice("Расход сохранён");
+      setNotice(items.length > 1 ? `Добавлено расходов: ${items.length}` : "Расход сохранён");
     } catch (requestError) {
       setError(requestError.message);
     }
@@ -255,7 +256,7 @@ export default function ExpensesApp() {
           expenses={expenses}
           categories={categories}
           error={error}
-          onSave={saveExpense}
+          onSave={saveExpenses}
           onCancel={() => setEditor(null)}
           onAskDelete={() => {
             setDeleteId(editor.id);

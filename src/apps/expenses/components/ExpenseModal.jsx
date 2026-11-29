@@ -1,104 +1,123 @@
 import { useState } from "react";
 import Modal from "@/shared/ui/Modal.jsx";
 import Button from "@/shared/ui/Button.jsx";
+import Icon from "@/shared/ui/Icon.jsx";
 import { localDateInput, normalizeItem } from "../expenseUtils.js";
+import ExpenseRow from "./ExpenseRow.jsx";
+import ReceiptPanel from "./ReceiptPanel.jsx";
+
+let rowSequence = 0;
+function createRow(values = {}) {
+  rowSequence += 1;
+  return {
+    uid: `expense-${Date.now()}-${rowSequence}`,
+    item: "",
+    category: "Прочее",
+    amount: "",
+    date: localDateInput(),
+    quantity: 1,
+    unit: "шт",
+    ...values,
+  };
+}
 
 export default function ExpenseModal({ expense, expenses, categories, error, onSave, onCancel, onAskDelete }) {
-  const [form, setForm] = useState(() => ({
-    item: expense?.item || "",
-    category: expense?.category || categories[0] || "Прочее",
-    amount: expense?.amount ?? "",
-    date: expense?.date || localDateInput(),
-    quantity: expense?.quantity ?? 1,
-    unit: expense?.unit || "шт",
-  }));
+  const [mode, setMode] = useState("manual");
+  const [rows, setRows] = useState(() => [createRow(expense ? { ...expense } : { category: categories[0] || "Прочее" })]);
+  const [openIds, setOpenIds] = useState(() => new Set([rows[0].uid]));
+  const [categoryTouched, setCategoryTouched] = useState(() => new Set());
   const [submitting, setSubmitting] = useState(false);
-  const [prediction, setPrediction] = useState("");
-  const update = (field, value) => setForm(current => ({ ...current, [field]: value }));
 
-  const predictCategory = () => {
-    const normalized = normalizeItem(form.item);
-    if (!normalized) return;
-    const match = expenses.find(item => normalizeItem(item.item) === normalized);
-    if (match) {
-      update("category", match.category);
-      setPrediction(`Категория взята из предыдущей покупки «${match.item}». Её можно изменить.`);
-    }
+  const toggleRow = uid => setOpenIds(current => {
+    const next = new Set(current);
+    if (next.has(uid)) next.delete(uid);
+    else next.add(uid);
+    return next;
+  });
+  const updateRow = (uid, field, value) => {
+    if (field === "category") setCategoryTouched(current => new Set(current).add(uid));
+    setRows(current => current.map(row => row.uid === uid ? { ...row, [field]: value } : row));
+  };
+  const addRow = () => {
+    const row = createRow({ category: categories[0] || "Прочее" });
+    setRows(current => [...current, row]);
+    setOpenIds(new Set([row.uid]));
+  };
+  const removeRow = uid => {
+    setRows(current => current.filter(row => row.uid !== uid));
+    setOpenIds(current => {
+      const next = new Set(current);
+      next.delete(uid);
+      return next;
+    });
+  };
+  const predictCategory = uid => {
+    if (categoryTouched.has(uid)) return;
+    const row = rows.find(item => item.uid === uid);
+    const match = expenses.find(item => normalizeItem(item.item) === normalizeItem(row.item));
+    if (match) updateRow(uid, "category", match.category);
   };
 
   const handleSubmit = async event => {
     event.preventDefault();
     setSubmitting(true);
-    await onSave({
-      ...form,
-      amount: Number(form.amount),
-      quantity: Number(form.quantity),
-    });
+    await onSave(rows.map(row => ({
+      item: row.item,
+      category: row.category,
+      amount: Number(row.amount),
+      date: row.date,
+      quantity: Number(row.quantity),
+      unit: row.unit,
+    })));
     setSubmitting(false);
   };
 
   return (
     <Modal
-      title={expense ? "Изменить расход" : "Добавить расход"}
+      title={expense ? "Изменить расход" : "Добавить расходы"}
       onClose={onCancel}
       className="modal--expense"
       footer={(
         <>
           <Button onClick={onCancel}>Отмена</Button>
           {expense && <Button variant="danger" onClick={onAskDelete}>Удалить</Button>}
-          <Button type="submit" form="expense-form" variant="primary" disabled={submitting}>
-            {submitting ? "Сохранение…" : "Сохранить"}
-          </Button>
+          {mode === "manual" && (
+            <Button type="submit" form="expense-form" variant="primary" disabled={submitting}>
+              {submitting ? "Сохранение…" : rows.length > 1 ? `Сохранить ${rows.length} траты` : "Сохранить"}
+            </Button>
+          )}
         </>
       )}
     >
-      <form id="expense-form" onSubmit={handleSubmit}>
-        <label>
-          Что купили
-          <input
-            type="text"
-            name="item"
-            required
-            autoFocus
-            maxLength="120"
-            placeholder="Например, молоко"
-            value={form.item}
-            onChange={event => update("item", event.target.value)}
-            onBlur={predictCategory}
-          />
-        </label>
-        <label>
-          Категория
-          <input type="text" required maxLength="80" list="expense-categories" value={form.category} onChange={event => update("category", event.target.value)} />
-          <datalist id="expense-categories">{categories.map(category => <option key={category} value={category} />)}</datalist>
-        </label>
-        {prediction && <p className="form-hint">{prediction}</p>}
-        <div className="expense-form__row">
-          <label>
-            Сумма, ₽
-            <input type="number" required min="0.01" max="100000000" step="0.01" inputMode="decimal" value={form.amount} onChange={event => update("amount", event.target.value)} />
-          </label>
-          <label>
-            Дата
-            <input type="date" required value={form.date} onChange={event => update("date", event.target.value)} />
-          </label>
+      {!expense && (
+        <div className="expense-modes" role="tablist" aria-label="Способ добавления расходов">
+          <Button variant={mode === "manual" ? "primary" : "default"} onClick={() => setMode("manual")} role="tab" aria-selected={mode === "manual"}>Вручную</Button>
+          <Button variant={mode === "receipt" ? "primary" : "default"} onClick={() => setMode("receipt")} role="tab" aria-selected={mode === "receipt"}><Icon name="camera" size={18} />По фото чека</Button>
         </div>
-        <div className="expense-form__row">
-          <label>
-            Количество
-            <input type="number" required min="0.001" max="1000000" step="0.001" inputMode="decimal" value={form.quantity} onChange={event => update("quantity", event.target.value)} />
-          </label>
-          <label>
-            Единица
-            <select value={form.unit} onChange={event => update("unit", event.target.value)}>
-              <option value="шт">шт</option>
-              <option value="кг">кг</option>
-              <option value="л">л</option>
-            </select>
-          </label>
-        </div>
-        {error && <p className="form-error" role="alert">{error}</p>}
-      </form>
+      )}
+      {mode === "receipt" && !expense ? (
+        <ReceiptPanel categories={categories} expenses={expenses} error={error} onSave={onSave} />
+      ) : (
+        <form id="expense-form" onSubmit={handleSubmit}>
+          <div className="expense-drafts">
+            {rows.map((row, index) => (
+              <ExpenseRow
+                key={row.uid}
+                row={row}
+                index={index}
+                open={openIds.has(row.uid)}
+                categories={categories}
+                onToggle={toggleRow}
+                onChange={updateRow}
+                onRemove={rows.length > 1 ? removeRow : null}
+                onPredict={predictCategory}
+              />
+            ))}
+          </div>
+          {!expense && <Button variant="text" onClick={addRow}><Icon name="plus" size={17} />Добавить ещё трату</Button>}
+          {error && <p className="form-error" role="alert">{error}</p>}
+        </form>
+      )}
     </Modal>
   );
 }
