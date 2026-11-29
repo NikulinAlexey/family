@@ -3,6 +3,7 @@ import Button from "@/shared/ui/Button.jsx";
 import Icon from "@/shared/ui/Icon.jsx";
 import { localDateInput, normalizeItem } from "../expenseUtils.js";
 import { extractReceiptDate, parseReceiptText } from "../receiptUtils.js";
+import { isPdfFile, readReceiptDocument } from "../documentUtils.js";
 import ExpenseRow from "./ExpenseRow.jsx";
 
 let receiptRowSequence = 0;
@@ -69,28 +70,38 @@ export default function ReceiptPanel({ categories, expenses, error, onSave }) {
     if (!file) return;
     setProcessing(true);
     setLocalError("");
-    setStatus("Загружаем модуль распознавания…");
+    setStatus("Подготавливаем документ…");
     setRows([]);
-    setPreview(URL.createObjectURL(file));
+    setPreview(isPdfFile(file) ? "" : URL.createObjectURL(file));
     try {
-      const { recognize } = await import("tesseract.js");
-      const result = await recognize(file, "rus+eng", {
-        logger: message => {
-          if (mounted.current && message.status === "recognizing text") {
-            setStatus(`Распознаём чек: ${Math.round((message.progress || 0) * 100)}%`);
+      const result = await readReceiptDocument(file, {
+        shouldContinue: () => mounted.current,
+        onProgress: ({ stage, page, pages, progress }) => {
+          if (!mounted.current) return;
+          if (stage === "text") setStatus(`Читаем текст PDF: страница ${page} из ${pages}`);
+          else if (stage === "render") setStatus(`Подготавливаем страницу ${page} из ${pages}`);
+          else if (progress !== undefined) {
+            const pageText = pages > 1 ? `, страница ${page} из ${pages}` : "";
+            setStatus(`Распознаём чек${pageText}: ${Math.round(progress * 100)}%`);
           }
         },
       });
       if (!mounted.current) return;
-      const items = parseReceiptText(result.data.text, expenses).map(item => createRow(item));
+      if (result.preview) setPreview(result.preview);
+      const items = parseReceiptText(result.text, expenses).map(item => createRow(item));
       setRows(items);
       setOpenIds(new Set(items.map(item => item.uid)));
-      setDate(extractReceiptDate(result.data.text) || localDateInput());
+      setDate(extractReceiptDate(result.text) || localDateInput());
       setStatus(items.length
         ? `Найдено позиций: ${items.length}. Проверьте значения перед сохранением.`
         : "Позиции не найдены. Добавьте их вручную ниже.");
     } catch (requestError) {
-      if (mounted.current) setLocalError(`Не удалось распознать чек: ${requestError.message}`);
+      if (mounted.current && requestError.name !== "AbortError") {
+        const passwordProtected = requestError.name === "PasswordException" || /password/i.test(requestError.message);
+        setLocalError(passwordProtected
+          ? "PDF защищён паролем. Снимите защиту и загрузите файл снова."
+          : `Не удалось обработать документ: ${requestError.message}`);
+      }
     } finally {
       if (mounted.current) setProcessing(false);
     }
@@ -116,15 +127,15 @@ export default function ReceiptPanel({ categories, expenses, error, onSave }) {
         ref={fileRef}
         className="visually-hidden"
         type="file"
-        accept="image/*"
+        accept="image/*,.pdf,application/pdf"
         capture="environment"
         onChange={event => recognizeReceipt(event.target.files?.[0])}
       />
       <div className="receipt-upload">
-        {preview && <img src={preview} alt="Загруженный чек" />}
+        {preview && <img src={preview} alt="Превью загруженного чека" />}
         <div>
-          <p>Фото обрабатывается только в браузере и не отправляется на сервер.</p>
-          <Button onClick={() => fileRef.current?.click()} disabled={processing}><Icon name="camera" size={18} />{preview ? "Выбрать другое фото" : "Загрузить или сфотографировать чек"}</Button>
+          <p>Фото и PDF обрабатываются только в браузере и не отправляются на сервер.</p>
+          <Button onClick={() => fileRef.current?.click()} disabled={processing}><Icon name="camera" size={18} />{preview ? "Выбрать другой файл" : "Загрузить фото или PDF"}</Button>
         </div>
       </div>
       {status && <p className="receipt-status" aria-live="polite">{status}</p>}
