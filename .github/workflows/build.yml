@@ -17,7 +17,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          conclusion=$(gh run list --workflow checks.yml --branch "$GITHUB_REF_NAME" --json conclusion,headSha,status --jq 'map(select(.headSha=="'$GITHUB_SHA'" and .status=="completed")) | first | .conclusion')
+          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs" --jq '[.check_runs[] | select(.name == "checks" and .status == "completed") | .conclusion] | first')
           if [ "$conclusion" != "success" ]; then
             echo "Build is blocked: checks are not green for $GITHUB_SHA (result: $conclusion)"
             exit 1
