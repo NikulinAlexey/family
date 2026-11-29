@@ -111,3 +111,18 @@ UI-КИТ И ДИЗАЙН-ТОКЕНЫ
 src/scss/blocks/_global.scss. CORE-цвета используются для определения
 SEMANTIC-цветов; в блоках применяются семантические переменные.
 Брейкпоинты: sm 648px, md 768px, lg 992px, xl 1280px (mobile-first).
+
+GITHUB ACTIONS CI/CD
+====================
+Вкладка Actions содержит три ручных workflow в обязательном порядке:
+  1. checks — сборка frontend, lint и тесты backend с отдельной MongoDB.
+  2. build — проверяет зелёный checks и публикует backend/frontend в GHCR
+     с тегами latest и полным Git SHA.
+  3. deploy — проверяет зелёный build, загружает образы на production,
+     обновляет контейнеры и проверяет HTTPS, frontend и WebSocket.
+
+Deploy принимает image_tag=latest или полный SHA для отката. Production
+использует compose.images.yaml; MongoDB, .env и тома не перезаписываются.
+
+Секреты репозитория: DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY,
+DEPLOY_HOST_FINGERPRINT, GHCR_DEPLOY_TOKEN. Environment: production.

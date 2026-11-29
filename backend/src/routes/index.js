@@ -1,0 +1,23 @@
+import { Router } from "express";
+import authRoutes from "../modules/auth/auth.routes.js";
+import familyRoutes from "../modules/families/family.routes.js";
+import taskRoutes from "../modules/tasks/task.routes.js";
+import recipeRoutes from "../modules/recipes/recipe.routes.js";
+import eventRoutes from "../modules/events/event.routes.js";
+import expenseRoutes from "../modules/expenses/expense.routes.js";
+
+const router = Router();
+
+/**
+ * Единая точка монтирования модулей.
+ * Чтобы добавить новый раздел, достаточно создать модуль с роутами
+ * и подключить его здесь — структура API остаётся предсказуемой.
+ */
+router.use("/auth", authRoutes);
+router.use("/families", familyRoutes);
+router.use("/families", taskRoutes);
+router.use("/families", recipeRoutes);
+router.use("/families", eventRoutes);
+router.use("/families", expenseRoutes);
+
+export default router;

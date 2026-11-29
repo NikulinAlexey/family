@@ -1,6 +1,11 @@
-node_modules
-dist
-*.local
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+*.log
+.tmp-mongo/
+.tmp-*/
+.vite/
+.kilo/
 .DS_Store
-# Генерируется scripts/build-sprite.mjs при dev/билде
-src/shared/assets/icons.sprite.svg

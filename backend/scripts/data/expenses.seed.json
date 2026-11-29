@@ -1,0 +1,5766 @@
+{
+  "version": 1,
+  "exportedAt": "2026-11-28T18:55:24.502Z",
+  "expenses": [
+    {
+      "id": "06488f55-e5a7-4b01-8c52-020ba778753b",
+      "item": "Билет на корпоратив",
+      "category": "Развлечения",
+      "amount": 1500,
+      "date": "2026-11-24",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "89ceb979-9d13-4c46-89ac-b446df33dfb1",
+      "item": "Подставка для телефона",
+      "category": "Увлечения Леша",
+      "amount": 232,
+      "date": "2026-11-24",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "88f5202f-17c3-41ce-97b3-33ea87032bce",
+      "item": "Накидки на сиденья",
+      "category": "Машина",
+      "amount": 462,
+      "date": "2026-11-24",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "269b476a-55a5-4bff-8d13-f3a7928cb9c5",
+      "item": "Зубная щетка",
+      "category": "Медицина",
+      "amount": 600,
+      "date": "2026-11-24",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "22d52144-8466-4e74-aeef-903d6f1d8ac0",
+      "item": "Подгузники",
+      "category": "Дети",
+      "amount": 1669,
+      "date": "2026-11-24",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e8b09ec4-058d-4a8e-b4b2-55cafbf509b1",
+      "item": "Чехол для телефона",
+      "category": "Одежда Леша",
+      "amount": 505,
+      "date": "2026-11-24",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ed060946-7515-495b-9af2-c1878ece91d7",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-11-24",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8e1a6aa0-ad33-4126-806b-e2b1f56c587f",
+      "item": "Подарки детям",
+      "category": "Прочее",
+      "amount": 3608,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4d7b5e8c-2f6e-4a0a-a3cb-5f61ef7df4c5",
+      "item": "Подорожник",
+      "category": "Транспорт",
+      "amount": 2000,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "20fd8fbc-33a9-42a6-9aa6-d200b0b080f6",
+      "item": "Вода и электричество",
+      "category": "Коммунальные услуги",
+      "amount": 12282,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "88a246d9-59fa-41db-8982-96fedb059278",
+      "item": "Газ",
+      "category": "Коммунальные услуги",
+      "amount": 970,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "58f48b90-2b89-4164-9ebf-de111a653b78",
+      "item": "Чехол для синтезатора",
+      "category": "Увлечения Настя",
+      "amount": 258,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9ddbd040-5a1e-41fb-bf3d-f084d8c7ce99",
+      "item": "Печенье",
+      "category": "Вредности",
+      "amount": 249,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2a638989-44f6-403a-8550-082b96cf010d",
+      "item": "Гель для душа",
+      "category": "Уход-косметика",
+      "amount": 269,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f8cee5dc-c5b9-4936-8901-b80ee83b9700",
+      "item": "Резинки",
+      "category": "Одежда Настя",
+      "amount": 166,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b82180d5-5685-4d50-9cc8-8ea856880f20",
+      "item": "Кондиционер для белья",
+      "category": "Бытовые товары",
+      "amount": 499,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8f368e0e-b087-48bc-b6c1-d5ae2c569c0b",
+      "item": "Линзы",
+      "category": "Медицина",
+      "amount": 1814,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d20264eb-1be8-4ee4-ad2d-b57cfc515fa4",
+      "item": "Средство для умывания",
+      "category": "Уход-косметика",
+      "amount": 602,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "666cca63-0d1b-4af1-9871-72aae87c525c",
+      "item": "Жидкое мыло",
+      "category": "Бытовые товары",
+      "amount": 256,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5d413266-97ef-47a1-88e3-f801218a969b",
+      "item": "Жидкое мыло",
+      "category": "Бытовые товары",
+      "amount": 255,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d26aed14-5d15-49af-af45-dbcf907c1784",
+      "item": "Влажная туалетная бумага",
+      "category": "Бытовые товары",
+      "amount": 881,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "de2c2ac5-ed06-4ae8-a2c0-cf41d70837fd",
+      "item": "Детское пюре",
+      "category": "Продукты питания",
+      "amount": 419,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "6c93fe7c-7dd4-454d-9ce4-4b6f5516eed3",
+      "item": "Печенье",
+      "category": "Вредности",
+      "amount": 234,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5072ea53-7899-4841-82b3-fdedd19aeddc",
+      "item": "Урбеч",
+      "category": "Продукты питания",
+      "amount": 370,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f977af79-a11f-4da2-8000-af1e4d4c4263",
+      "item": "Скраб для тела",
+      "category": "Уход-косметика",
+      "amount": 407,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "37c30c7a-63ae-494d-bda3-e062c9742b65",
+      "item": "Влажные салфетки",
+      "category": "Бытовые товары",
+      "amount": 596,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "73bae82a-b4e1-403b-869c-76e2b953ae29",
+      "item": "Сыворотка",
+      "category": "Уход-косметика",
+      "amount": 422,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e7c8deb9-2cf7-48ae-89c1-d1b8870adde5",
+      "item": "Шарики для завтрака",
+      "category": "Продукты питания",
+      "amount": 246,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e42c3aff-2a0e-4086-bca0-d66fd4fa415c",
+      "item": "Стиральный порошок",
+      "category": "Бытовые товары",
+      "amount": 939,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "6c6e263f-ec21-4e65-b57c-43557e7b673c",
+      "item": "Мюсли",
+      "category": "Продукты питания",
+      "amount": 234,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b08635b7-419d-4c45-bc76-3aedc086d479",
+      "item": "Мясное пюре",
+      "category": "Продукты питания",
+      "amount": 424,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "28fc3f30-ace4-4c35-a82e-44206b1ee07e",
+      "item": "Мясное пюре",
+      "category": "Продукты питания",
+      "amount": 431,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4d670b88-c905-4b2d-a045-9666c51f50c2",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 59,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "808c6b43-4b5f-4a98-973f-f447b5968a10",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "bceb92d3-7f3e-4092-9767-cf6f62c9e2f5",
+      "item": "Детское пюре",
+      "category": "Продукты питания",
+      "amount": 82,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5949bda4-deec-4b80-b92c-1b7bd6228c3c",
+      "item": "Роти",
+      "category": "Продукты питания",
+      "amount": 245,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "bd28b515-ef65-4ae0-8351-0ab977ed66e5",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 82,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0bead5d0-bbf0-4d51-845f-e8b3e4e79e1d",
+      "item": "Мясное пюре",
+      "category": "Продукты питания",
+      "amount": 182,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "036492dc-9c9f-478c-a9bc-e3a130343b03",
+      "item": "Замороженный картофель",
+      "category": "Продукты питания",
+      "amount": 279,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "dfabdb9a-c783-496e-86c1-e39338e5e204",
+      "item": "Выпечка",
+      "category": "Питание вне дома",
+      "amount": 181,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7535b02c-4b1c-44dc-ab06-9952502386c8",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 128,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "557aa479-58b6-4862-9f63-b153a13cbc1f",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 399,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "cce5185c-0032-4097-b3af-bba6b534311e",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 95,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f9ef480b-9d13-47ef-a63b-6f17da3a1635",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 39,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5a953a5c-598c-4383-9707-5fce799be882",
+      "item": "Озон-подписка",
+      "category": "Подписки",
+      "amount": 199,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "1513b21d-8589-4646-a26b-ff6d82d9b2d9",
+      "item": "Творог",
+      "category": "Продукты питания",
+      "amount": 75,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a01b58bb-e2cf-4e9e-9e59-0bf0da22c4ca",
+      "item": "Творог",
+      "category": "Продукты питания",
+      "amount": 75,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ad84b905-eb05-4e90-8236-44055b7fe6da",
+      "item": "Творожная масса",
+      "category": "Продукты питания",
+      "amount": 120,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9760f77b-1b45-4775-bfca-460deee3dd87",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 261,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4fc1f286-a472-4c3d-a9a8-09fbe45d9cd1",
+      "item": "Сахар",
+      "category": "Продукты питания",
+      "amount": 115,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4e25f1bd-39ad-4373-8fae-65b90cae7159",
+      "item": "Майонез",
+      "category": "Продукты питания",
+      "amount": 210,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "46143b97-5bc0-4142-b37d-2c03dcf0c3a3",
+      "item": "Сыр",
+      "category": "Продукты питания",
+      "amount": 180,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "61ae5d5b-eb6e-4f88-9405-59c550f7cf6e",
+      "item": "Томаты",
+      "category": "Продукты питания",
+      "amount": 237,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8665d5c8-ad8a-4325-b052-4905a502a5af",
+      "item": "Бананы",
+      "category": "Продукты питания",
+      "amount": 277,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c5d5c843-3c18-4ac5-9293-18e368d222ae",
+      "item": "Молоко",
+      "category": "Продукты питания",
+      "amount": 153,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e093391b-507b-4434-beb0-e42a5bf14718",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 125,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "23ccff16-0dc0-4eb2-abdf-e9b2b9b6ed32",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 168,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "cc84f037-9741-4494-8a76-12a93163e3cb",
+      "item": "Печенье",
+      "category": "Вредности",
+      "amount": 180,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a26dceb0-1d9b-4d37-be2d-89a55199f7cf",
+      "item": "Мармелад",
+      "category": "Вредности",
+      "amount": 150,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "04def2cc-0b02-4ed8-a570-57aa4f53704c",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 258,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "cb0742c5-6ec9-4238-9bdb-eccd578f03bf",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 112,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "97370054-0f00-44ae-b7dc-67beedc1c3bd",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 151,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "50f65035-d741-40bf-b575-297442bcadb9",
+      "item": "Макароны",
+      "category": "Продукты питания",
+      "amount": 130,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f10ebdeb-5106-47d5-abfd-7c395f06cc9c",
+      "item": "Творог",
+      "category": "Продукты питания",
+      "amount": 369,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "101012cf-9dda-4c6a-960e-57d1ca81bd1e",
+      "item": "Авокадо",
+      "category": "Продукты питания",
+      "amount": 170,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4a9ca70f-5765-4b78-adb7-6df6858d4a16",
+      "item": "Детская ряженка",
+      "category": "Продукты питания",
+      "amount": 188,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "1b8dffd8-dfa3-46cc-96c2-6fe1394edd2b",
+      "item": "Сметана",
+      "category": "Продукты питания",
+      "amount": 355,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2077791c-4c14-42a4-9086-f324fa929af8",
+      "item": "Хлеб",
+      "category": "Продукты питания",
+      "amount": 180,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "eb3beb17-08de-492d-bdaa-e84269e92306",
+      "item": "Огурцы",
+      "category": "Продукты питания",
+      "amount": 342,
+      "date": "2026-11-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f5f5441a-b37c-41ee-84a4-dd87f2ad325a",
+      "item": "Автобус",
+      "category": "Транспорт",
+      "amount": 88,
+      "date": "2026-11-22",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f7eeba45-5fa4-48c8-accb-49372b7c072a",
+      "item": "Автобус",
+      "category": "Транспорт",
+      "amount": 88,
+      "date": "2026-11-22",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "fa81dd01-4010-4c46-9bc2-e836f06cce30",
+      "item": "Дерматолог",
+      "category": "Медицина",
+      "amount": 3300,
+      "date": "2026-11-22",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "fd480d07-a14a-426f-8814-21ce5fcd2a5e",
+      "item": "Маникюр",
+      "category": "Бьюти-процедуры",
+      "amount": 2500,
+      "date": "2026-11-21",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b6abcc4b-45bd-4ff1-a144-7813a5a2fa48",
+      "item": "Ореховая смесь",
+      "category": "Продукты питания",
+      "amount": 200,
+      "date": "2026-11-21",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e2e84467-c5e8-4f58-8543-b28b414594ff",
+      "item": "Выпечка",
+      "category": "Питание вне дома",
+      "amount": 45,
+      "date": "2026-11-21",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "df8b1f9e-8d61-48e0-a17f-c8418fba0d3c",
+      "item": "Жвачка",
+      "category": "Вредности",
+      "amount": 39,
+      "date": "2026-11-21",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "3ae262c0-56c7-47e9-bce6-6920095c3189",
+      "item": "Чехол для мышки",
+      "category": "Увлечения Леша",
+      "amount": 310,
+      "date": "2026-11-21",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "31f6b2f0-783c-4e48-80a6-312a94ed0a3b",
+      "item": "Подгузники",
+      "category": "Дети",
+      "amount": 1669,
+      "date": "2026-11-21",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8b5aa69c-6fa1-42eb-99c8-d80ae821775c",
+      "item": "Витамины",
+      "category": "Медицина",
+      "amount": 771,
+      "date": "2026-11-21",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0a0dbd41-dfdf-4ff6-adc4-34fa7d8c137d",
+      "item": "Лимонад",
+      "category": "Вредности",
+      "amount": 166,
+      "date": "2026-11-21",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7ccdedec-13cb-46df-86f9-1eb7cf54b6ec",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-11-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ed93c437-f434-4a77-89ec-49087be6c44f",
+      "item": "Подорожник",
+      "category": "Транспорт",
+      "amount": 200,
+      "date": "2026-11-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "67679bea-64f2-46c2-8947-dbd02a0182e3",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "bb793f6f-46e6-4fd9-b8d5-7a5485959157",
+      "item": "Подорожник",
+      "category": "Транспорт",
+      "amount": 60,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "1243d03d-7d8e-4872-81c8-ceb735f9b368",
+      "item": "Молоко",
+      "category": "Продукты питания",
+      "amount": 153,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c90e1fae-d1a6-4cb2-bea8-a6816b400965",
+      "item": "Мармелад",
+      "category": "Вредности",
+      "amount": 50,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8a7aabf6-4ef7-4319-a491-29a4680ad258",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 112,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "78512567-4dcb-46d5-9897-d7cacd647299",
+      "item": "Мясное пюре",
+      "category": "Продукты питания",
+      "amount": 87,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "cb0e4b51-8eed-4b3b-a2b9-b5391f24abbc",
+      "item": "Мясное пюре",
+      "category": "Продукты питания",
+      "amount": 87,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5582fca9-d64d-44b2-94bb-2296898cabe1",
+      "item": "Сухарики",
+      "category": "Вредности",
+      "amount": 55,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "73130162-8aba-4470-8f6f-cd7d33a29108",
+      "item": "Сухарики",
+      "category": "Вредности",
+      "amount": 62,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "6e98fe40-e948-4a6e-aeba-95cfa26fbb42",
+      "item": "Сухарики",
+      "category": "Вредности",
+      "amount": 29,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0a4157a2-f401-4a14-a199-13d3a4b51a48",
+      "item": "Фасоль",
+      "category": "Продукты питания",
+      "amount": 125,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "cc9d4551-bcd8-4699-be41-2c67c14830ba",
+      "item": "Кукуруза",
+      "category": "Продукты питания",
+      "amount": 145,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c7b7fd60-481b-4b42-8b95-566a9a2bb49b",
+      "item": "Горошек",
+      "category": "Продукты питания",
+      "amount": 104,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "6343bd38-967e-41b3-96a3-305f4040a8b3",
+      "item": "Огурцы",
+      "category": "Продукты питания",
+      "amount": 342,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b0799632-d389-478e-8613-c40408e2338b",
+      "item": "Бананы",
+      "category": "Продукты питания",
+      "amount": 232,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "70837c4f-caa8-42cf-93d7-984248ee285a",
+      "item": "Молоко",
+      "category": "Продукты питания",
+      "amount": 180,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e8cc1c9c-13f2-4cfd-9a6a-4e811921b4d2",
+      "item": "Макароны",
+      "category": "Продукты питания",
+      "amount": 70,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "52bc8d6c-6f4a-4d3f-9499-9a66db6d075e",
+      "item": "Авокадо",
+      "category": "Продукты питания",
+      "amount": 170,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "17c42ad4-75ee-4824-a87c-a356a407ca99",
+      "item": "Детская ряженка",
+      "category": "Продукты питания",
+      "amount": 141,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2126d934-888a-4995-b5af-1f95e05dc7e6",
+      "item": "Творог",
+      "category": "Продукты питания",
+      "amount": 246,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "015ba194-a944-4421-98a0-6198dcad86ae",
+      "item": "Сметана",
+      "category": "Продукты питания",
+      "amount": 178,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "436ed886-7eef-49d0-a078-e2840619a085",
+      "item": "Хлеб",
+      "category": "Продукты питания",
+      "amount": 180,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "608183ee-2a25-46e9-a2e8-f9179eebaaeb",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 49,
+      "date": "2026-11-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "adff7ec3-ee63-4bf2-9bbf-6a5310a722ad",
+      "item": "Сплит",
+      "category": "Кредиты",
+      "amount": 530,
+      "date": "2026-11-18",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "682fe8b8-c843-4398-a3e8-d0962cde42b7",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-11-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "70486a90-ff79-4a1a-bfd8-1dfa5bbc911b",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 65,
+      "date": "2026-11-16",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2bf144d9-ca89-481b-a833-46f76a58a271",
+      "item": "Подорожник",
+      "category": "Транспорт",
+      "amount": 300,
+      "date": "2026-11-16",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a633499e-aabb-4661-882f-b63ec97e4cde",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 125,
+      "date": "2026-11-16",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0a45fe7d-d536-416a-91c9-31265ecab103",
+      "item": "ВПН",
+      "category": "Подписки",
+      "amount": 249,
+      "date": "2026-11-16",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "3a41c085-a528-4073-bd59-e6c102c30745",
+      "item": "Ветчина",
+      "category": "Продукты питания",
+      "amount": 280,
+      "date": "2026-11-16",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "40756218-0bd9-450d-9e63-91e54deaec88",
+      "item": "Влажный корм",
+      "category": "Кошки",
+      "amount": 333,
+      "date": "2026-11-16",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "30295d97-46f7-440f-b503-803f4e4e9c24",
+      "item": "Влажный корм",
+      "category": "Кошки",
+      "amount": 108,
+      "date": "2026-11-16",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9d738628-b785-4a1b-a4e9-cfb1eebb23eb",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 153,
+      "date": "2026-11-16",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "975b0694-7d1b-4d67-85a7-ae662e1f8220",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 1529,
+      "date": "2026-11-16",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8e89d11a-f482-4fac-8494-24a0a8dbc60b",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 59,
+      "date": "2026-11-16",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "76c07d67-22bd-43af-853c-6bc7e048a148",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 65,
+      "date": "2026-11-16",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e99f6106-7241-4953-95a6-17f1237144f5",
+      "item": "Коробка",
+      "category": "Дети",
+      "amount": 202,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "817e24e9-a291-49cb-abf2-fc323acc6cc0",
+      "item": "Стропа",
+      "category": "Машина",
+      "amount": 1408,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a13e9369-8f77-4ddf-8179-84f9e1ae3633",
+      "item": "Фотографии",
+      "category": "Прочее",
+      "amount": 1118,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "72e00532-ce29-4168-9d01-095fad21b492",
+      "item": "Мясное пюре",
+      "category": "Продукты питания",
+      "amount": 424,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "06104ca5-3f02-4917-9796-2ac84fd64ddb",
+      "item": "Апельсины",
+      "category": "Продукты питания",
+      "amount": 216,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4a717cc2-7403-4739-8bdf-56dc1ec42a88",
+      "item": "Яблоки",
+      "category": "Продукты питания",
+      "amount": 109,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "20a60957-c210-4a4b-a42a-b777e528df21",
+      "item": "Томаты",
+      "category": "Продукты питания",
+      "amount": 161,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ae7904a4-7551-4b20-94a6-ca2e474110eb",
+      "item": "Варенье",
+      "category": "Продукты питания",
+      "amount": 330,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "50c6e782-ca85-4b08-a224-dc1fe926d93a",
+      "item": "Меренга",
+      "category": "Вредности",
+      "amount": 442,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "3744a4d1-890d-44d1-b8dc-d4a80e260b0c",
+      "item": "Пельмени",
+      "category": "Продукты питания",
+      "amount": 540,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "85f46ff2-fb59-4996-a923-50682057b776",
+      "item": "Майонез",
+      "category": "Продукты питания",
+      "amount": 165,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7be34cce-5de2-4386-aea4-97a5aec1c855",
+      "item": "Сахар",
+      "category": "Продукты питания",
+      "amount": 55,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "af4e75cc-031b-4d97-82f9-63dd1115c288",
+      "item": "Масло",
+      "category": "Продукты питания",
+      "amount": 282,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b69ccfce-d43c-42ae-ac42-537b7962c43c",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 45,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "fbb43467-2193-47e4-b4f6-9313b3bb6bf4",
+      "item": "Кефир",
+      "category": "Продукты питания",
+      "amount": 80,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0ee735c5-0e0c-4a4a-bac5-898c83816fdb",
+      "item": "Сыр",
+      "category": "Продукты питания",
+      "amount": 330,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "78212b1d-070f-4502-8608-d9445d35be56",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 116,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "91fbbc83-84bd-4f3a-aeff-0806d343d4ae",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 133,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9d7f6364-ea2f-4ce1-893f-0e94ccf3a756",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 168,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8d47a25f-8cdf-4ee0-8b8a-819242449af7",
+      "item": "Творог",
+      "category": "Продукты питания",
+      "amount": 246,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5b7757ca-3e37-4210-a4c3-144a2d6114af",
+      "item": "Сметана",
+      "category": "Продукты питания",
+      "amount": 266,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8e8529b6-a0cf-48d7-9975-5b80cc6c4770",
+      "item": "Сливки",
+      "category": "Продукты питания",
+      "amount": 173,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2a141cdd-2141-4818-bbdd-9289def92618",
+      "item": "Молоко",
+      "category": "Продукты питания",
+      "amount": 270,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d28c5f2c-cf1a-4db8-8a06-578aa5f01770",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 59,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "86c71b0a-6fb6-4155-ad8b-9fe118be06e2",
+      "item": "Хостинг",
+      "category": "Увлечения Леша",
+      "amount": 70,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "18613a02-6e92-47d7-8870-6f8ef5cc6a6c",
+      "item": "Хостинг",
+      "category": "Увлечения Настя",
+      "amount": 70,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "58096a6c-380b-4e21-8267-10d01d14cd15",
+      "item": "Сервер",
+      "category": "Увлечения Леша",
+      "amount": 392,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "dd0ae790-db82-4027-aafd-6537a5a032a8",
+      "item": "Сервер",
+      "category": "Увлечения Настя",
+      "amount": 392,
+      "date": "2026-11-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "363339ec-f9d2-4e36-a064-f71dc28ab8d9",
+      "item": "Яндекс Плюс",
+      "category": "Подписки",
+      "amount": 449,
+      "date": "2026-11-14",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "23415821-9978-46bc-b24e-59776b57aa5f",
+      "item": "Груши",
+      "category": "Продукты питания",
+      "amount": 336,
+      "date": "2026-11-14",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "6b9c12df-a173-4ea8-a2cf-33ad15c84304",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 77,
+      "date": "2026-11-14",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "eb5b9eff-d433-436f-a8b0-b44f95786a14",
+      "item": "Хлебцы",
+      "category": "Продукты питания",
+      "amount": 85,
+      "date": "2026-11-14",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a5643b89-f678-48ea-84cb-d2cc19d204d1",
+      "item": "Хлебцы",
+      "category": "Продукты питания",
+      "amount": 83,
+      "date": "2026-11-14",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8181d5ac-2a68-48c5-9a20-c36059f663a6",
+      "item": "Болт и гайка",
+      "category": "Машина",
+      "amount": 6,
+      "date": "2026-11-14",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "92d8f994-dba6-45e8-bc8d-2989185dbd53",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-11-13",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c6475677-8919-421e-bf7f-8acdc73f54b3",
+      "item": "Нейросеть",
+      "category": "Увлечения Леша",
+      "amount": 500,
+      "date": "2026-11-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "404d7744-af18-47a1-b35d-bdbeb80d0784",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 65,
+      "date": "2026-11-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c48a41c6-c33d-425e-b312-a197322ff329",
+      "item": "Наполнитель для лотка",
+      "category": "Кошки",
+      "amount": 1129,
+      "date": "2026-11-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c8ab1bf1-248f-44ed-b04a-e56531c25da4",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 65,
+      "date": "2026-11-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f6c7eb66-aa94-4a36-be7c-b442edbdf230",
+      "item": "Молочный ломтик",
+      "category": "Вредности",
+      "amount": 144,
+      "date": "2026-11-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "1123dd08-cbe9-4210-b72b-9b0e4523e017",
+      "item": "Чупа-чупс",
+      "category": "Вредности",
+      "amount": 46,
+      "date": "2026-11-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "73f114e5-43d4-42fe-830d-91b19bce512d",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 65,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "bc8bd095-16cd-4f22-a19a-d5602e147216",
+      "item": "Ароматизаторы",
+      "category": "Машина",
+      "amount": 269,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5fa50984-198f-4ee4-8482-aa9f878f4ee1",
+      "item": "Автовизитка",
+      "category": "Машина",
+      "amount": 185,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4dfbf4e6-266e-40b7-b182-fdef948002b0",
+      "item": "Фонарь на лоб",
+      "category": "Машина",
+      "amount": 247,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ae350fe5-db0d-4622-9194-1514eb5db557",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 65,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "3f726784-8384-429d-9211-e545414f3289",
+      "item": "Бананы",
+      "category": "Продукты питания",
+      "amount": 191,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a3254788-4fc5-4372-ba06-467b5a98181b",
+      "item": "Меренга",
+      "category": "Вредности",
+      "amount": 108,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b53bd7fe-e38f-4ade-8744-c064af3c08b5",
+      "item": "Творожный сыр",
+      "category": "Продукты питания",
+      "amount": 100,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "97a18b4e-bca4-455c-85c3-dbd5c90c4b9b",
+      "item": "Конфеты",
+      "category": "Вредности",
+      "amount": 126,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "db0966bc-3c49-4068-b105-31f7c74f8649",
+      "item": "Мармелад",
+      "category": "Вредности",
+      "amount": 60,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d31af678-0855-4fde-98c8-9110f869e8be",
+      "item": "Творог",
+      "category": "Продукты питания",
+      "amount": 160,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4a967856-e4f3-4b8c-b221-0c9387fa4343",
+      "item": "Авокадо",
+      "category": "Продукты питания",
+      "amount": 200,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e303e4a0-1d72-42a2-8c4c-6efbb0f4bd2f",
+      "item": "Мармелад",
+      "category": "Вредности",
+      "amount": 90,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4f7fd6de-4fed-4592-be0f-18fdf92c2a16",
+      "item": "Торт",
+      "category": "Вредности",
+      "amount": 385,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8d33a83b-fb22-4c36-af3a-5cbf2616dbc5",
+      "item": "Конфеты",
+      "category": "Вредности",
+      "amount": 150,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "96c6b6ce-d9cf-4f09-8808-7a06bcdb8b2e",
+      "item": "Хлеб",
+      "category": "Продукты питания",
+      "amount": 71,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "55a34013-d51a-449a-9120-cc0781d3ab55",
+      "item": "Пакет",
+      "category": "Бытовые товары",
+      "amount": 10,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5bbb6887-f116-4240-bc3d-1f735e874e11",
+      "item": "Влажный корм",
+      "category": "Кошки",
+      "amount": 70,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "33ab06aa-e8bc-492d-80f8-a143a56cede8",
+      "item": "Лимонад",
+      "category": "Вредности",
+      "amount": 288,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "89be1b3c-e085-4139-b4a9-9ecfe1b5ddd0",
+      "item": "Огурцы",
+      "category": "Продукты питания",
+      "amount": 120,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0a2e84c0-43f8-4bd3-b32b-aeb3a3e389d5",
+      "item": "Молоко",
+      "category": "Продукты питания",
+      "amount": 360,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "6620f6e7-039e-4d75-bb82-c7af862312d9",
+      "item": "Огурцы",
+      "category": "Продукты питания",
+      "amount": 160,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a08f20ea-32eb-48fb-9bb8-b628492d2bf6",
+      "item": "Сметана",
+      "category": "Продукты питания",
+      "amount": 266,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "15a7fecf-f42f-4470-a13f-3fa35b23e2d4",
+      "item": "Хлеб",
+      "category": "Продукты питания",
+      "amount": 140,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e9f9c9e6-bad8-4b44-a521-2b750e96e700",
+      "item": "Туалетная бумага",
+      "category": "Бытовые товары",
+      "amount": 240,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c4fa57ed-7666-478a-a793-eb6795da12b7",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 550,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8b76ef32-9789-4950-baef-1ef3c0c84207",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 49,
+      "date": "2026-11-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "6fa03b68-22f4-4b97-b934-dabe81d65d0e",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-11-10",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "66e48104-f124-4544-a10a-7e3e300ea1f6",
+      "item": "Подарок Максу",
+      "category": "Прочее",
+      "amount": 3000,
+      "date": "2026-11-10",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "6a954a26-1ab0-4ded-ae97-71419b921e86",
+      "item": "Штраф",
+      "category": "Машина",
+      "amount": 2250,
+      "date": "2026-11-10",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "3adbb7fb-3ad8-4ad8-8fea-4c6d13b5a190",
+      "item": "Нотариус",
+      "category": "Подписки",
+      "amount": 800,
+      "date": "2026-11-09",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "da8b7e48-6075-4b6b-9dcb-50d708aaddc6",
+      "item": "Чехол для телефона",
+      "category": "Одежда Леша",
+      "amount": 507,
+      "date": "2026-11-09",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "59841cb0-4358-4ad8-886e-c671e680f4b6",
+      "item": "Лимонад",
+      "category": "Вредности",
+      "amount": 240,
+      "date": "2026-11-09",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "883b89a3-946f-4d59-b893-6bf6973c7648",
+      "item": "Нейросеть",
+      "category": "Увлечения Леша",
+      "amount": 1689,
+      "date": "2026-11-09",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2f1f3323-93f4-47e0-bf18-4099ab1551b8",
+      "item": "Лимонад",
+      "category": "Вредности",
+      "amount": 258,
+      "date": "2026-11-09",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "df38701d-bb28-4ad2-81d2-801f9c20f350",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 198,
+      "date": "2026-11-09",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "88c50b9b-a53f-4202-86f7-4ba9b41fdbed",
+      "item": "Печенье",
+      "category": "Вредности",
+      "amount": 99,
+      "date": "2026-11-09",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "31afb075-2838-4051-82cf-986ac576f6ac",
+      "item": "Роти",
+      "category": "Продукты питания",
+      "amount": 588,
+      "date": "2026-11-09",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4a6674ab-b45a-4617-a0c4-8468f7087843",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 39,
+      "date": "2026-11-09",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f580520f-53ce-47ed-bb76-90c12ba13acc",
+      "item": "ВПН",
+      "category": "Подписки",
+      "amount": 300,
+      "date": "2026-11-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7b3f28ac-3ef9-4acc-82df-c9a0eacf5689",
+      "item": "Мюсли",
+      "category": "Продукты питания",
+      "amount": 250,
+      "date": "2026-11-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7c2f2b50-34fd-4c6e-b7a1-a8e1ac6edb78",
+      "item": "Машинка",
+      "category": "Дети",
+      "amount": 182,
+      "date": "2026-11-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "3a923c22-dc19-4527-b13e-c2770cf9361b",
+      "item": "Мармелад",
+      "category": "Вредности",
+      "amount": 100,
+      "date": "2026-11-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b6566d04-d2e3-448b-a8b5-70d38b62a949",
+      "item": "Подгузники",
+      "category": "Дети",
+      "amount": 1863,
+      "date": "2026-11-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a0313142-3fbe-4aca-bd47-ddd8d406bd11",
+      "item": "Пакеты для вакуумирования",
+      "category": "Бытовые товары",
+      "amount": 645,
+      "date": "2026-11-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "1fc6f08a-d618-48da-b073-41b8b9b8327f",
+      "item": "Кромка для мебели",
+      "category": "Ремонт",
+      "amount": 490,
+      "date": "2026-11-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c6676575-5103-4d16-b75c-0b8614c9345d",
+      "item": "Мука",
+      "category": "Продукты питания",
+      "amount": 130,
+      "date": "2026-11-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "914316c5-7b3e-438b-a39f-0d651aaf2a98",
+      "item": "Салфетки",
+      "category": "Бытовые товары",
+      "amount": 106,
+      "date": "2026-11-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c5b94683-ac0b-4d36-8219-8fbb5d680671",
+      "item": "Конфеты",
+      "category": "Вредности",
+      "amount": 118,
+      "date": "2026-11-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b1a7a0e7-5a63-4f12-928c-c2ffbc7e2cf7",
+      "item": "Пакет",
+      "category": "Бытовые товары",
+      "amount": 11,
+      "date": "2026-11-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "57b08dae-162f-4d52-8731-0926134cafb7",
+      "item": "Молоко",
+      "category": "Продукты питания",
+      "amount": 172,
+      "date": "2026-11-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "96df0399-2536-4712-9554-0e920df4a998",
+      "item": "Кромка для мебели",
+      "category": "Ремонт",
+      "amount": 705,
+      "date": "2026-11-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8c21cf33-0b15-4391-93c0-a292df42e462",
+      "item": "Мясное пюре",
+      "category": "Продукты питания",
+      "amount": 431,
+      "date": "2026-11-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0bd2f9d4-4bbd-497c-9df2-7d0c08fc8938",
+      "item": "Раствор для линз",
+      "category": "Медицина",
+      "amount": 554,
+      "date": "2026-11-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "00139991-4163-400b-9630-219978697843",
+      "item": "Таблетки для ПММ",
+      "category": "Бытовые товары",
+      "amount": 779,
+      "date": "2026-11-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9aca6e83-95c1-40bd-bbac-0ec7f774d1a8",
+      "item": "Подарок Рите",
+      "category": "Прочее",
+      "amount": 2000,
+      "date": "2026-11-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "3ef69304-d828-4da7-87ff-603572e5a307",
+      "item": "Ведро",
+      "category": "Ремонт",
+      "amount": 325,
+      "date": "2026-11-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "27f97768-303a-406d-b2bc-844afa3ceba1",
+      "item": "Миксер для смеси",
+      "category": "Ремонт",
+      "amount": 385,
+      "date": "2026-11-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "098533c3-4d40-4611-ab2b-5a1f6ee648d6",
+      "item": "Куриное филе",
+      "category": "Продукты питания",
+      "amount": 3025,
+      "date": "2026-11-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a3bd6b09-58dd-4995-b0f2-5158e95322b8",
+      "item": "Куриные ножки",
+      "category": "Продукты питания",
+      "amount": 2075,
+      "date": "2026-11-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "416d0ea3-14a3-4ded-8d27-58f1c8cbd170",
+      "item": "Молоко",
+      "category": "Продукты питания",
+      "amount": 180,
+      "date": "2026-11-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7f0ddb96-67ad-4082-a642-63efd18419a0",
+      "item": "Творог",
+      "category": "Продукты питания",
+      "amount": 567,
+      "date": "2026-11-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "fb20fd6f-70fd-4736-9050-1caf89944f4f",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 65,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7d195750-6b09-4c52-bece-647cbaa6296e",
+      "item": "Подорожник",
+      "category": "Транспорт",
+      "amount": 1000,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "cd3b64a2-4ea9-4bee-8f58-66ecb493c050",
+      "item": "Батарейки",
+      "category": "Бытовые товары",
+      "amount": 194,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "be4a13c7-e000-4e70-bf7d-9ce4cfed47cf",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 975,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "620f169c-a5d2-420c-8fb9-480c6ea7df3d",
+      "item": "Витамины",
+      "category": "Медицина",
+      "amount": 585,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d1728555-0053-48d9-870f-60ac951e8c85",
+      "item": "Кофе",
+      "category": "Продукты питания",
+      "amount": 877,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "dc949eac-7993-49bb-88ea-e59233202a3d",
+      "item": "Орешки",
+      "category": "Вредности",
+      "amount": 160,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7d454904-6576-487e-9fa7-97c34e26770a",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 65,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c30b3bc7-2e1c-4d1f-b08d-eb2b77bb136b",
+      "item": "Молоко",
+      "category": "Продукты питания",
+      "amount": 150,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ef323641-4606-4e97-b053-0352747c3586",
+      "item": "Дезодорант",
+      "category": "Уход-косметика",
+      "amount": 452,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2103f9a3-ced7-4685-8e95-aa43eb55d073",
+      "item": "Шампунь",
+      "category": "Уход-косметика",
+      "amount": 299,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f6b8f6f3-3235-4b18-b4e1-5253c790d497",
+      "item": "Бальзам",
+      "category": "Уход-косметика",
+      "amount": 329,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9c908e28-b44c-4447-a775-f45905ffa42c",
+      "item": "Влажные салфетки",
+      "category": "Бытовые товары",
+      "amount": 572,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9d5f550e-0c02-48a2-a54e-9b9b5645909b",
+      "item": "Томаты",
+      "category": "Продукты питания",
+      "amount": 96,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0e2afcdb-be38-4172-b8d3-cf5352c20960",
+      "item": "Бананы",
+      "category": "Продукты питания",
+      "amount": 333,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f60c85dc-87e8-4122-b796-4348b00b1e59",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 151,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b1f39105-7b00-45b4-bc9b-befedd44e194",
+      "item": "Макароны",
+      "category": "Продукты питания",
+      "amount": 70,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "6dfe77f0-97a5-4ca1-90e4-1b976c745645",
+      "item": "Яйца",
+      "category": "Продукты питания",
+      "amount": 238,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a3df5fb6-2e1c-4e67-becd-3f3bf0cb18fc",
+      "item": "Авокадо",
+      "category": "Продукты питания",
+      "amount": 187,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b29410a9-35dd-427c-b301-653c64dbb10e",
+      "item": "Печенье",
+      "category": "Вредности",
+      "amount": 76,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "6df7ceae-2940-4002-9ecd-be72df25b4b9",
+      "item": "Печенье",
+      "category": "Вредности",
+      "amount": 130,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "62b74d26-e4b0-4774-a82e-b1fe85aacfe9",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 151,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "aea83918-e49f-4231-9b03-2eb00898a8ea",
+      "item": "Огурцы",
+      "category": "Продукты питания",
+      "amount": 190,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5c4377ef-1bc0-452b-b4fe-41278f79fe5a",
+      "item": "Сметана",
+      "category": "Продукты питания",
+      "amount": 178,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "303265b2-593b-4cea-992b-a748c4d553e9",
+      "item": "Макароны",
+      "category": "Продукты питания",
+      "amount": 55,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b056deee-ba9f-49e3-8cf4-a47a030f469b",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 142,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0e6cef1d-3344-4efa-b82b-fc4d355c5773",
+      "item": "Хлеб",
+      "category": "Продукты питания",
+      "amount": 210,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9fd431f4-0347-419f-80cd-e0264f7b8567",
+      "item": "Йогурт",
+      "category": "Продукты питания",
+      "amount": 46,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "da99cfd7-ea6f-4aeb-8631-63f631735d0c",
+      "item": "Йогурт",
+      "category": "Продукты питания",
+      "amount": 46,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "43f97246-14c9-4185-9c1c-2555d493a061",
+      "item": "Ряженка",
+      "category": "Продукты питания",
+      "amount": 94,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9542fe48-42f9-4dcd-bc5c-2560a15b0491",
+      "item": "Кетчуп",
+      "category": "Продукты питания",
+      "amount": 240,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "22512d91-38dd-4530-a38e-8661e435dec9",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 116,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "da25b794-681c-4fb3-8826-e76f7e789540",
+      "item": "Тесто",
+      "category": "Продукты питания",
+      "amount": 184,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ea25cb56-324e-4953-82ac-bcb8179f3bba",
+      "item": "Гречка",
+      "category": "Продукты питания",
+      "amount": 120,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ff066e03-1957-4985-bb9e-b51158291c66",
+      "item": "Пельмени",
+      "category": "Продукты питания",
+      "amount": 540,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "16c78764-e46b-4e3b-8c80-41ded1bdab45",
+      "item": "Творог",
+      "category": "Продукты питания",
+      "amount": 248,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c6798a02-1d74-457f-805b-392798f1f7f4",
+      "item": "Йогурт",
+      "category": "Продукты питания",
+      "amount": 47,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e3d0028d-7faa-4245-8707-8d0aab120772",
+      "item": "Детское пюре",
+      "category": "Продукты питания",
+      "amount": 172,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c20f6157-df3a-421e-aff2-63f5cd48853a",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 112,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d2ac41c3-4e6a-4494-ad50-932fca203aa5",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 550,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "48b9159c-7a16-4889-965c-546d32ea7a6e",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 49,
+      "date": "2026-11-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0802bbb1-5d2e-4bfe-b80e-90eb25c2f4f9",
+      "item": "Д/р коллеги",
+      "category": "Прочее",
+      "amount": 300,
+      "date": "2026-11-05",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4ea6fa4c-140a-4e1b-b742-3a9cf6c0958e",
+      "item": "Шиномонтаж",
+      "category": "Машина",
+      "amount": 3000,
+      "date": "2026-11-05",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "de5aeaee-0b52-43e0-8bdb-287ec1ae27bd",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 68,
+      "date": "2026-11-04",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4cc97c4a-dc82-46c9-ae71-64ebde08aac5",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 73,
+      "date": "2026-11-04",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f2e10c40-3661-46f3-aa27-339e3bef36ef",
+      "item": "Лимонад",
+      "category": "Вредности",
+      "amount": 116,
+      "date": "2026-11-04",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7b017f06-02d3-49ee-920e-b44aa882c815",
+      "item": "Пакет",
+      "category": "Бытовые товары",
+      "amount": 12,
+      "date": "2026-11-04",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "43df632c-83fe-45ba-8263-bf0677762528",
+      "item": "Кондиционер для белья",
+      "category": "Бытовые товары",
+      "amount": 230,
+      "date": "2026-11-04",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a32d747c-d2b0-41ed-b381-a59914394b84",
+      "item": "Бананы",
+      "category": "Продукты питания",
+      "amount": 174,
+      "date": "2026-11-04",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d571c1f4-c69b-4150-bd4b-c2b432d47475",
+      "item": "Чипсы",
+      "category": "Вредности",
+      "amount": 195,
+      "date": "2026-11-04",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5ed56d48-8e8a-4eaa-b889-cf589067b625",
+      "item": "Конфеты",
+      "category": "Вредности",
+      "amount": 62,
+      "date": "2026-11-04",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a1dc898f-ea85-4993-8d78-4cb179129d85",
+      "item": "Конфеты",
+      "category": "Вредности",
+      "amount": 147,
+      "date": "2026-11-04",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d96ed934-9e3c-4196-9ffe-b514676ee5eb",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 200,
+      "date": "2026-11-04",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0c29c10d-cce0-40fa-8429-7fb212524792",
+      "item": "Мармелад",
+      "category": "Вредности",
+      "amount": 90,
+      "date": "2026-11-04",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "12afa47c-7197-4f25-b2bb-fd5ddd68da86",
+      "item": "Лимонад",
+      "category": "Вредности",
+      "amount": 360,
+      "date": "2026-11-04",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "144db651-8063-4c59-b4d4-ee5defea10c0",
+      "item": "Подгузники",
+      "category": "Дети",
+      "amount": 1784,
+      "date": "2026-11-04",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "87876529-aa78-4a75-8667-eb3d56da07e9",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-11-03",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9476edfe-bf05-4f1f-bd06-9dbe2b5e1982",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 203,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0f1c0e11-e26e-4c60-8784-a7940912091b",
+      "item": "Бананы",
+      "category": "Продукты питания",
+      "amount": 191,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "945cc0cf-8711-43db-91d3-ab621c488a63",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 151,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2b8f041c-7ec9-4d1e-952c-16f4b36bbb31",
+      "item": "Перец",
+      "category": "Продукты питания",
+      "amount": 107,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "81266eed-1d65-48be-80be-0e38a28a3fed",
+      "item": "Груши",
+      "category": "Продукты питания",
+      "amount": 320,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7ec45ca9-c097-46ba-85a5-ca572cbbe01b",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 76,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "6d359f0f-6dbd-4f0f-a8de-df4945eecea7",
+      "item": "Авокадо",
+      "category": "Продукты питания",
+      "amount": 197,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "aba58c6f-77ab-4d1f-a370-7b9029616b9e",
+      "item": "Молоко",
+      "category": "Продукты питания",
+      "amount": 450,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d5a45458-6521-4681-b718-5d1e4f1fb719",
+      "item": "Печенье",
+      "category": "Вредности",
+      "amount": 188,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d3f7f2ff-1de4-4c96-b63e-9ca4c1d61b93",
+      "item": "Огурцы",
+      "category": "Продукты питания",
+      "amount": 150,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e19635cb-8492-4068-ae46-35109d8a68d7",
+      "item": "Сметана",
+      "category": "Продукты питания",
+      "amount": 261,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d801e5be-730b-49d9-a07b-587e4375d7ea",
+      "item": "Хлеб",
+      "category": "Продукты питания",
+      "amount": 126,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "682c6027-e882-4b92-992a-9fe94a803e6b",
+      "item": "Сыр",
+      "category": "Продукты питания",
+      "amount": 330,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ab9dd3c9-2395-4021-bf2b-8816c4cca217",
+      "item": "Томаты",
+      "category": "Продукты питания",
+      "amount": 190,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b0ad8f47-bcce-4d76-8ea8-c25cd56d1987",
+      "item": "Йогурт",
+      "category": "Продукты питания",
+      "amount": 104,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "1e39d619-e760-43db-a40f-3ce2c22b6eff",
+      "item": "Влажный корм",
+      "category": "Кошки",
+      "amount": 333,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d784aa21-95a8-4a40-8792-79039001ec3c",
+      "item": "Куриные ножки",
+      "category": "Продукты питания",
+      "amount": 280,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0570d9a8-2658-46fd-bb2a-bb5587296b4f",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 120,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2d1269b5-88d1-41a6-8df8-ded08adcd03f",
+      "item": "Влажный корм",
+      "category": "Кошки",
+      "amount": 111,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "88357af7-f3d5-43b7-ab42-58426009123d",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 116,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "04e9917d-a6a0-42bc-9f11-e5154a9a8bb4",
+      "item": "Гречка",
+      "category": "Продукты питания",
+      "amount": 63,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f4942cc1-2625-4ac4-a874-b5a34cd46d4c",
+      "item": "Творог",
+      "category": "Продукты питания",
+      "amount": 230,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "3ce0bee8-4e20-45f4-b55b-ae2dc004c7cb",
+      "item": "Йогурт",
+      "category": "Продукты питания",
+      "amount": 206,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ad94b7af-ac4b-4259-adf4-51e899bc37b6",
+      "item": "Прокладки",
+      "category": "Медицина",
+      "amount": 73,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0cda5e9a-299e-47b8-9c79-6ff8392fb425",
+      "item": "Йогурт",
+      "category": "Продукты питания",
+      "amount": 104,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "408ed87c-04dc-4465-b756-ff4036c9d699",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 550,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "316c26a0-f0c2-4db0-bb02-26b6def301f1",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 60,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "21a5089d-ea2e-49e2-b936-20b42ffd5661",
+      "item": "Автосервис",
+      "category": "Машина",
+      "amount": 2038,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "455659c3-9abb-41d1-8dc8-034b58745aee",
+      "item": "Автосервис",
+      "category": "Машина",
+      "amount": 6104,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a19608b1-e6d1-43ac-829f-e98d52837133",
+      "item": "Ремсостав",
+      "category": "Ремонт",
+      "amount": 509,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5284c264-5cdb-4886-9a7c-0f19fd82d14d",
+      "item": "Топливо",
+      "category": "Машина",
+      "amount": 2000,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e81729f9-d2c4-4299-9b68-426cce70e5de",
+      "item": "Повязка",
+      "category": "Одежда Настя",
+      "amount": 655,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "fcccfe2c-2a85-4559-b59d-485f6338073b",
+      "item": "Куртка",
+      "category": "Одежда Настя",
+      "amount": 6579,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5ff01954-d18c-4343-b91e-df8a784ca7fc",
+      "item": "Коврик детский",
+      "category": "Дети",
+      "amount": 1833,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4332a0fb-a5e1-47dc-ba35-c1b9c7d74fb9",
+      "item": "Шапка",
+      "category": "Одежда Настя",
+      "amount": 904,
+      "date": "2026-11-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "07da7e6c-bb06-4508-a1e8-b8db4c3cc500",
+      "item": "Мобильная связь Леши",
+      "category": "Подписки",
+      "amount": 1600,
+      "date": "2026-10-31",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "33610aa9-fdc1-4bce-9f2d-289b2297e615",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 230,
+      "date": "2026-10-31",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7e0ec97f-a8d7-4305-9a29-a7e488b14c13",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 336,
+      "date": "2026-10-31",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8f60fb3f-34c6-444f-86d9-55610f8815c6",
+      "item": "Штраф",
+      "category": "Машина",
+      "amount": 4449,
+      "date": "2026-10-31",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f4e6e79c-aa97-40be-8179-a4430a7ec76e",
+      "item": "Аттракционы",
+      "category": "Развлечения",
+      "amount": 1000,
+      "date": "2026-10-31",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9937ba1d-6ff1-457b-80e7-d2fd4da7888d",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-10-30",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "fa64ae3b-9e6b-4d22-b157-11f5e26e834e",
+      "item": "Мобильная связь Насти",
+      "category": "Подписки",
+      "amount": 814,
+      "date": "2026-10-30",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "18b37335-0d75-43b8-b65b-9297ed0cdada",
+      "item": "Обед на работе",
+      "category": "Питание вне дома",
+      "amount": 272,
+      "date": "2026-10-29",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "91e59f9e-c861-4eab-8915-570b8b547318",
+      "item": "Д/р коллеги",
+      "category": "Прочее",
+      "amount": 300,
+      "date": "2026-10-29",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "db029495-f085-48d1-970c-099bb45e1704",
+      "item": "Вечер с коллегами",
+      "category": "Развлечения",
+      "amount": 1420,
+      "date": "2026-10-29",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "bcd7215e-1405-4dd1-865a-d3d446aab3f5",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 65,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "83a21fc7-ed9e-414a-bbaf-2a11009a148d",
+      "item": "Сплит за стиральную машину",
+      "category": "Дом",
+      "amount": 3260,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "70141657-b10e-43f5-b781-d31e02b02264",
+      "item": "Щетка для кошек",
+      "category": "Кошки",
+      "amount": 234,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b5e6c348-e812-4892-975d-d39d2b02809b",
+      "item": "Кокосовый субстрат",
+      "category": "Бытовые товары",
+      "amount": 127,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "16f2c656-1b0e-4a00-9dd3-92a623a68d3c",
+      "item": "Перлит",
+      "category": "Бытовые товары",
+      "amount": 169,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "29e792f1-9c68-4f26-a135-fda19b1e03fa",
+      "item": "Грунт",
+      "category": "Бытовые товары",
+      "amount": 367,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2401913b-da42-4dbc-a4c3-26b4747ad9e6",
+      "item": "Семена для травы",
+      "category": "Бытовые товары",
+      "amount": 139,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0c3e99fe-e08f-4e0d-8c13-d20015d615eb",
+      "item": "Обед на работе",
+      "category": "Питание вне дома",
+      "amount": 459,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f3e4faab-05a1-4868-8029-914c9ae48e8f",
+      "item": "Молоко",
+      "category": "Продукты питания",
+      "amount": 465,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "50e161f0-bd93-402c-84bf-4c9d4fe281ac",
+      "item": "Сметана",
+      "category": "Продукты питания",
+      "amount": 170,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "33d48178-8aec-4f85-a3a5-872500571e08",
+      "item": "Хлеб",
+      "category": "Продукты питания",
+      "amount": 99,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "fbf827e1-40ee-4932-a084-3ed42a3313d5",
+      "item": "Бананы",
+      "category": "Продукты питания",
+      "amount": 296,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8fae163a-808c-4fcb-bcbb-38c15c277f0f",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 212,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "cd15959f-2767-406e-8385-9d8481d7379c",
+      "item": "Сыр",
+      "category": "Продукты питания",
+      "amount": 360,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5bf95e7b-f841-4472-958d-444578733709",
+      "item": "Чупа-чупс",
+      "category": "Вредности",
+      "amount": 64,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ebd7f4c0-c019-4995-8db3-49c2c9b2cf4b",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 180,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c23c7794-ec9a-4101-a404-5de66ef8102c",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 106,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a2cfc98b-0dd5-4184-a7c0-eb904ee88361",
+      "item": "Йогурт",
+      "category": "Продукты питания",
+      "amount": 100,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8976db5f-e382-46cf-999d-8a01802c114a",
+      "item": "Сыр",
+      "category": "Продукты питания",
+      "amount": 470,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d139015a-3a92-4697-a157-38fba8c125e1",
+      "item": "Сыр",
+      "category": "Продукты питания",
+      "amount": 470,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5ae98e00-be4c-4bd6-ab72-eb7d98007440",
+      "item": "Мясное пюре",
+      "category": "Продукты питания",
+      "amount": 152,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "6c5404cb-9d8f-428a-89b1-a170f64af155",
+      "item": "Детское пюре",
+      "category": "Продукты питания",
+      "amount": 206,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e9038441-eb11-4e4e-ba12-a0f056ad9db8",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 180,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7dbf467f-c21b-4213-871a-8f2ae38a3327",
+      "item": "Сосиски",
+      "category": "Продукты питания",
+      "amount": 270,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2222ebd0-278d-44f2-81f5-309dc39f1e81",
+      "item": "Творог",
+      "category": "Продукты питания",
+      "amount": 210,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "39a39a27-7453-4cc6-b2d9-79f7ab17173c",
+      "item": "Печенье",
+      "category": "Вредности",
+      "amount": 110,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "bfd98e1f-bd80-45c4-9def-bde572e6d500",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 49,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7b9d7745-c104-4867-a2ed-d315af0616d9",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 65,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "6b8df1e6-6370-4e69-b1fa-2dae9ee2097e",
+      "item": "Мясное пюре",
+      "category": "Продукты питания",
+      "amount": 472,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "23763e70-dc0f-4b51-a023-882a18fa7b35",
+      "item": "Средство для труб",
+      "category": "Бытовые товары",
+      "amount": 554,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c7fb2d72-6750-4e4d-a0af-d61210d5b67d",
+      "item": "Средство для труб",
+      "category": "Бытовые товары",
+      "amount": 554,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "64613a89-0f72-4943-bd32-800b10792719",
+      "item": "Мясное пюре",
+      "category": "Продукты питания",
+      "amount": 443,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c8e77869-6386-4902-84a7-519e8de1b3b1",
+      "item": "Мясное пюре",
+      "category": "Продукты питания",
+      "amount": 431,
+      "date": "2026-10-28",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "1fe01b78-5394-4366-a5a2-d24dc4aa3f8a",
+      "item": "Уголки для мебели",
+      "category": "Ремонт",
+      "amount": 202,
+      "date": "2026-10-27",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ddc50cd4-a6a4-4797-b767-1616ec44ad98",
+      "item": "Д/р коллеги",
+      "category": "Прочее",
+      "amount": 500,
+      "date": "2026-10-27",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c063e132-5210-47b0-b18d-7268c340ef9b",
+      "item": "Лимонад",
+      "category": "Вредности",
+      "amount": 140,
+      "date": "2026-10-26",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4580c6ef-664d-4af4-bf41-8d7ab005626c",
+      "item": "Сосиски",
+      "category": "Продукты питания",
+      "amount": 280,
+      "date": "2026-10-26",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f6757670-e152-411f-93b3-b0e773eb0b42",
+      "item": "Д/р коллеги",
+      "category": "Прочее",
+      "amount": 500,
+      "date": "2026-10-26",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ae7aa4fc-0403-4931-b33b-68791c62e6d3",
+      "item": "Наклейки-снежинки",
+      "category": "Прочее",
+      "amount": 140,
+      "date": "2026-10-26",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c752c7f2-e9fd-44cb-8c89-d8354da1fa71",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 330,
+      "date": "2026-10-26",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ad1ba476-6ac7-469b-8702-d411dae8bcb0",
+      "item": "Машинка",
+      "category": "Дети",
+      "amount": 180,
+      "date": "2026-10-26",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8a1b1ac7-658f-4057-b79d-e650997a2412",
+      "item": "Машинка",
+      "category": "Дети",
+      "amount": 180,
+      "date": "2026-10-26",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "da560997-3ded-47a2-84be-5595f3e23094",
+      "item": "Пистолет",
+      "category": "Дети",
+      "amount": 100,
+      "date": "2026-10-26",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0cbf7b30-5872-44de-a19f-d2e4b3a08d44",
+      "item": "Конфеты",
+      "category": "Вредности",
+      "amount": 70,
+      "date": "2026-10-26",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "03283e61-2d61-489f-b8ea-2ef8d9b9de2a",
+      "item": "Шоколадное яйцо",
+      "category": "Вредности",
+      "amount": 150,
+      "date": "2026-10-26",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c744a173-0996-49b9-9304-311f77e89893",
+      "item": "Шоколадное яйцо",
+      "category": "Вредности",
+      "amount": 150,
+      "date": "2026-10-26",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "dca14644-1133-4279-9eaf-49f104c2bc4d",
+      "item": "Лимонад",
+      "category": "Вредности",
+      "amount": 540,
+      "date": "2026-10-25",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a4005f73-2282-48ca-815b-6e9409209f14",
+      "item": "Детское пюре",
+      "category": "Продукты питания",
+      "amount": 164,
+      "date": "2026-10-25",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "292e618d-e07d-4f60-9bcb-dd34234b84b1",
+      "item": "Мясное пюре",
+      "category": "Продукты питания",
+      "amount": 231,
+      "date": "2026-10-25",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7c25d859-df43-4dd5-b245-b6581aef18bf",
+      "item": "Мясное пюре",
+      "category": "Продукты питания",
+      "amount": 231,
+      "date": "2026-10-25",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "3f85a2e9-d679-410a-b61f-818b3ef1dfb3",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 156,
+      "date": "2026-10-25",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "731dbf99-23c7-4ab2-bd1d-cdee907a3abc",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 190,
+      "date": "2026-10-25",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "bef3281a-253f-4bb3-9c13-a05685e0ee7e",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 88,
+      "date": "2026-10-25",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7050349d-8029-4529-a0bd-db2d8a2817f3",
+      "item": "Чипсы",
+      "category": "Вредности",
+      "amount": 199,
+      "date": "2026-10-25",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d6b42265-8c1d-45fd-a768-2da6024ac41c",
+      "item": "Леденцы",
+      "category": "Вредности",
+      "amount": 50,
+      "date": "2026-10-25",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "381c1bcd-8ec9-4eaa-bc6b-eec8d8cb1771",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 39,
+      "date": "2026-10-25",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "de1e3e92-dd45-42ae-8ad5-4049af6cc7d1",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-10-25",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "cf2d4205-2741-409b-b620-8e0ae870a172",
+      "item": "Ресницы",
+      "category": "Бьюти-процедуры",
+      "amount": 3300,
+      "date": "2026-10-25",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4f2d9ba2-0e2f-478c-9677-c55078a6e2e8",
+      "item": "Зубная паста",
+      "category": "Бытовые товары",
+      "amount": 318,
+      "date": "2026-10-24",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b91ea7ca-3b6b-44f3-9aa3-67fd876eca99",
+      "item": "Гель для стирки",
+      "category": "Бытовые товары",
+      "amount": 954,
+      "date": "2026-10-24",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c33d18a5-b800-4934-a1b4-2f773b99be1a",
+      "item": "Зубная паста",
+      "category": "Бытовые товары",
+      "amount": 178,
+      "date": "2026-10-24",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d2cf3d42-e0fc-4ace-8bf0-442411644cf3",
+      "item": "Краска для бровей",
+      "category": "Уход-косметика",
+      "amount": 840,
+      "date": "2026-10-24",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "57785fd9-96e0-4ef1-a14a-f11664215127",
+      "item": "Средство для унитаза",
+      "category": "Бытовые товары",
+      "amount": 182,
+      "date": "2026-10-24",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "43b05bb0-4296-49b8-baef-0102176ea258",
+      "item": "Наполнитель для лотка",
+      "category": "Кошки",
+      "amount": 1372,
+      "date": "2026-10-24",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "63c091e9-65d0-42d0-a286-a9cab3540db0",
+      "item": "Подгузники",
+      "category": "Дети",
+      "amount": 1752,
+      "date": "2026-10-24",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d2b5b0f1-cc08-4740-a37b-1a46bbc61b25",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 357,
+      "date": "2026-10-24",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "bb944090-d31c-42a1-86c2-ef59085b5d59",
+      "item": "Клеммники",
+      "category": "Машина",
+      "amount": 195,
+      "date": "2026-10-24",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "1ee65763-4315-4d19-bf52-bb13b9564d2d",
+      "item": "Отдых",
+      "category": "Накопления",
+      "amount": 6400,
+      "date": "2026-10-24",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7da5fc73-c548-4ba2-b4bf-b651ff5a4141",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0045dc5b-7aa8-42f8-93fc-770d206cbb1c",
+      "item": "Конфеты",
+      "category": "Вредности",
+      "amount": 119,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2c2656f2-2407-477b-81c5-af64a46ac73b",
+      "item": "Лимонад",
+      "category": "Вредности",
+      "amount": 270,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "08f16384-5891-4fc4-a918-3e2156a78429",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 95,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "082f3247-3dd2-4bb9-9908-bb5549426157",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 108,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5ec2d1bd-bc8c-4283-b31b-070c3b44efb5",
+      "item": "Детское пюре",
+      "category": "Продукты питания",
+      "amount": 82,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2c34fa5e-d817-436d-9987-9ae1f88aec0a",
+      "item": "Детское пюре",
+      "category": "Продукты питания",
+      "amount": 154,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5da7dfab-3dc7-4cc2-af5d-a0e207fe4030",
+      "item": "Детское пюре",
+      "category": "Продукты питания",
+      "amount": 154,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d55438a9-ef02-4ef2-9eb8-e35bf72167ba",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 70,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9c62df5f-661b-497f-8376-1be6728edbe7",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 39,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a92c8bb3-3c8a-4a44-8011-0d6203914a63",
+      "item": "Презервативы",
+      "category": "Медицина",
+      "amount": 599,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d2d94eb8-302b-447a-bbfd-c2d05c09fa4c",
+      "item": "Кондиционер для белья",
+      "category": "Бытовые товары",
+      "amount": 349,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "34406f2d-bc1c-4e96-8a5b-210c169b180f",
+      "item": "Фотоальбом",
+      "category": "Прочее",
+      "amount": 2312,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c17b3a22-e357-4ddb-8b49-8584fc6d894d",
+      "item": "Корзина для игрушек",
+      "category": "Дети",
+      "amount": 246,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2c20c888-bc55-4c0d-b200-715489ee8c3b",
+      "item": "Книга",
+      "category": "Увлечения Настя",
+      "amount": 661,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4ce1a752-6fdc-40c7-bc6e-547a8335e620",
+      "item": "Книга",
+      "category": "Увлечения Настя",
+      "amount": 753,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "912d0402-96af-41f7-bb18-eb086271a74e",
+      "item": "Овощерезка",
+      "category": "Бытовые товары",
+      "amount": 191,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "cc94fc45-acb4-40f1-bc68-0633fec61c1a",
+      "item": "Пастила",
+      "category": "Вредности",
+      "amount": 891,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a4d2880a-17e9-48c8-a21e-6537d8e987ce",
+      "item": "Липучки",
+      "category": "Бытовые товары",
+      "amount": 132,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a37840c0-e038-4e87-bf35-9eb466ebd2e5",
+      "item": "Освежитель воздуха",
+      "category": "Бытовые товары",
+      "amount": 272,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7a56b525-d2f7-40f2-812d-82909019e4f7",
+      "item": "Освежитель воздуха",
+      "category": "Бытовые товары",
+      "amount": 220,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "dbba393a-8b5f-4d84-8185-cff8218f18cd",
+      "item": "Подушки",
+      "category": "Дом",
+      "amount": 1194,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b4187d89-1041-4d87-9b2d-7013aa73a60a",
+      "item": "Бананы",
+      "category": "Продукты питания",
+      "amount": 246,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "3f61bd80-733d-4dc4-909e-5ea9f884798f",
+      "item": "Картофель",
+      "category": "Продукты питания",
+      "amount": 184,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e8e6e134-c651-4ace-a415-36ed175207e4",
+      "item": "Замороженный картофель",
+      "category": "Продукты питания",
+      "amount": 210,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "81871e44-f911-4146-b9f7-090af30d1ca5",
+      "item": "Макароны",
+      "category": "Продукты питания",
+      "amount": 160,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2060af0f-5af2-4797-b1a1-5eae1224f0e0",
+      "item": "Влажный корм",
+      "category": "Кошки",
+      "amount": 114,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4e533762-22f7-4800-8e68-09a7ee23dd29",
+      "item": "Сметана",
+      "category": "Продукты питания",
+      "amount": 340,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b1f62bb5-4869-4ed9-9e93-0b104f8d1ec9",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 189,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "fd47b086-a622-460d-94f9-b81338162dc6",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 106,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "31c63274-ea66-4131-aa5f-5348e67c2ff6",
+      "item": "Влажный корм",
+      "category": "Кошки",
+      "amount": 111,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c2201af3-a032-430a-a25a-e1c58f146fcd",
+      "item": "Молоко",
+      "category": "Продукты питания",
+      "amount": 600,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9cd61329-a45c-4f51-983a-a57e4bd116b5",
+      "item": "Хлеб",
+      "category": "Продукты питания",
+      "amount": 198,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "eb5e2541-2133-4d7e-abb1-063a88ed2279",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 120,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "19dfc156-e7f5-46cc-a42d-27f0b4cdf9af",
+      "item": "Влажный корм",
+      "category": "Кошки",
+      "amount": 111,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "50322726-1c8c-4d9b-8657-752ecfa26cd4",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 148,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4ca95347-1ca7-48cd-97b1-a60973d1e612",
+      "item": "Творог",
+      "category": "Продукты питания",
+      "amount": 360,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b4d068f4-97f6-4eac-9d34-bc728c8220ee",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 105,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "fd9daab4-0250-470b-a28e-dec16479fd26",
+      "item": "Ветчина",
+      "category": "Продукты питания",
+      "amount": 280,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "cb316b39-0505-4f52-8fd1-0eba121660bd",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 106,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4f07df32-8f30-4c1e-8c7d-2f58a2f15374",
+      "item": "Растительное масло",
+      "category": "Продукты питания",
+      "amount": 147,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9dd5d7f9-c15c-41f5-b539-94b3f16da514",
+      "item": "Чупа-чупс",
+      "category": "Вредности",
+      "amount": 64,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0c019c93-c3cf-45f1-adbb-4fd724b3bbc9",
+      "item": "Макароны",
+      "category": "Продукты питания",
+      "amount": 80,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7a812d6f-5dc8-4d95-94e0-85b87234ec58",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 106,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "11afdf7a-f5e4-44e1-84af-1ef6c6baebf7",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 106,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0b296f3a-35de-4d48-abb5-960b609206da",
+      "item": "Томаты",
+      "category": "Продукты питания",
+      "amount": 190,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5a7f0327-8761-4cab-906a-b8dbaace2cf7",
+      "item": "Шпинат",
+      "category": "Продукты питания",
+      "amount": 136,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "300556bb-97a9-4549-abc1-5c4e4822c3a1",
+      "item": "Сахар",
+      "category": "Продукты питания",
+      "amount": 75,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "bc2861e4-a2e6-4019-a045-f8c05e83e626",
+      "item": "Огурцы",
+      "category": "Продукты питания",
+      "amount": 150,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "837cb41e-af11-4b5b-9986-9e0417bcf2c1",
+      "item": "Творог",
+      "category": "Продукты питания",
+      "amount": 420,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "26ad076e-f0fc-4123-9cca-1db3aa97bd2f",
+      "item": "Шарики для завтрака",
+      "category": "Продукты питания",
+      "amount": 240,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "025e8c92-e34e-4b3f-a03b-cf4b4c9dfe8a",
+      "item": "Майонез",
+      "category": "Продукты питания",
+      "amount": 210,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "87cd55bb-19d0-44c6-8bf9-29bef2300b0e",
+      "item": "Масло",
+      "category": "Продукты питания",
+      "amount": 300,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5d0a0cfc-e31f-4940-ab22-260b49859533",
+      "item": "Укроп",
+      "category": "Продукты питания",
+      "amount": 50,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4ae41bb2-8b98-4029-b4df-16e27af167c5",
+      "item": "Сыр",
+      "category": "Продукты питания",
+      "amount": 360,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "fed82c34-16b8-435b-ba1d-91056625fb03",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 49,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "67e38e0a-42e2-4012-a9e3-ea92fef6b8ff",
+      "item": "Гинеколог",
+      "category": "Медицина",
+      "amount": 3000,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ce369b04-c72f-4db4-9889-554c00ed5082",
+      "item": "Вода и электричество",
+      "category": "Коммунальные услуги",
+      "amount": 5562,
+      "date": "2026-10-23",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f0807206-5bdb-41ef-b671-c992cc95c752",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-10-22",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5f691f7d-3466-4cf4-bc66-8ff54fbd4bfa",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-10-21",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e6c989a1-cbd7-43b0-81ff-14609a0fcf88",
+      "item": "Стул для кормления",
+      "category": "Дети",
+      "amount": 680,
+      "date": "2026-10-21",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "45df86fe-78e9-4507-a130-9030134b236d",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-10-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4b2fa782-5c31-49a8-973c-bb1d863108c5",
+      "item": "Лак для мебели",
+      "category": "Ремонт",
+      "amount": 796,
+      "date": "2026-10-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "74024159-21f9-4219-9081-2997cc432a00",
+      "item": "Детское пюре",
+      "category": "Продукты питания",
+      "amount": 82,
+      "date": "2026-10-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "3bbb8e9c-6de3-49fb-ba82-0cac2c79cc43",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 185,
+      "date": "2026-10-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b5b1e796-9fd9-4f09-88ce-a3ccb3ce36fa",
+      "item": "Творог",
+      "category": "Продукты питания",
+      "amount": 118,
+      "date": "2026-10-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "1a33d60c-cf22-4411-a483-a1e700112a6f",
+      "item": "Сосиски",
+      "category": "Продукты питания",
+      "amount": 245,
+      "date": "2026-10-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d7d82d78-ef06-43bd-988e-461c30d6f091",
+      "item": "Сосиски",
+      "category": "Продукты питания",
+      "amount": 279,
+      "date": "2026-10-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "97145afe-626d-4348-b062-3333074093f2",
+      "item": "Замороженный картофель",
+      "category": "Продукты питания",
+      "amount": 249,
+      "date": "2026-10-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "76c7f59a-fcf7-4ab8-8b4b-7aaa6ed79f9e",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 150,
+      "date": "2026-10-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7bc54945-2a15-4fa7-b507-d970493cfe3f",
+      "item": "Вафли",
+      "category": "Вредности",
+      "amount": 109,
+      "date": "2026-10-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5e3b6be2-d9f6-4dc0-a356-5a4264bbe61f",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 89,
+      "date": "2026-10-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "3432177b-2672-432a-b122-bfcdafae4edb",
+      "item": "Роти",
+      "category": "Продукты питания",
+      "amount": 219,
+      "date": "2026-10-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a6ab18f0-3c8d-40b7-83c9-8fc922d9596c",
+      "item": "Детское пюре",
+      "category": "Продукты питания",
+      "amount": 178,
+      "date": "2026-10-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "068fc46d-3b97-4386-b173-2b6932cd0450",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 135,
+      "date": "2026-10-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "dec3cecd-5e12-4dac-b48d-3bd6578800b5",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 115,
+      "date": "2026-10-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "3062f49b-7325-4383-8163-75da8dc4ad2a",
+      "item": "Рис",
+      "category": "Продукты питания",
+      "amount": 149,
+      "date": "2026-10-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d0c8a73b-95db-49a2-a05c-63824aad7fda",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 39,
+      "date": "2026-10-20",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "1d583b11-23a4-4591-84bf-88102eb615b8",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-10-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7e91c380-bcd5-4104-b7d9-35249b8b3c44",
+      "item": "Обед на работе",
+      "category": "Питание вне дома",
+      "amount": 638,
+      "date": "2026-10-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "61b947d2-f347-4a72-a2e5-67ea953fdbbf",
+      "item": "Печенье",
+      "category": "Вредности",
+      "amount": 94,
+      "date": "2026-10-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "bd1acb19-4a6d-46dd-8aea-91a4e18ae16e",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 99,
+      "date": "2026-10-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c23e1820-2557-49c0-8991-21c99691a6b7",
+      "item": "Печенье",
+      "category": "Вредности",
+      "amount": 79,
+      "date": "2026-10-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "95a388bc-b1b6-40b8-95da-a8693bee9a6e",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 135,
+      "date": "2026-10-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "424ba0a8-ce4b-498c-817f-ea6cdd68734e",
+      "item": "Детское пюре",
+      "category": "Продукты питания",
+      "amount": 89,
+      "date": "2026-10-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "97de84dd-d546-49e0-9f9c-a1ab40951c0e",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 39,
+      "date": "2026-10-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ece574eb-3ef5-4143-b7a7-d57f21076330",
+      "item": "Сплит",
+      "category": "Кредиты",
+      "amount": 829,
+      "date": "2026-10-19",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "dfde691c-0bcd-4799-9873-bcd574f478bb",
+      "item": "Мегабургер",
+      "category": "Питание вне дома",
+      "amount": 1499,
+      "date": "2026-10-18",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "1a9accdf-7fb0-4df2-ab8d-a202150e9f66",
+      "item": "Эскапел",
+      "category": "Медицина",
+      "amount": 1031,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "53d0a400-b290-472f-87f2-ea179992c7cb",
+      "item": "Вода",
+      "category": "Продукты питания",
+      "amount": 36,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2ee71449-766e-4ac8-88ad-6f2be8889455",
+      "item": "Маникюр",
+      "category": "Бьюти-процедуры",
+      "amount": 2500,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "77a508dd-2eb2-4c8c-89b4-2986500f1e5b",
+      "item": "Озон-подписка",
+      "category": "Подписки",
+      "amount": 199,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c134d570-8a38-4a5d-9db1-f53a03862431",
+      "item": "Выпечка",
+      "category": "Питание вне дома",
+      "amount": 626,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a44068b0-3c16-436b-a881-22f83dd0b938",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 100,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9273b0be-68e2-4f0b-8c67-ba6136e49ffe",
+      "item": "Мармелад",
+      "category": "Вредности",
+      "amount": 105,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ce7d91d8-0bf9-4a58-afee-2080dbff65a4",
+      "item": "Трубочки",
+      "category": "Бытовые товары",
+      "amount": 156,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c236dfc5-a7c2-4bf1-8fc1-6977f22abcff",
+      "item": "Пятновыводитель",
+      "category": "Бытовые товары",
+      "amount": 183,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e1de7ad7-3db6-40f4-93d7-f3b9e899d45d",
+      "item": "Влажная туалетная бумага",
+      "category": "Бытовые товары",
+      "amount": 174,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "589ee18b-e4a4-4366-bb27-163ffe9f2431",
+      "item": "Очиститель для ПММ",
+      "category": "Бытовые товары",
+      "amount": 259,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8bb5b5a1-b1c7-403d-a9f7-4d50d0740bc3",
+      "item": "Кондиционер для белья",
+      "category": "Бытовые товары",
+      "amount": 233,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "3bb97bb1-5fdb-413c-bc44-0748049b745f",
+      "item": "Лимонад",
+      "category": "Вредности",
+      "amount": 540,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "bc8514c3-51bf-4359-ba31-a624c809f205",
+      "item": "Авокадо",
+      "category": "Продукты питания",
+      "amount": 259,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2c131d09-d581-4689-9ee7-6c3d0b0df9f4",
+      "item": "Детское пюре",
+      "category": "Продукты питания",
+      "amount": 119,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "77643e45-b608-448e-88ff-46ee248ae366",
+      "item": "Роти",
+      "category": "Продукты питания",
+      "amount": 551,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b3bfa43b-1062-4541-97cf-1e76a72a2afc",
+      "item": "Печенье",
+      "category": "Вредности",
+      "amount": 119,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d0707a76-b354-43f8-bc7a-41577603f9b0",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 669,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4be63ecc-6727-4f6a-939a-9e546738d923",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 449,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "094b19b6-94ca-4a43-adc3-300cef53f4d8",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 39,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a294567b-111a-4016-bce0-b078e78fe7e1",
+      "item": "Печенье",
+      "category": "Вредности",
+      "amount": 273,
+      "date": "2026-10-17",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b1365a63-8342-47ef-af28-971bf5eb473a",
+      "item": "Кисель",
+      "category": "Продукты питания",
+      "amount": 60,
+      "date": "2026-10-16",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "66fee22a-3963-4f44-bf13-ef05d7bf4bcf",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 68,
+      "date": "2026-10-16",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "adb62c6a-b1fa-4ccb-a1ec-fafaa9f64367",
+      "item": "ВПН",
+      "category": "Подписки",
+      "amount": 249,
+      "date": "2026-10-16",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "98aa1222-6f3d-46ce-bf51-13988aeb3d39",
+      "item": "Яндекс Плюс",
+      "category": "Подписки",
+      "amount": 449,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f434dcde-652b-48f4-9570-4d926e6160c6",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "664bb7dd-827b-4651-bfff-89c2ca9b7ef6",
+      "item": "Зарубежная карта",
+      "category": "Увлечения Леша",
+      "amount": 700,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "cf607ec3-bc91-4ed7-889a-c4fc5c87baa7",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 153,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f7971083-3b1b-460a-8c9a-874e8d326b5c",
+      "item": "Брелок",
+      "category": "Дети",
+      "amount": 319,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0e69168f-d0f7-4ea1-8258-17d584ddc0f5",
+      "item": "Мармелад",
+      "category": "Вредности",
+      "amount": 15,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "98d26368-4385-4855-aee4-a163bc9cb7cf",
+      "item": "Влажные салфетки",
+      "category": "Бытовые товары",
+      "amount": 19,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4fb2374c-f74b-4cbe-886f-6beff0a4ac36",
+      "item": "Бомбочка",
+      "category": "Дети",
+      "amount": 199,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "3727e088-322f-452c-9af5-7305145a55af",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 150,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b8e12cec-d259-4320-937b-b2cec5e33f74",
+      "item": "Конфеты",
+      "category": "Вредности",
+      "amount": 68,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "6c94c81f-c61f-457f-bf9f-6f2642eafd80",
+      "item": "Обед на работе",
+      "category": "Питание вне дома",
+      "amount": 499,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "3fcf5830-a959-4e26-bd56-708eaefd196a",
+      "item": "Молоко",
+      "category": "Продукты питания",
+      "amount": 600,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "532c0e44-730c-4796-bc1e-165bafe985e6",
+      "item": "Хлеб",
+      "category": "Продукты питания",
+      "amount": 146,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "1ad3c281-c69a-4357-87ec-fd3fff4fa267",
+      "item": "Бананы",
+      "category": "Продукты питания",
+      "amount": 137,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b8663c19-0313-4773-9a7e-9126f0d118c2",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 66,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d42930f6-70f4-436a-a63a-c98e3c95b95f",
+      "item": "Лимонад",
+      "category": "Вредности",
+      "amount": 220,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7c46f477-db91-4408-a444-43eab3be5881",
+      "item": "Ветчина",
+      "category": "Продукты питания",
+      "amount": 280,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b6fcfc3e-4537-4d91-ad77-e1624f8bff9c",
+      "item": "Салфетки",
+      "category": "Бытовые товары",
+      "amount": 290,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "56b8b737-ab35-4b2c-a016-a24b2156d054",
+      "item": "Сыр",
+      "category": "Продукты питания",
+      "amount": 360,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4c17244b-7ed8-4e70-891a-d581e9950231",
+      "item": "Творог",
+      "category": "Продукты питания",
+      "amount": 160,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ed203fb8-7250-4077-83e6-8c5c9353623d",
+      "item": "Конфеты",
+      "category": "Вредности",
+      "amount": 74,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a8c1f1fe-cc60-464c-add6-8e9da5570640",
+      "item": "Масло",
+      "category": "Продукты питания",
+      "amount": 170,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "076279af-c77a-4ede-8a8a-cc4e74042b61",
+      "item": "Кефир",
+      "category": "Продукты питания",
+      "amount": 68,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a2928804-dc96-4572-8eaf-0ce25f586d6f",
+      "item": "Сыр",
+      "category": "Продукты питания",
+      "amount": 442,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2607e14d-4ff4-413a-bf7c-a5cccdd38347",
+      "item": "Йогурт",
+      "category": "Продукты питания",
+      "amount": 175,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ab6c57ae-016e-42ce-ae89-8fd355c5c412",
+      "item": "Мука",
+      "category": "Продукты питания",
+      "amount": 135,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8953f21e-0fa3-4b2b-bd09-763670625101",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 191,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5631752a-e5a6-49a4-be8b-0b0933df68f9",
+      "item": "Детское пюре",
+      "category": "Продукты питания",
+      "amount": 186,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "13cbb552-b5e4-4203-8a5b-e374c05d53de",
+      "item": "Горошек",
+      "category": "Продукты питания",
+      "amount": 117,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c386fdcf-92e2-4d12-a99c-b2ab6ea397ca",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 49,
+      "date": "2026-10-15",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "cb6a7061-cdd8-4b8a-be63-6dd87b939b8a",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-10-14",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7ba31893-b359-467d-948c-9911e95177b7",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 200,
+      "date": "2026-10-13",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b82a124b-5312-4398-8d1a-947af4432cb2",
+      "item": "Конфеты",
+      "category": "Вредности",
+      "amount": 138,
+      "date": "2026-10-13",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "8b8a0fb9-6d05-4416-8ab8-0670c6930652",
+      "item": "Подарок коллеге",
+      "category": "Прочее",
+      "amount": 300,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b5e62608-a182-4f92-af5d-a49be5c517d5",
+      "item": "Подгузники",
+      "category": "Дети",
+      "amount": 1621,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "35ec2d09-b7e1-4191-a20d-473375eb0b29",
+      "item": "Штаны",
+      "category": "Одежда Настя",
+      "amount": 1437,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "df266b18-c7aa-4854-ad49-e4707fb2238d",
+      "item": "Сыр",
+      "category": "Продукты питания",
+      "amount": 290,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "13b8dacb-d99b-4c8e-8091-3fdeedeb453a",
+      "item": "Творог",
+      "category": "Продукты питания",
+      "amount": 390,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e6078345-13cc-44b2-b685-6484f0d6c852",
+      "item": "Хлеб",
+      "category": "Продукты питания",
+      "amount": 90,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "91be0c10-cc47-4a5c-ac2a-ab505afd5de5",
+      "item": "Макароны",
+      "category": "Продукты питания",
+      "amount": 80,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7480663f-667e-4a1a-8e49-7686ed051b56",
+      "item": "Бананы",
+      "category": "Продукты питания",
+      "amount": 304,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "3dd92938-24ed-4f9d-8e66-8d68d0a3f449",
+      "item": "Сметана",
+      "category": "Продукты питания",
+      "amount": 200,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "856cf5da-012d-474f-94af-41f1c0ea3598",
+      "item": "Детское пюре",
+      "category": "Продукты питания",
+      "amount": 70.01,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e6899fdf-28bd-4605-8707-6b4790aa7de1",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 318,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "dd423760-951d-441d-aadf-1fbdcbc6c928",
+      "item": "Томаты",
+      "category": "Продукты питания",
+      "amount": 190,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ce090135-1bb9-431b-9caf-d1da2ddda341",
+      "item": "Молоко",
+      "category": "Продукты питания",
+      "amount": 600,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "943af7b5-863e-430f-be92-2736b2247e03",
+      "item": "Влажный корм",
+      "category": "Кошки",
+      "amount": 585,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9a548e6b-b7a7-4f8d-a99b-90d23c1da749",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 99,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7286af09-34a2-422c-b279-1b2f1301fcd7",
+      "item": "Яйца",
+      "category": "Продукты питания",
+      "amount": 238,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "57c84ae0-1ef6-48ff-b203-2b49b17c35d8",
+      "item": "Сыр",
+      "category": "Продукты питания",
+      "amount": 360,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ad2e3dd9-4ef4-4118-b299-ad4b38aa6328",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 49,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "352e795d-6db9-4268-92bc-e48f641c4b0a",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a3e385b4-a4fd-4bed-8690-b37721254706",
+      "item": "Терафлю",
+      "category": "Медицина",
+      "amount": 460,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "72d09cea-2742-491e-b775-9e004a872bf7",
+      "item": "Обед на работе",
+      "category": "Питание вне дома",
+      "amount": 499,
+      "date": "2026-10-12",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "bc11cfd1-d48a-424d-91c4-3bed037e192e",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 238,
+      "date": "2026-10-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4746b3a1-7608-4fa0-8d3e-e151f517e01f",
+      "item": "Зефир",
+      "category": "Вредности",
+      "amount": 155,
+      "date": "2026-10-11",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ca980da0-9933-4a60-98fe-63bb8607999a",
+      "item": "Кружка",
+      "category": "Дом",
+      "amount": 149,
+      "date": "2026-10-10",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5bdc5156-85e9-459a-bb2f-14f6b839af5a",
+      "item": "Попкорн",
+      "category": "Вредности",
+      "amount": 72,
+      "date": "2026-10-10",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9fba0885-66ea-48b8-af7a-2803fc248582",
+      "item": "Фломастеры",
+      "category": "Дети",
+      "amount": 79,
+      "date": "2026-10-10",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e1b13ef3-f71e-4f6a-87a2-e774f4b1ef15",
+      "item": "Мармелад",
+      "category": "Вредности",
+      "amount": 44,
+      "date": "2026-10-10",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "153e9c05-83c4-4ed6-ada2-c48665dae255",
+      "item": "Топливо",
+      "category": "Машина",
+      "amount": 1917,
+      "date": "2026-10-10",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "db34dbc7-9892-4d3b-b0d7-fb338a57318d",
+      "item": "Чехол бабушке",
+      "category": "Прочее",
+      "amount": 355,
+      "date": "2026-10-10",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "633eb5d5-be0a-464d-9d97-4dfee7e5fbdf",
+      "item": "Кондиционер для белья",
+      "category": "Бытовые товары",
+      "amount": 349,
+      "date": "2026-10-09",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f66d4992-2412-4254-b92c-358435ce8ddd",
+      "item": "Лимонад",
+      "category": "Вредности",
+      "amount": 405,
+      "date": "2026-10-09",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f6215c4b-0f70-4d00-941e-c084a475c65d",
+      "item": "Мясное пюре",
+      "category": "Продукты питания",
+      "amount": 201,
+      "date": "2026-10-09",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2b0e5937-daad-4c98-82a2-620265dec3f1",
+      "item": "Авокадо",
+      "category": "Продукты питания",
+      "amount": 254,
+      "date": "2026-10-09",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "64355f3b-4172-4a16-9da7-13bbc9ad6744",
+      "item": "Конфеты",
+      "category": "Вредности",
+      "amount": 95,
+      "date": "2026-10-09",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7565927f-4811-4b94-b0eb-2a2f1427c632",
+      "item": "Роти",
+      "category": "Продукты питания",
+      "amount": 567,
+      "date": "2026-10-09",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "cd270372-dfce-41f2-8177-6294bab2ca03",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 39,
+      "date": "2026-10-09",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "30506169-b5c6-4c6b-b639-f58297ef5d2a",
+      "item": "Малярный набор",
+      "category": "Ремонт",
+      "amount": 654,
+      "date": "2026-10-09",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f448f60b-a19e-4cbf-bbdd-26df8dcf2a64",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 152,
+      "date": "2026-10-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2af36e13-cf84-4e90-8c6d-a1198d3688b7",
+      "item": "Шоколадная паста",
+      "category": "Вредности",
+      "amount": 298,
+      "date": "2026-10-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a8c15790-b772-4c0f-ae9f-de06d645a0ef",
+      "item": "Печенье",
+      "category": "Вредности",
+      "amount": 262,
+      "date": "2026-10-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e2aa83bf-d4bd-472f-95c1-4c97b165439b",
+      "item": "Батарейки",
+      "category": "Бытовые товары",
+      "amount": 84,
+      "date": "2026-10-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "84f4859c-fae9-4bde-aa96-c13dab1a728b",
+      "item": "Порошок для стирки",
+      "category": "Бытовые товары",
+      "amount": 581,
+      "date": "2026-10-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d823ff41-785f-4bb0-bba9-6e2763ecdaaf",
+      "item": "Тесто фило",
+      "category": "Продукты питания",
+      "amount": 327,
+      "date": "2026-10-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5fe69121-14ed-41e1-a13c-9d282e16fcaf",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 96,
+      "date": "2026-10-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e5f4fcd7-518c-433b-ab1f-5da9c0413a36",
+      "item": "ВПН",
+      "category": "Подписки",
+      "amount": 300,
+      "date": "2026-10-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "54507502-eaff-494a-b7e8-2cf9fd17e119",
+      "item": "Респиратор",
+      "category": "Ремонт",
+      "amount": 351,
+      "date": "2026-10-08",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0750acc3-e7fa-4f9c-9f1c-fc6b0ebaff42",
+      "item": "Налог",
+      "category": "Подписки",
+      "amount": 328,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b6b6ed4c-9311-4b85-9952-bc509bc00c1e",
+      "item": "Сухой корм",
+      "category": "Кошки",
+      "amount": 2316,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "93106562-41ca-4cf7-9372-111ec464ffcd",
+      "item": "Вакуумные пакеты",
+      "category": "Дом",
+      "amount": 1241,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "da9c0f63-6d84-43c2-a72b-adefd195e353",
+      "item": "Эпоксидный клей",
+      "category": "Увлечения Настя",
+      "amount": 473,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c9a904c8-b8b7-465e-a1f5-794e61f70409",
+      "item": "Оцифровка кассет",
+      "category": "Прочее",
+      "amount": 1720,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "28743210-9bd8-45cf-82ff-5a862afeb66d",
+      "item": "Пилинг для головы",
+      "category": "Уход-косметика",
+      "amount": 379,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c32de11a-f427-4f15-aac0-9f210179ace0",
+      "item": "Сыворотка",
+      "category": "Уход-косметика",
+      "amount": 325,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "2bd1f733-bd09-48a2-ad46-d0b4501d5ee8",
+      "item": "Бальзам для губ",
+      "category": "Уход-косметика",
+      "amount": 188,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a3d0c7c3-bc3e-4810-9add-e4cbdfd516fa",
+      "item": "Дезодорант",
+      "category": "Уход-косметика",
+      "amount": 396,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "16729e6e-d5b6-4876-b483-62277dc888e4",
+      "item": "Щипчики",
+      "category": "Уход-косметика",
+      "amount": 226,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a823213c-e426-4fd2-8144-01280481a225",
+      "item": "Батарейки",
+      "category": "Бытовые товары",
+      "amount": 103,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4b681a59-9f9c-49f9-bed5-4092fa29567b",
+      "item": "Штаны",
+      "category": "Одежда Настя",
+      "amount": 1438,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0bfc74e3-d95e-416b-9827-6ef3dce3998b",
+      "item": "Футболка",
+      "category": "Одежда Настя",
+      "amount": 629,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9c95db68-640e-4cb4-9b24-d429ead02a1e",
+      "item": "Простынь",
+      "category": "Дом",
+      "amount": 1713,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9d66cd8e-ce2b-4a39-88df-df993a4252e6",
+      "item": "Влажные салфетки",
+      "category": "Бытовые товары",
+      "amount": 839,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7fe76aae-1c8f-4b80-8ef7-05d851b1c7f5",
+      "item": "Пакеты для вакуумирования",
+      "category": "Бытовые товары",
+      "amount": 241,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "6423c1b0-5f81-486b-8123-799e83be5895",
+      "item": "Шлифовальная губка",
+      "category": "Увлечения Настя",
+      "amount": 165,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "dab6d0fd-a7d5-4f16-a21a-922d8bfd82c3",
+      "item": "Подгузники",
+      "category": "Дети",
+      "amount": 1402,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b355fcaf-689b-4342-b389-0fe32c47ece3",
+      "item": "Переходник",
+      "category": "Машина",
+      "amount": 693,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "68de3ad3-d94f-4632-b7dc-57c77d08e0a1",
+      "item": "Малярные кисти",
+      "category": "Ремонт",
+      "amount": 156,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f6e100d6-e109-409c-aa25-b913131cc64c",
+      "item": "Жираф",
+      "category": "Ремонт",
+      "amount": 5820,
+      "date": "2026-10-07",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c11d4c9f-4309-4533-8f98-7898f9dcdc04",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 253,
+      "date": "2026-10-06",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "da87fd83-c530-4be6-9804-b762ae148f52",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 106,
+      "date": "2026-10-05",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a2535301-caf8-4f53-8590-3e7c9d8c74bd",
+      "item": "Молоко",
+      "category": "Продукты питания",
+      "amount": 300,
+      "date": "2026-10-05",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "dd165d72-4dd5-4dcd-81ab-1f2e7f0cd762",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 106,
+      "date": "2026-10-05",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7b6a2630-ae20-4552-b0d3-de370b34d369",
+      "item": "Творог",
+      "category": "Продукты питания",
+      "amount": 220,
+      "date": "2026-10-05",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "7a5bb7f8-d85e-41c6-844f-65f5d2e050d0",
+      "item": "Фруктовое пюре",
+      "category": "Продукты питания",
+      "amount": 70,
+      "date": "2026-10-05",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "62167a58-2d33-4a15-a1e6-ee857f87cc69",
+      "item": "Мясное пюре",
+      "category": "Продукты питания",
+      "amount": 172,
+      "date": "2026-10-05",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "efda12e0-723c-4f5e-a9b0-18180cf1d652",
+      "item": "Творожок",
+      "category": "Продукты питания",
+      "amount": 106,
+      "date": "2026-10-05",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e93263b7-c35d-49db-aec2-bfeca1ce0ba5",
+      "item": "Сметана",
+      "category": "Продукты питания",
+      "amount": 380,
+      "date": "2026-10-05",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "5b293408-271f-4d92-b2c0-70a163690de4",
+      "item": "Детский творог",
+      "category": "Продукты питания",
+      "amount": 66,
+      "date": "2026-10-05",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d78b93ed-7aa5-45f4-930b-4e1c27d24ad1",
+      "item": "Масло",
+      "category": "Продукты питания",
+      "amount": 170,
+      "date": "2026-10-05",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "56393eb5-61e4-4b28-906c-cd08a47111db",
+      "item": "Бананы",
+      "category": "Продукты питания",
+      "amount": 148,
+      "date": "2026-10-05",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f459920b-ef2e-4c18-9366-7c78b8afeb27",
+      "item": "Туалетная бумага",
+      "category": "Бытовые товары",
+      "amount": 215,
+      "date": "2026-10-05",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "d9e997ea-2bfd-4248-8196-37affd728bcd",
+      "item": "Хлеб",
+      "category": "Продукты питания",
+      "amount": 270,
+      "date": "2026-10-05",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "aa0414e7-01cf-452a-977a-b9705c59046e",
+      "item": "Хлеб",
+      "category": "Продукты питания",
+      "amount": 84,
+      "date": "2026-10-05",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f332091a-0c4c-4052-8b9a-8c96438d1d20",
+      "item": "Мясное пюре",
+      "category": "Продукты питания",
+      "amount": 206,
+      "date": "2026-10-05",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "ae0a2ed5-ff88-48d2-be60-fd2a18f45e9a",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 49,
+      "date": "2026-10-05",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "0bb28a18-29e8-4982-9936-b19326fbb143",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 200,
+      "date": "2026-10-04",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "74c537ef-08f9-4550-9688-704b9c5bed9a",
+      "item": "Пельмени",
+      "category": "Продукты питания",
+      "amount": 2013,
+      "date": "2026-10-04",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "c882e7f4-4f54-4b72-9b9c-40a28ea212e4",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 138,
+      "date": "2026-10-03",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9a153dfb-5450-4ab3-ba00-e0fd81b81328",
+      "item": "Зефир",
+      "category": "Вредности",
+      "amount": 240,
+      "date": "2026-10-03",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a5030ee9-4639-4a6c-81d0-a07baebe766d",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 170,
+      "date": "2026-10-03",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "91abfbfd-689d-49e8-9ccb-2a7f0520bded",
+      "item": "Топливо",
+      "category": "Машина",
+      "amount": 1955,
+      "date": "2026-10-03",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "4844a17b-b173-4b18-bb1f-34409be1ae92",
+      "item": "Шоколад",
+      "category": "Вредности",
+      "amount": 150,
+      "date": "2026-10-03",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "f16dae30-e6ee-4a7f-8262-b072e5e07f30",
+      "item": "Лимонад",
+      "category": "Вредности",
+      "amount": 405,
+      "date": "2026-10-03",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "068529a4-f1d5-4ebc-bebb-9a6f13cde860",
+      "item": "Молоко",
+      "category": "Продукты питания",
+      "amount": 89,
+      "date": "2026-10-03",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "a36febdc-6b2d-489f-8581-c67a79d22474",
+      "item": "Мясное пюре",
+      "category": "Продукты питания",
+      "amount": 201,
+      "date": "2026-10-03",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "3d99c992-e841-4328-afc5-ff1bac35aa11",
+      "item": "Доставка",
+      "category": "Подписки",
+      "amount": 39,
+      "date": "2026-10-03",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "6c1518dd-e764-4aef-bf92-fe40cdf13ce0",
+      "item": "Диск",
+      "category": "Увлечения Настя",
+      "amount": 575,
+      "date": "2026-10-03",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "502ce31d-8c20-4901-a959-106f12302615",
+      "item": "Фотографии",
+      "category": "Прочее",
+      "amount": 506,
+      "date": "2026-10-03",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e5f2caf3-1af2-4d48-a13f-7f3d9470c724",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 138,
+      "date": "2026-10-02",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "6eefae9a-531f-4451-b734-bf34152d4dc9",
+      "item": "Электричка",
+      "category": "Транспорт",
+      "amount": 130,
+      "date": "2026-10-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "9713e297-3593-482d-8054-fb81f18a637e",
+      "item": "Мобильная связь Насти",
+      "category": "Подписки",
+      "amount": 814,
+      "date": "2026-10-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "e86803b8-1db3-4294-a00b-5754d8c469d9",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 153,
+      "date": "2026-10-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "b04a39cb-3325-47f0-9d3f-c080ed9ea2d6",
+      "item": "Обед на работе",
+      "category": "Питание вне дома",
+      "amount": 499,
+      "date": "2026-10-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "71bd3ddb-a4b8-41ef-8acd-84eaecbecc27",
+      "item": "Туалетная бумага",
+      "category": "Машина",
+      "amount": 130,
+      "date": "2026-10-01",
+      "quantity": 1,
+      "unit": "шт"
+    },
+    {
+      "id": "23ca25be-bbfe-4227-9f6b-77d6f8bec50e",
+      "item": "Мороженое",
+      "category": "Вредности",
+      "amount": 90,
+      "date": "2026-10-01",
+      "quantity": 1,
+      "unit": "шт"
+    }
+  ]
+}
