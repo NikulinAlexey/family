@@ -1,9 +1,12 @@
 import Button from "@/shared/ui/Button.jsx";
 import Icon from "@/shared/ui/Icon.jsx";
-import { formatMoney, normalizeItem } from "../expenseUtils.js";
+import { formatMoney } from "../expenseUtils.js";
 
-export default function ExpenseRow({ row, index, open, categories, expenses, onToggle, onChange, onRemove, onPredict, showDate = true }) {
+export default function ExpenseRow({ row, index, open, categories, onToggle, onChange, onRemove, onPredict, showDate = true }) {
   const update = (field, value) => onChange(row.uid, field, value);
+  const handleNumberWheel = event => {
+    if (document.activeElement === event.currentTarget) event.currentTarget.blur();
+  };
 
   return (
     <section className={open ? "expense-draft expense-draft--open" : "expense-draft"}>
@@ -43,11 +46,11 @@ export default function ExpenseRow({ row, index, open, categories, expenses, onT
           <div className="expense-draft__numbers">
             <label>
               Сумма, ₽
-              <input type="number" required min="0.01" max="100000000" step="0.01" inputMode="decimal" value={row.amount} onChange={event => update("amount", event.target.value)} />
+              <input type="number" required min="0.01" max="100000000" step="0.01" inputMode="decimal" value={row.amount} onChange={event => update("amount", event.target.value)} onWheel={handleNumberWheel} />
             </label>
             <label>
               Количество
-              <input type="number" required min="0.001" max="1000000" step="0.001" inputMode="decimal" value={row.quantity} onChange={event => update("quantity", event.target.value)} />
+              <input type="number" required min="0.001" max="1000000" step="0.001" inputMode="decimal" value={row.quantity} onChange={event => update("quantity", event.target.value)} onWheel={handleNumberWheel} />
             </label>
             <label>
               Единица
