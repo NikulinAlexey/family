@@ -12,7 +12,8 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^6.1.2",
     "sass": "^1.105.1",
-    "vite": "^8.3.3"
+    "vite": "^8.3.3",
+    "vite-plugin-pwa": "^2.0.0"
   },
   "dependencies": {
     "react": "^19.3.0",

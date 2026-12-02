@@ -1,0 +1,30 @@
+.offline-notice {
+  position: fixed;
+  left: 50%;
+  bottom: max(var(--spacing-16), env(safe-area-inset-bottom));
+  z-index: 1100;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+  width: calc(100% - var(--spacing-32));
+  max-width: 620px;
+  padding: var(--spacing-12) var(--spacing-16);
+  transform: translateX(-50%);
+  border: 1px solid var(--color-border-on-accent);
+  border-radius: var(--radius-md);
+  background: var(--core-ink-900);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-surface-card);
+  font-size: var(--caption-font-size);
+  line-height: var(--caption-line-height);
+  pointer-events: none;
+}
+
+.offline-notice__dot {
+  flex: 0 0 auto;
+  width: var(--spacing-8);
+  height: var(--spacing-8);
+  margin-top: 5px;
+  border-radius: var(--radius-circle);
+  background: var(--core-coral-500);
+}
