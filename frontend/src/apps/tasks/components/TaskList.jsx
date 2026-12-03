@@ -9,6 +9,7 @@ function TaskRow({ task, pending, onToggle, onEdit }) {
       style={task.chain_id ? { "--chain-progress": `${progress}%` } : undefined}
     >
       <input
+        className="task__checkbox"
         type="checkbox"
         aria-label={`Выполнить: ${task.text}`}
         checked={pending}

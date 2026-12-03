@@ -51,14 +51,14 @@ export default function TaskModal({ editTask, error, onSave, onCancel, onAskDele
         </>
       }
     >
-      <form id="task-form" onSubmit={handleSubmit}>
-        <label>
+      <form className="task-form" id="task-form" onSubmit={handleSubmit}>
+        <label className="form-label">
           Задание
           <div className="chain-fields" ref={fieldsRef}>
             {chainTexts.map((value, index) => (
               <div className="chain-field" key={index}>
                 <textarea
-                  className="chain-text"
+                  className="form-textarea chain-text"
                   rows="3"
                   maxLength="500"
                   value={value}
@@ -88,25 +88,25 @@ export default function TaskModal({ editTask, error, onSave, onCancel, onAskDele
             </Button>
           )}
         </label>
-        <label>
+        <label className="form-label">
           Повторение
-          <select value={repeatMode} onChange={event => setRepeatMode(event.target.value)}>
-            <option value="">Не повторять</option>
-            <option value="days">Через N дней после выполнения</option>
+          <select className="form-select" value={repeatMode} onChange={event => setRepeatMode(event.target.value)}>
+            <option className="form-select__option" value="">Не повторять</option>
+            <option className="form-select__option" value="days">Через N дней после выполнения</option>
           </select>
         </label>
         {repeatMode === "days" && (
-          <label>Количество дней<input type="number" min="1" max="365" value={days} onChange={event => setDays(event.target.value)} /></label>
+          <label className="form-label task-form__repeat-days">Количество дней<input className="form-input" type="number" min="1" max="365" value={days} onChange={event => setDays(event.target.value)} /></label>
         )}
         <fieldset className="urgency">
-          <legend>Срочность</legend>
-          <label className="radio-option">
-            <input type="radio" name="urgency" value="not_urgent" checked={urgency === "not_urgent"} onChange={() => setUrgency("not_urgent")} />
-            <span>Не срочно</span>
+          <legend className="urgency__legend">Срочность</legend>
+          <label className="form-label radio-option">
+            <input className="radio-option__input" type="radio" name="urgency" value="not_urgent" checked={urgency === "not_urgent"} onChange={() => setUrgency("not_urgent")} />
+            <span className="radio-option__label">Не срочно</span>
           </label>
-          <label className="radio-option">
-            <input type="radio" name="urgency" value="urgent" checked={urgency === "urgent"} onChange={() => setUrgency("urgent")} />
-            <span>Срочно</span>
+          <label className="form-label radio-option">
+            <input className="radio-option__input" type="radio" name="urgency" value="urgent" checked={urgency === "urgent"} onChange={() => setUrgency("urgent")} />
+            <span className="radio-option__label">Срочно</span>
           </label>
         </fieldset>
         {error && <p className="form-error" role="alert">{error}</p>}

@@ -20,7 +20,7 @@ export default function OfflineNotice() {
   return (
     <div className="offline-notice" role="status" aria-live="polite">
       <span className="offline-notice__dot" aria-hidden="true" />
-      <span>Вы офлайн. Интерфейс загружен из кэша; загрузка и изменение данных временно недоступны.</span>
+      <span className="offline-notice__text">Вы офлайн. Интерфейс загружен из кэша; загрузка и изменение данных временно недоступны.</span>
     </div>
   );
 }

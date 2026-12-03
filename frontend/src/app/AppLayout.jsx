@@ -32,7 +32,7 @@ export default function AppLayout() {
   if (loading) {
     return (
       <main className="auth-page">
-        <div className="loading" aria-live="polite"><span className="spinner" /><span>Загрузка</span></div>
+        <div className="loading" aria-live="polite"><span className="spinner" /><span className="loading__text">Загрузка</span></div>
       </main>
     );
   }
@@ -40,7 +40,7 @@ export default function AppLayout() {
     return (
       <main className="auth-page">
         <section className="auth-card">
-          <h1>Сервер недоступен</h1>
+          <h1 className="auth-card__title">Сервер недоступен</h1>
           <p className="form-error" role="alert">{sessionError}</p>
           <Button variant="primary" wide onClick={() => retrySession().catch(() => {})}>Повторить</Button>
         </section>
@@ -54,9 +54,9 @@ export default function AppLayout() {
       <Sidebar className="page__sidebar" collapsed={sidebarCollapsed} onToggle={toggleSidebar} />
       <div className="page__content">
         <Suspense
-          fallback={<div className="loading" aria-live="polite"><span className="spinner" /><span>Загрузка</span></div>}
+          fallback={<div className="loading" aria-live="polite"><span className="spinner" /><span className="loading__text">Загрузка</span></div>}
         >
-          <Outlet />
+          <Outlet context={{ sidebarCollapsed, toggleSidebar }} />
         </Suspense>
       </div>
     </div>

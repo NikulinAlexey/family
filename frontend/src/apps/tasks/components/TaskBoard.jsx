@@ -163,8 +163,8 @@ export default function TaskBoard({
     <>
       <main className="page__main">
         <div className="page__scroll">
-          <div className="container">
-            {loading && <div className="loading" aria-live="polite"><span className="spinner" /><span>Загрузка</span></div>}
+          <div className="container tasks">
+            {loading && <div className="loading" aria-live="polite"><span className="spinner" /><span className="loading__text">Загрузка</span></div>}
             {error && <p className="form-error" role="alert">{error}</p>}
             <TaskList
               tasks={visibleTasks}

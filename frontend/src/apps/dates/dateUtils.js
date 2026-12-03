@@ -1,8 +1,23 @@
-export const EVENT_TYPE_LABELS = {
-  birthday: "День рождения",
-  wedding: "Годовщина свадьбы",
-  other: "Семейная дата",
-};
+export const EVENT_TYPE_OPTIONS = [
+  { value: "birthday", label: "День рождения" },
+  { value: "wedding", label: "Годовщина свадьбы" },
+  { value: "anniversary", label: "Годовщина" },
+  { value: "graduation", label: "Выпускной" },
+  { value: "vacation", label: "Отпуск" },
+  { value: "holiday", label: "Праздник" },
+  { value: "memorial", label: "Дата памяти" },
+  { value: "other", label: "Семейная дата" },
+];
+
+export const EVENT_TYPE_LABELS = Object.fromEntries(EVENT_TYPE_OPTIONS.map(item => [item.value, item.label]));
+
+export function getEventTypeLabel(type) {
+  return EVENT_TYPE_LABELS[type] || type || EVENT_TYPE_LABELS.other;
+}
+
+export function getEventTypeClass(type) {
+  return EVENT_TYPE_LABELS[type] ? `event-card--${type}` : "event-card--custom";
+}
 
 export function pluralDays(count) {
   const rest = count % 100;

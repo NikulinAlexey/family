@@ -12,8 +12,7 @@ export default function Sidebar({ className, collapsed, onToggle }) {
   const [joining, setJoining] = useState(false);
 
   const handleNavClick = () => {
-    const isMobile = !window.matchMedia("(min-width: 768px)").matches;
-    if (isMobile && !collapsed) onToggle();
+    if (!collapsed) onToggle();
   };
 
   const handleJoin = async event => {
@@ -38,24 +37,12 @@ export default function Sidebar({ className, collapsed, onToggle }) {
         onClick={onToggle}
         aria-hidden="true"
       />
-      <Button
-        className={cn("sidebar-toggle", collapsed && "sidebar-toggle--collapsed")}
-        isSquare
-        variant="ghost"
-        title={collapsed ? "Показать меню" : "Скрыть меню"}
-        aria-label={collapsed ? "Показать меню" : "Скрыть меню"}
-        aria-expanded={!collapsed}
-        aria-controls="sidebar-nav"
-        onClick={onToggle}
-      >
-        <Icon name={collapsed ? "menu" : "chevron-left"} />
-      </Button>
       <aside className={cn(className, "sidebar", collapsed && "sidebar--collapsed")}>
         <div className="sidebar__container">
           <div className="sidebar__top">
             <NavLink to="/" className="sidebar-brand" onClick={handleNavClick} aria-label="Семья — на главную">
               <span className="sidebar-brand__mark"><Icon name="pulse" size={25} /></span>
-              <span><strong>Семья</strong><small>общее пространство</small></span>
+              <span className="sidebar-brand__text"><strong className="sidebar-brand__name">Семья</strong><small className="sidebar-brand__caption">общее пространство</small></span>
             </NavLink>
           </div>
 
@@ -67,7 +54,7 @@ export default function Sidebar({ className, collapsed, onToggle }) {
               className={({ isActive }) => cn("sidebar-link", isActive && "sidebar-link--active")}
             >
               <span className="sidebar-link__icon"><Icon name="pulse" size={22} /></span>
-              <span className="sidebar-link__text"><strong>Главная</strong></span>
+              <span className="sidebar-link__text"><strong className="sidebar-link__label">Главная</strong></span>
             </NavLink>
             <span className="sidebar__section-label">Приложения</span>
             {apps.filter(app => !app.utility).map(app => (
@@ -78,33 +65,33 @@ export default function Sidebar({ className, collapsed, onToggle }) {
                 className={({ isActive }) => cn("sidebar-link", isActive && "sidebar-link--active")}
               >
                 <span className="sidebar-link__icon"><Icon name={app.icon} size={22} /></span>
-                <span className="sidebar-link__text"><strong>{app.label}</strong></span>
+                <span className="sidebar-link__text"><strong className="sidebar-link__label">{app.label}</strong></span>
               </NavLink>
             ))}
           </nav>
 
           <details className="account">
-            <summary>
+            <summary className="account__summary">
               <span className="account__avatar">{user.name?.[0]?.toUpperCase()}</span>
-              <span><strong>{user.name}</strong><small>{family?.name || "Настройки аккаунта"}</small></span>
-              <Icon name="chevron-down" size={16} />
+              <span className="account__identity"><strong className="account__name">{user.name}</strong><small className="account__family">{family?.name || "Настройки аккаунта"}</small></span>
+              <Icon className="account__chevron" name="chevron-down" size={16} />
             </summary>
             <div className="account__body">
-              <label>
+              <label className="form-label account__label">
                 Текущая семья
-                <select value={familyId || ""} onChange={event => selectFamily(event.target.value)}>
-                  {families.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+                <select className="form-select account__control" value={familyId || ""} onChange={event => selectFamily(event.target.value)}>
+                  {families.map(item => <option className="form-select__option" key={item.id} value={item.id}>{item.name}</option>)}
                 </select>
               </label>
               {family && (
                 <span className="account__invite" title="Код приглашения">
-                  Код семьи: <strong>{family.invite_code}</strong>
+                  Код семьи: <strong className="account__invite-code">{family.invite_code}</strong>
                 </span>
               )}
               <form className="account__join" onSubmit={handleJoin}>
-                <label>
+                <label className="form-label account__label">
                   Присоединиться по коду
-                  <input name="invite_code" type="text" required minLength="4" maxLength="16" placeholder="Введите код" />
+                  <input className="form-input account__control" name="invite_code" type="text" required minLength="4" maxLength="16" placeholder="Введите код" />
                 </label>
                 {joinError && <p className="form-error" role="alert">{joinError}</p>}
                 <Button type="submit" wide disabled={joining}>

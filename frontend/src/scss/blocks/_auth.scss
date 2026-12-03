@@ -27,22 +27,22 @@
     padding: var(--spacing-32);
     border-radius: var(--radius-xl);
   }
+}
 
-  h1 {
-    margin-bottom: var(--spacing-16);
-    font-size: var(--hero-title-font-size);
-    line-height: var(--title-line-height);
-  }
+.auth-card__title {
+  margin-bottom: var(--spacing-16);
+  font-size: var(--hero-title-font-size);
+  line-height: var(--title-line-height);
+}
 
-  form,
-  label,
-  input {
-    min-width: 0;
-  }
+.auth-card__form,
+.auth-card__label,
+.auth-card__input {
+  min-width: 0;
+}
 
-  form .btn--wide {
-    margin-top: var(--spacing-20);
-  }
+.auth-card__submit {
+  margin-top: var(--spacing-20);
 }
 
 .auth-card__eyebrow {

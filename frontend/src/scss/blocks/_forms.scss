@@ -3,38 +3,34 @@
 // Поля формы, радиокнопки и кнопки действий модальных окон.
 // Цвета и отступы — только через токены (см. blocks/global).
 
-label {
+.form-label {
   display: block;
-  font-size: var(--label-font-size-mobile);
-  line-height: var(--label-line-height);
-  font-weight: var(--label-font-weight);
   margin: var(--spacing-16) 0 var(--spacing-8);
   color: var(--color-text-label);
+  font-size: var(--label-font-size-mobile);
+  font-weight: var(--label-font-weight);
+  line-height: var(--label-line-height);
 
   @include md {
     font-size: var(--label-font-size-desktop);
   }
 }
 
-textarea,
-select,
-input[type=text],
-input[type=email],
-input[type=password],
-input[type=number],
-input[type=date] {
+.form-input,
+.form-select,
+.form-textarea {
   display: block;
   width: 100%;
   margin-top: var(--spacing-4);
   padding: var(--spacing-12);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
-  font: inherit;
-  font-size: var(--control-font-size-mobile);
-  line-height: var(--control-line-height);
-  font-weight: var(--control-font-weight);
   background: var(--color-surface-input);
   color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--control-font-size-mobile);
+  font-weight: var(--control-font-weight);
+  line-height: var(--control-line-height);
   transition: border-color .2s, box-shadow .2s, background .2s;
 
   @include md {
@@ -42,24 +38,20 @@ input[type=date] {
   }
 }
 
-textarea {
+.form-textarea {
   max-width: 100%;
   min-width: 100%;
 }
 
-textarea:focus,
-select:focus,
-input[type=text]:focus,
-input[type=email]:focus,
-input[type=password]:focus,
-input[type=number]:focus,
-input[type=date]:focus {
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
   outline: none;
   border-color: var(--color-border-focus);
   box-shadow: var(--focus-ring);
 }
 
-select:disabled {
+.form-select:disabled {
   opacity: .5;
   cursor: not-allowed;
   background: var(--color-surface-subtle);
@@ -70,12 +62,12 @@ select:disabled {
   margin-top: var(--spacing-16);
 }
 
-.urgency legend {
-  font-size: var(--label-font-size-mobile);
-  line-height: var(--label-line-height);
-  font-weight: var(--label-font-weight);
-  color: var(--color-text-label);
+.urgency__legend {
   margin-bottom: var(--spacing-8);
+  color: var(--color-text-label);
+  font-size: var(--label-font-size-mobile);
+  font-weight: var(--label-font-weight);
+  line-height: var(--label-line-height);
 
   @include md {
     font-size: var(--label-font-size-desktop);
@@ -91,7 +83,7 @@ select:disabled {
   cursor: pointer;
 }
 
-.radio-option input {
+.radio-option__input {
   width: 18px;
   height: 18px;
   accent-color: var(--color-accent);

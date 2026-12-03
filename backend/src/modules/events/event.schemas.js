@@ -11,7 +11,7 @@ export const eventParamsSchema = z.object({
 export const createEventSchema = z.object({
   title: z.string().trim().min(1, "Укажите название события").max(120),
   event_date: z.coerce.date(),
-  event_type: z.enum(["birthday", "wedding", "other"]).default("other"),
+  event_type: z.string().trim().min(1, "Укажите тип события").max(60).default("other"),
   notes: z.string().trim().max(500).default(""),
 });
 

@@ -21,26 +21,26 @@ export default function ExpenseHistoryModal({ expenses, months, onEdit, onDelete
       footer={<Button onClick={onCancel}>Закрыть</Button>}
     >
       <div className="expense-history__filters">
-        <label>
+        <label className="form-label">
           Месяц
-          <select value={month} onChange={event => setMonth(event.target.value)}>
-            <option value="all">Все месяцы</option>
-            {months.map(item => <option value={item} key={item}>{monthLabel(item)}</option>)}
+          <select className="form-select" value={month} onChange={event => setMonth(event.target.value)}>
+            <option className="form-select__option" value="all">Все месяцы</option>
+            {months.map(item => <option className="form-select__option" value={item} key={item}>{monthLabel(item)}</option>)}
           </select>
         </label>
-        <label>
+        <label className="form-label">
           Поиск
-          <input type="text" placeholder="Покупка или категория" value={search} onChange={event => setSearch(event.target.value)} />
+          <input className="form-input" type="text" placeholder="Покупка или категория" value={search} onChange={event => setSearch(event.target.value)} />
         </label>
       </div>
       <p className="expense-history__total">{filtered.length} записей · {formatMoney(expenseTotal(filtered))}</p>
       {filtered.length ? (
         <ul className="expense-history__list">
           {filtered.map(expense => (
-            <li key={expense.id}>
+            <li className="expense-history__item" key={expense.id}>
               <button type="button" className="expense-history__edit" onClick={() => onEdit(expense)}>
-                <span><strong>{expense.item}</strong><small>{formatExpenseDate(expense.date)} · {expense.category}</small></span>
-                <span><strong>{formatMoney(expense.amount)}</strong><small>{expense.quantity} {expense.unit}</small></span>
+                <span className="expense-history__primary"><strong className="expense-history__name">{expense.item}</strong><small className="expense-history__meta">{formatExpenseDate(expense.date)} · {expense.category}</small></span>
+                <span className="expense-history__secondary"><strong className="expense-history__amount">{formatMoney(expense.amount)}</strong><small className="expense-history__quantity">{expense.quantity} {expense.unit}</small></span>
               </button>
               <Button isSquare size="sm" variant="danger-ghost" aria-label={`Удалить расход ${expense.item}`} onClick={() => onDelete(expense.id)}>
                 <Icon name="delete" size={17} />

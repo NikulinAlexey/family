@@ -13,9 +13,7 @@ export default function TasksApp() {
   return (
     <>
       <Header
-        eyebrow="Семейные планы"
         title="Задачи"
-        description="Актуальные дела, регулярные привычки и история выполнения."
         actions={(
           <>
             <Button

@@ -19,7 +19,7 @@ export default function Icon({ name, size = 20, className, ...props }) {
       focusable="false"
       {...props}
     >
-      <use href={`#icon-${name}`} />
+      <use className="icon__use" href={`#icon-${name}`} />
     </svg>
   );
 }

@@ -13,18 +13,22 @@
   border-radius: var(--radius-xl);
   background: var(--gradient-event);
   color: var(--color-text-on-accent);
+}
 
-  h2 {
-    margin-top: var(--spacing-4);
-    color: var(--color-text-on-accent);
-    font-size: var(--hero-title-font-size);
-    text-transform: uppercase;
-  }
+.dates-next__content {
+  min-width: 0;
+}
 
-  p {
-    color: var(--color-text-on-accent);
-    font-size: var(--label-font-size-mobile);
-  }
+.dates-next__title {
+  margin-top: var(--spacing-4);
+  color: var(--color-text-on-accent);
+  font-size: var(--hero-title-font-size);
+  text-transform: uppercase;
+}
+
+.dates-next__meta {
+  color: var(--color-text-on-accent);
+  font-size: var(--label-font-size-mobile);
 }
 
 .dates-next__label {
@@ -46,18 +50,18 @@
   background: var(--color-surface-card);
   color: var(--color-text-heading);
   transform: rotate(3deg);
+}
 
-  strong {
-    font-family: var(--font-display);
-    font-size: var(--display-value-font-size);
-    line-height: var(--title-line-height);
-  }
+.countdown-badge__value {
+  font-family: var(--font-display);
+  font-size: var(--display-value-font-size);
+  line-height: var(--title-line-height);
+}
 
-  span {
-    font-size: var(--label-font-size-mobile);
-    font-weight: var(--font-weight-bold);
-    text-transform: uppercase;
-  }
+.countdown-badge__label {
+  font-size: var(--label-font-size-mobile);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
 }
 
 .dates__grid {
@@ -96,11 +100,14 @@
   }
 }
 
-.event-card--wedding {
+.event-card--wedding,
+.event-card--anniversary {
   border-top-color: var(--color-secondary-accent);
 }
 
-.event-card--other {
+.event-card--other,
+.event-card--custom,
+.event-card--memorial {
   border-top-color: var(--color-text-heading);
 }
 
@@ -119,8 +126,17 @@
   text-transform: uppercase;
 }
 
-.event-card__title {
+.event-card__details {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  width: 100%;
   margin-top: var(--spacing-16);
+}
+
+.event-card__title {
+  flex: 1;
+  min-width: 0;
   font-family: var(--font-display);
   font-size: var(--hero-title-font-size);
   line-height: var(--title-line-height);
@@ -130,9 +146,10 @@
 }
 
 .event-card__date {
-  margin-top: var(--spacing-8);
+  flex: 0 0 auto;
   color: var(--color-text-secondary);
   font-size: var(--label-font-size-mobile);
+  white-space: nowrap;
 }
 
 .event-card__countdown {
@@ -153,12 +170,13 @@
 .event-card__edit {
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-8);
-  margin-top: auto;
-  padding-top: var(--spacing-20);
+  gap: var(--spacing-4);
+  flex: 0 0 auto;
+  margin-left: auto;
   color: var(--color-text-label);
   font-size: var(--label-font-size-mobile);
   font-weight: var(--font-weight-bold);
+  white-space: nowrap;
 }
 
 .dates-empty {
@@ -171,19 +189,19 @@
   border-radius: var(--radius-xl);
   background: var(--color-surface-card);
   text-align: center;
+}
 
-  > .icon {
-    color: var(--color-secondary-accent);
-  }
+.dates-empty__icon {
+  color: var(--color-secondary-accent);
+}
 
-  p {
-    max-width: 460px;
-    color: var(--color-text-secondary);
-  }
+.dates-empty__text {
+  max-width: 460px;
+  color: var(--color-text-secondary);
+}
 
-  .btn {
-    margin-top: var(--spacing-8);
-  }
+.dates-empty__action {
+  margin-top: var(--spacing-8);
 }
 
 .event-form__row {

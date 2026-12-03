@@ -348,6 +348,13 @@ test("семейные даты ежегодно повторяются, сор�
   assert.equal(updated.body.event.title, "День рождения мамы и папы");
   assert.equal(updated.body.event.event_type, "other");
 
+  const customType = await request(app)
+    .patch(`/api/v1/families/${familyId}/events/${birthday.body.event.id}`)
+    .set(authorized(token))
+    .send({ event_type: "День знакомства" });
+  assert.equal(customType.status, 200, JSON.stringify(customType.body));
+  assert.equal(customType.body.event.event_type, "День знакомства");
+
   const removed = await request(app)
     .delete(`/api/v1/families/${familyId}/events/${birthday.body.event.id}`)
     .set(authorized(token));

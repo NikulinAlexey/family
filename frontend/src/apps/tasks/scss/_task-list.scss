@@ -30,7 +30,7 @@
   border-color: var(--color-urgent-red-border);
 }
 
-.task input {
+.task__checkbox {
   width: 23px;
   height: 23px;
   cursor: pointer;
@@ -103,7 +103,9 @@
   background: var(--color-chain-fill-red);
 }
 
-.task.chain-task > * {
+.task.chain-task > .task__checkbox,
+.task.chain-task > .task-text,
+.task.chain-task > .task-repeat-icon {
   position: relative;
   z-index: 1;
 }
@@ -114,7 +116,7 @@
   transition: opacity 4s ease;
 }
 
-.task-completed-pending input {
+.task-completed-pending .task__checkbox {
   opacity: 1;
 }
 

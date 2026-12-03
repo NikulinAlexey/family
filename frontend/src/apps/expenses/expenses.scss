@@ -4,6 +4,48 @@
   padding-bottom: var(--spacing-48);
 }
 
+.expenses-actions__more {
+  position: relative;
+  display: flex;
+  order: -1;
+  margin-right: auto;
+
+  @include md {
+    order: initial;
+    margin-right: 0;
+    margin-left: auto;
+  }
+}
+
+.expenses-actions__menu {
+  position: fixed;
+  bottom: calc(var(--spacing-72) + env(safe-area-inset-bottom, 0px));
+  left: var(--spacing-16);
+  z-index: 10;
+  display: grid;
+  gap: var(--spacing-4);
+  width: 180px;
+  padding: var(--spacing-8);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-lg);
+
+  @include md {
+    position: absolute;
+    top: calc(100% + var(--spacing-8));
+    right: 0;
+    bottom: auto;
+    left: auto;
+  }
+}
+
+.expenses-actions__menu-item {
+  justify-content: flex-start;
+  width: 100%;
+  color: var(--color-text-primary);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -53,27 +95,27 @@
     border-color: var(--color-border-hover);
     transform: translateY(calc(var(--spacing-4) * -1));
   }
+}
 
-  > span {
-    color: var(--color-accent);
-    font-size: var(--tag-font-size-mobile);
-    font-weight: var(--font-weight-bold);
-    text-transform: uppercase;
-  }
+.expense-summary__label {
+  color: var(--color-accent);
+  font-size: var(--tag-font-size-mobile);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
 
-  small {
-    margin-top: var(--spacing-4);
-    color: var(--color-text-subtle);
-  }
+.expense-summary__month {
+  margin-top: var(--spacing-4);
+  color: var(--color-text-subtle);
+}
 
-  strong {
-    margin-top: var(--spacing-12);
-    font-family: var(--font-display);
-    font-size: var(--hero-title-font-size);
-    font-weight: var(--font-weight-regular);
-    letter-spacing: var(--display-letter-spacing);
-    overflow-wrap: anywhere;
-  }
+.expense-summary__amount {
+  margin-top: var(--spacing-12);
+  font-family: var(--font-display);
+  font-size: var(--hero-title-font-size);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--display-letter-spacing);
+  overflow-wrap: anywhere;
 }
 
 .expense-summary__card--active {
@@ -96,34 +138,17 @@
 
 .expense-panel__header {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--spacing-12);
+  align-items: center;
+  justify-content: flex-start;
   min-width: 0;
+}
 
-  > div {
-    min-width: 0;
-  }
-
-  > div > span {
-    color: var(--color-accent);
-    font-size: var(--tag-font-size-mobile);
-    font-weight: var(--font-weight-bold);
-    text-transform: uppercase;
-  }
-
-  h2 {
-    margin-top: var(--spacing-4);
-    overflow-wrap: anywhere;
-    text-transform: uppercase;
-  }
-
-  select {
-    flex: 0 1 190px;
-    min-width: 0;
-    padding: var(--spacing-8);
-    font-size: var(--label-font-size-mobile);
-  }
+.expense-panel__month-select {
+  flex: 0 1 220px;
+  min-width: 0;
+  margin-top: 0;
+  padding: var(--spacing-8);
+  font-size: var(--label-font-size-mobile);
 }
 
 .expense-panel__total {
@@ -135,11 +160,11 @@
   padding-bottom: var(--spacing-16);
   border-bottom: 1px solid var(--color-border-subtle);
   color: var(--color-text-secondary);
+}
 
-  strong {
-    color: var(--color-text-heading);
-    font-size: var(--heading-font-size-mobile);
-  }
+.expense-panel__total-value {
+  color: var(--color-text-heading);
+  font-size: var(--heading-font-size-mobile);
 }
 
 .expense-categories {
@@ -195,34 +220,32 @@
   @include md {
     grid-column: auto;
   }
-
-  > span {
-    display: block;
-    width: var(--expense-progress);
-    height: 100%;
-    border-radius: inherit;
-    background: var(--color-accent);
-  }
-
-  > i {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: var(--budget-marker);
-    width: 2px;
-    background: var(--color-surface-card);
-  }
 }
 
-.expense-category--over {
-  .expense-category__track > span {
-    background: var(--color-danger);
-  }
+.expense-category__progress {
+  display: block;
+  width: var(--expense-progress);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+}
 
-  .expense-category__amount {
-    color: var(--color-text-danger);
-    font-weight: var(--font-weight-bold);
-  }
+.expense-category__budget-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--budget-marker);
+  width: 2px;
+  background: var(--color-surface-card);
+}
+
+.expense-category--over .expense-category__progress {
+  background: var(--color-danger);
+}
+
+.expense-category--over .expense-category__amount {
+  color: var(--color-text-danger);
+  font-weight: var(--font-weight-bold);
 }
 
 .expense-form__row {
@@ -258,17 +281,17 @@
   flex-direction: column;
   gap: var(--spacing-8);
   list-style: none;
+}
 
-  li {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-8);
-    min-width: 0;
-    padding: var(--spacing-8);
-    border: 1px solid var(--color-border-subtle);
-    border-radius: var(--radius-md);
-    background: var(--color-surface-page);
-  }
+.expense-history__item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-width: 0;
+  padding: var(--spacing-8);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-page);
 }
 
 .expense-history__edit {
@@ -282,29 +305,32 @@
   background: transparent;
   color: var(--color-text-primary);
   text-align: left;
+}
 
-  > span:first-child {
-    flex: 1;
-    min-width: 0;
-  }
+.expense-history__primary {
+  flex: 1;
+  min-width: 0;
+}
 
-  > span:last-child {
-    flex: 0 0 auto;
-    text-align: right;
-  }
+.expense-history__secondary {
+  flex: 0 0 auto;
+  text-align: right;
+}
 
-  strong,
-  small {
-    display: block;
-  }
+.expense-history__name,
+.expense-history__amount,
+.expense-history__meta,
+.expense-history__quantity {
+  display: block;
+}
 
-  strong {
-    overflow-wrap: anywhere;
-  }
+.expense-history__name {
+  overflow-wrap: anywhere;
+}
 
-  small {
-    color: var(--color-text-subtle);
-  }
+.expense-history__meta,
+.expense-history__quantity {
+  color: var(--color-text-subtle);
 }
 
 .modal--budgets .modal__card {
@@ -331,25 +357,25 @@
 
 .category-details__list {
   list-style: none;
+}
 
-  li {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--spacing-16);
-    padding: var(--spacing-16) 0;
-    border-bottom: 1px solid var(--color-border-subtle);
-  }
+.category-details__item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  padding: var(--spacing-16) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
 
-  strong {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
+.category-details__item-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 
-  span {
-    flex: 0 0 auto;
-    font-weight: var(--font-weight-bold);
-    white-space: nowrap;
-  }
+.category-details__item-amount {
+  flex: 0 0 auto;
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
 }
 
 .budget-note,
@@ -370,15 +396,16 @@
   gap: var(--spacing-12);
   padding: var(--spacing-12) 0;
   border-bottom: 1px solid var(--color-border-subtle);
+}
 
-  input {
-    margin: 0;
-  }
+.budget-table__input {
+  margin: 0;
+}
 
-  > span {
-    color: var(--color-text-secondary);
-    font-size: var(--label-font-size-mobile);
-  }
+.budget-table__average,
+.budget-table__suggestion {
+  color: var(--color-text-secondary);
+  font-size: var(--label-font-size-mobile);
 }
 
 .budget-total {
@@ -412,38 +439,38 @@
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-md);
   background: var(--color-surface-page);
+}
 
-  header {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--spacing-12);
-    margin-bottom: var(--spacing-12);
-    padding-bottom: var(--spacing-12);
-    border-bottom: 1px solid var(--color-border-subtle);
-  }
+.salary-pocket__header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  margin-bottom: var(--spacing-12);
+  padding-bottom: var(--spacing-12);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
 
-  header > span {
-    color: var(--color-accent);
-    font-weight: var(--font-weight-bold);
-  }
+.salary-pocket__total {
+  color: var(--color-accent);
+  font-weight: var(--font-weight-bold);
+}
 
-  > div {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--spacing-12);
-    padding: var(--spacing-4) 0;
-    font-size: var(--label-font-size-mobile);
-  }
+.salary-pocket__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  padding: var(--spacing-4) 0;
+  font-size: var(--label-font-size-mobile);
+}
 
-  > div > span {
-    min-width: 0;
-  }
+.salary-pocket__category {
+  min-width: 0;
+}
 
-  small {
-    display: inline;
-    margin-left: var(--spacing-8);
-    color: var(--color-text-subtle);
-  }
+.salary-pocket__share {
+  display: inline;
+  margin-left: var(--spacing-8);
+  color: var(--color-text-subtle);
 }
 
 .salary-transfer {
@@ -455,22 +482,22 @@
   padding: var(--spacing-20);
   border-radius: var(--radius-md);
   background: var(--color-surface-accent-soft);
+}
 
-  > span {
-    font-weight: var(--font-weight-bold);
-  }
+.salary-transfer__label {
+  font-weight: var(--font-weight-bold);
+}
 
-  small {
-    display: block;
-    color: var(--color-text-secondary);
-    font-weight: var(--font-weight-regular);
-  }
+.salary-transfer__note {
+  display: block;
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-regular);
+}
 
-  > strong {
-    color: var(--color-accent);
-    font-size: var(--heading-font-size-mobile);
-    white-space: nowrap;
-  }
+.salary-transfer__amount {
+  color: var(--color-accent);
+  font-size: var(--heading-font-size-mobile);
+  white-space: nowrap;
 }
 
 @media (min-width: 900px) {
@@ -494,11 +521,11 @@
   .expense-panel__header {
     align-items: stretch;
     flex-direction: column;
+  }
 
-    select {
-      flex-basis: auto;
-      width: 100%;
-    }
+  .expense-panel__month-select {
+    flex-basis: auto;
+    width: 100%;
   }
 
   .expense-history__edit {
@@ -506,7 +533,7 @@
     flex-direction: column;
   }
 
-  .expense-history__edit > span:last-child {
+  .expense-history__secondary {
     text-align: left;
   }
 }
@@ -533,47 +560,47 @@
   align-items: center;
   gap: var(--spacing-8);
   padding: var(--spacing-8);
+}
 
-  > button:first-child {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--spacing-12);
-    flex: 1;
-    min-width: 0;
-    padding: var(--spacing-8);
-    background: transparent;
-    color: var(--color-text-primary);
-    text-align: left;
+.expense-draft__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  flex: 1;
+  min-width: 0;
+  padding: var(--spacing-8);
+  background: transparent;
+  color: var(--color-text-primary);
+  text-align: left;
+}
 
-    > span:first-child {
-      min-width: 0;
-    }
+.expense-draft__description {
+  min-width: 0;
+}
 
-    > span:last-child {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--spacing-8);
-      color: var(--color-text-secondary);
-      white-space: nowrap;
-    }
-  }
+.expense-draft__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
 
-  small,
-  strong {
-    display: block;
-  }
+.expense-draft__number,
+.expense-draft__item {
+  display: block;
+}
 
-  small {
-    color: var(--color-text-subtle);
-    font-size: var(--tag-font-size-mobile);
-  }
+.expense-draft__number {
+  color: var(--color-text-subtle);
+  font-size: var(--tag-font-size-mobile);
+}
 
-  strong {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+.expense-draft__item {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .expense-draft--open .expense-draft__header .icon {
@@ -594,6 +621,6 @@
   }
 }
 
-#expense-form > .btn--text {
+.expense-form__add {
   margin-top: var(--spacing-12);
 }

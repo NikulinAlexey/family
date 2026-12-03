@@ -2,47 +2,47 @@
   margin-top: auto;
   padding-top: var(--spacing-16);
   border-top: 1px solid var(--color-border-subtle);
+}
 
-  summary {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--spacing-12);
-    padding: var(--spacing-8);
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    list-style: none;
+.account__summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-12);
+  padding: var(--spacing-8);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  list-style: none;
 
-    &::-webkit-details-marker {
-      display: none;
-    }
-
-    &:hover {
-      background: var(--color-surface-sidebar-hover);
-    }
-
-    > span:nth-child(2) {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    strong,
-    small {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    small {
-      color: var(--color-text-subtle);
-      font-size: var(--tag-font-size-mobile);
-    }
+  &::-webkit-details-marker {
+    display: none;
   }
 
-  &[open] summary > .icon {
-    transform: rotate(180deg);
+  &:hover {
+    background: var(--color-surface-sidebar-hover);
   }
+}
+
+.account__identity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.account__name,
+.account__family {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account__family {
+  color: var(--color-text-subtle);
+  font-size: var(--tag-font-size-mobile);
+}
+
+.account[open] .account__chevron {
+  transform: rotate(180deg);
 }
 
 .account__avatar {
@@ -59,14 +59,13 @@
 .account__body {
   padding: var(--spacing-8);
 
-  select,
-  input {
-    margin-bottom: var(--spacing-8);
-  }
-
   .btn {
     margin-top: var(--spacing-8);
   }
+}
+
+.account__control {
+  margin-bottom: var(--spacing-8);
 }
 
 .account__invite {
@@ -74,12 +73,12 @@
   padding: var(--spacing-8);
   color: var(--color-text-secondary);
   font-size: var(--caption-font-size-mobile);
+}
 
-  strong {
-    color: var(--color-text-heading);
-    font-family: monospace;
-    letter-spacing: 1px;
-  }
+.account__invite-code {
+  color: var(--color-text-heading);
+  font-family: monospace;
+  letter-spacing: 1px;
 }
 
 .account__join {

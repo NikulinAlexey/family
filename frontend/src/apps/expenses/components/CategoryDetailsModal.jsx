@@ -15,11 +15,11 @@ export default function CategoryDetailsModal({ category, month, expenses, onCanc
   return (
     <Modal title={category} onClose={onCancel} className="modal--category-details">
       <p className="category-details__month">{monthLabel(month)}</p>
-      <p className="category-details__total">Итого: <strong>{formatMoney(total)}</strong></p>
+      <p className="category-details__total">Итого: <strong className="category-details__total-value">{formatMoney(total)}</strong></p>
       {items.length ? (
         <ul className="category-details__list">
           {items.map(item => (
-            <li key={item.item.toLocaleLowerCase("ru-RU")}><strong>{item.item}</strong><span>{formatMoney(item.amount)}</span></li>
+            <li className="category-details__item" key={item.item.toLocaleLowerCase("ru-RU")}><strong className="category-details__item-name">{item.item}</strong><span className="category-details__item-amount">{formatMoney(item.amount)}</span></li>
           ))}
         </ul>
       ) : <p className="empty">В этом месяце покупок в категории не было</p>}

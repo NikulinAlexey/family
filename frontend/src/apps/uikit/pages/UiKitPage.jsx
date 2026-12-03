@@ -34,7 +34,7 @@ export default function UiKitPage() {
             </nav>
 
             <section className="uikit__section" id="buttons">
-              <h2>Кнопки</h2>
+              <h2 className="uikit__title">Кнопки</h2>
               <div className="uikit__row">
                 <Button>Обычная</Button>
                 <Button variant="primary">Primary</Button>
@@ -75,47 +75,47 @@ export default function UiKitPage() {
             </section>
 
             <section className="uikit__section" id="forms">
-              <h2>Формы</h2>
-              <label>
+              <h2 className="uikit__title">Формы</h2>
+              <label className="form-label">
                 Текстовое поле
-                <textarea rows="2" placeholder="Например, новое задание" />
+                <textarea className="form-textarea" rows="2" placeholder="Например, новое задание" />
               </label>
-              <label>
+              <label className="form-label">
                 Выпадающий список
-                <select defaultValue="">
-                  <option value="">Выберите вариант</option>
-                  <option value="a">Вариант А</option>
-                  <option value="b">Вариант Б</option>
+                <select className="form-select" defaultValue="">
+                  <option className="form-select__option" value="">Выберите вариант</option>
+                  <option className="form-select__option" value="a">Вариант А</option>
+                  <option className="form-select__option" value="b">Вариант Б</option>
                 </select>
               </label>
-              <label>
+              <label className="form-label">
                 Число
-                <input type="number" min="1" defaultValue="7" />
+                <input className="form-input" type="number" min="1" defaultValue="7" />
               </label>
               <fieldset className="urgency">
-                <legend>Радиогруппа</legend>
-                <label className="radio-option">
-                  <input type="radio" name="uikit-demo" defaultChecked />
-                  <span>Не срочно</span>
+                <legend className="urgency__legend">Радиогруппа</legend>
+                <label className="form-label radio-option">
+                  <input className="radio-option__input" type="radio" name="uikit-demo" defaultChecked />
+                  <span className="radio-option__label">Не срочно</span>
                 </label>
-                <label className="radio-option">
-                  <input type="radio" name="uikit-demo" />
-                  <span>Срочно</span>
+                <label className="form-label radio-option">
+                  <input className="radio-option__input" type="radio" name="uikit-demo" />
+                  <span className="radio-option__label">Срочно</span>
                 </label>
               </fieldset>
             </section>
 
             <section className="uikit__section" id="states">
-              <h2>Состояния</h2>
+              <h2 className="uikit__title">Состояния</h2>
               <div className="loading" aria-live="polite">
                 <span className="spinner"></span>
-                <span>Загрузка</span>
+                <span className="loading__text">Загрузка</span>
               </div>
               <p className="empty">Пока ничего нет</p>
             </section>
 
             <section className="uikit__section" id="modals">
-              <h2>Модальные окна</h2>
+              <h2 className="uikit__title">Модальные окна</h2>
               <div className="uikit__row">
                 <Button variant="primary" onClick={() => setDemoModal("modal")}>
                   Открыть Modal
@@ -143,7 +143,7 @@ export default function UiKitPage() {
             </>
           }
         >
-          <p>Контент карточки: любой текст, формы, списки.</p>
+          <p className="modal__text">Контент карточки: любой текст, формы, списки.</p>
         </Modal>
       )}
 

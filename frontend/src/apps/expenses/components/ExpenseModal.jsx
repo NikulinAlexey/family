@@ -88,7 +88,7 @@ export default function ExpenseModal({ expense, expenses, categories, error, onS
         </>
       )}
     >
-      <form id="expense-form" onSubmit={handleSubmit}>
+      <form className="expense-form" id="expense-form" onSubmit={handleSubmit}>
         <div className="expense-drafts">
           {rows.map((row, index) => (
             <ExpenseRow
@@ -104,7 +104,7 @@ export default function ExpenseModal({ expense, expenses, categories, error, onS
             />
           ))}
         </div>
-        {!expense && <Button variant="text" onClick={addRow}><Icon name="plus" size={17} />Добавить ещё трату</Button>}
+        {!expense && <Button className="expense-form__add" variant="text" onClick={addRow}><Icon name="plus" size={17} />Добавить ещё трату</Button>}
         {error && <p className="form-error" role="alert">{error}</p>}
       </form>
     </Modal>

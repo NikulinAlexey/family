@@ -10,7 +10,7 @@ const eventSchema = new mongoose.Schema(
     },
     title: { type: String, required: true, trim: true, maxlength: 120 },
     event_date: { type: Date, required: true },
-    event_type: { type: String, enum: ["birthday", "wedding", "other"], default: "other" },
+    event_type: { type: String, required: true, trim: true, maxlength: 60, default: "other" },
     notes: { type: String, trim: true, maxlength: 500, default: "" },
   },
   {

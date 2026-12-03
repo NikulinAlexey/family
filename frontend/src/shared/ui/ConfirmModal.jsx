@@ -13,7 +13,7 @@ export default function ConfirmModal({ title, text, onConfirm, onCancel }) {
         </>
       }
     >
-      <p>{text}</p>
+      <p className="modal__text">{text}</p>
     </Modal>
   );
 }

@@ -36,11 +36,12 @@ export default function BudgetModal({ categories, budgets, expenses, error, onSa
           : "Для оптимизации нужны расходы хотя бы за один завершённый месяц."}
       </p>
       <div className="budget-table">
-        <div className="budget-table__head"><span>Категория</span><span>Бюджет</span><span>Среднее за 12 мес.</span><span>Оптимизация</span></div>
+        <div className="budget-table__head"><span className="budget-table__heading">Категория</span><span className="budget-table__heading">Бюджет</span><span className="budget-table__heading">Среднее за 12 мес.</span><span className="budget-table__heading">Оптимизация</span></div>
         {categories.map(category => (
           <div className="budget-table__row" key={category}>
-            <strong>{category}</strong>
+            <strong className="budget-table__category">{category}</strong>
             <input
+              className="form-input budget-table__input"
               aria-label={`Бюджет для категории ${category}`}
               type="number"
               min="0"
@@ -51,16 +52,16 @@ export default function BudgetModal({ categories, budgets, expenses, error, onSa
               value={values[category]}
               onChange={event => setValues(current => ({ ...current, [category]: event.target.value }))}
             />
-            <span title={average.monthsCount ? `Среднее за ${average.monthsCount} мес. в пределах последних 12 месяцев` : "Нет данных"}>
+            <span className="budget-table__average" title={average.monthsCount ? `Среднее за ${average.monthsCount} мес. в пределах последних 12 месяцев` : "Нет данных"}>
               {average.monthsCount ? formatMoney(average.averages[category]) : "—"}
             </span>
-            <span title={`Фактические расходы за анализируемый период: ${formatMoney(optimization.spending[category] || 0)}`}>
+            <span className="budget-table__suggestion" title={`Фактические расходы за анализируемый период: ${formatMoney(optimization.spending[category] || 0)}`}>
               {optimization.hasData ? formatMoney(optimization.suggestions[category]) : "—"}
             </span>
           </div>
         ))}
       </div>
-      <p className="budget-total"><span>Всего распределено</span><strong>{formatMoney(total)}</strong></p>
+      <p className="budget-total"><span className="budget-total__label">Всего распределено</span><strong className="budget-total__value">{formatMoney(total)}</strong></p>
       {error && <p className="form-error" role="alert">{error}</p>}
     </Modal>
   );

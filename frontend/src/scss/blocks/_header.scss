@@ -11,7 +11,13 @@
 
 .header__container {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-12);
+}
+
+.header__main {
+  display: flex;
   align-items: center;
   gap: var(--spacing-12);
 }
@@ -19,29 +25,19 @@
 .header__title {
   flex: 1;
   min-width: 0;
-
-  h1 {
-    overflow-wrap: anywhere;
-    text-transform: uppercase;
-  }
-
-  p {
-    max-width: 620px;
-    margin-top: var(--spacing-4);
-    color: var(--color-text-secondary);
-    font-size: var(--label-font-size-mobile);
-    line-height: var(--body-line-height);
-  }
 }
 
-.header__eyebrow {
-  display: block;
-  margin-bottom: var(--spacing-4);
-  color: var(--color-accent);
-  font-size: var(--tag-font-size-mobile);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: .06em;
+.header__heading {
+  overflow-wrap: anywhere;
   text-transform: uppercase;
+}
+
+.header__description {
+  max-width: 620px;
+  margin-top: var(--spacing-4);
+  color: var(--color-text-secondary);
+  font-size: var(--label-font-size-mobile);
+  line-height: var(--body-line-height);
 }
 
 .header__actions-shell {
@@ -50,6 +46,7 @@
   bottom: 0;
   left: 0;
   z-index: 700;
+  width: 100vw;
   padding-bottom: env(safe-area-inset-bottom, 0px);
   border-top: 1px solid var(--color-border-subtle);
   background: var(--color-surface-page);
@@ -70,7 +67,6 @@
 
   @include md {
     position: static;
-    flex: 0 0 auto;
     padding: 0;
     border: 0;
     background: transparent;
@@ -89,7 +85,7 @@
 .header__actions {
   display: flex;
   flex-wrap: nowrap;
-  justify-content: flex-start;
+  justify-content: flex-end;
   gap: var(--spacing-8);
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -101,15 +97,15 @@
     display: none;
   }
 
-  > .btn {
+  > .btn,
+  > .expenses-actions__more {
     flex: 0 0 auto;
     min-width: var(--spacing-44);
     min-height: var(--spacing-44);
   }
 
   @include md {
-    flex: 0 0 auto;
-    justify-content: flex-end;
+    justify-content: flex-start;
     overflow: visible;
     padding: 0;
   }
@@ -120,17 +116,5 @@
 
   @include md {
     padding-bottom: 0;
-  }
-}
-
-.header--many-actions .header__actions-shell {
-  @include md {
-    flex: 1 0 100%;
-  }
-}
-
-.header--many-actions .header__actions {
-  @include md {
-    justify-content: flex-start;
   }
 }

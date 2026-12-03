@@ -18,8 +18,8 @@ export default function HistoryModal({ history, onClose, onClear }) {
         {!items.length && <p className="empty">История пока пуста</p>}
         {items.map(item => (
           <div className="history-row" key={item.id}>
-            <span><Icon name="check" size={16} /> {item.text}</span>
-            <small>{formatDate(item.completed_at)}</small>
+            <span className="history-row__text"><Icon name="check" size={16} /> {item.text}</span>
+            <small className="history-row__date">{formatDate(item.completed_at)}</small>
           </div>
         ))}
       </div>

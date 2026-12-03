@@ -27,6 +27,7 @@
   line-height: var(--button-sm-line-height);
   font-weight: var(--button-sm-font-weight);
   text-align: center;
+  min-height: 44px;
   text-decoration: none;
   cursor: pointer;
   transition: background .2s, border-color .2s, color .2s, transform .2s, box-shadow .2s;

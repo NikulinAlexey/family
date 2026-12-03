@@ -75,7 +75,7 @@ function downloadCalculation(result) {
 
   const finalY = height - 122;
   fill(color("--color-surface-accent-soft"));
-  card(margin, finalY, width - margin * 2, 86);
+  card(margin, finalY, width - margin - 26, 86);
   fill(color("--color-text-heading"));
   text("Перевести на другой банк", margin + 26, finalY + 52, 25, 800);
   text(formatMoney(result.transferTotal), width - margin - 26, finalY + 54, 34, 800, "right");
@@ -110,9 +110,9 @@ export default function SalaryModal({ categories, budgets, onCancel }) {
         </>
       )}
     >
-      <label>
+      <label className="form-label">
         Сумма получки
-        <input type="number" min="0" step="1" inputMode="numeric" autoFocus placeholder="Например, 100000" value={salary} onChange={event => setSalary(event.target.value)} />
+        <input className="form-input" type="number" min="0" step="1" inputMode="numeric" autoFocus placeholder="Например, 100000" value={salary} onChange={event => setSalary(event.target.value)} />
       </label>
       {!hasBudget && <p className="form-hint">Сначала задайте хотя бы один бюджет категории.</p>}
       {result ? (
@@ -121,14 +121,14 @@ export default function SalaryModal({ categories, budgets, onCancel }) {
           <div className="salary-pockets">
             {result.pockets.map(pocket => (
               <section className="salary-pocket" key={pocket.name}>
-                <header><strong>{pocket.name}</strong><span>{formatMoney(pocket.total)}</span></header>
+                <header className="salary-pocket__header"><strong className="salary-pocket__title">{pocket.name}</strong><span className="salary-pocket__total">{formatMoney(pocket.total)}</span></header>
                 {pocket.categories.map(category => (
-                  <div key={category.name}><span>{category.name}<small>{category.share.toFixed(1).replace(".", ",")}%</small></span><strong>{formatMoney(category.amount)}</strong></div>
+                  <div className="salary-pocket__row" key={category.name}><span className="salary-pocket__category">{category.name}<small className="salary-pocket__share">{category.share.toFixed(1).replace(".", ",")}%</small></span><strong className="salary-pocket__amount">{formatMoney(category.amount)}</strong></div>
                 ))}
               </section>
             ))}
           </div>
-          <div className="salary-transfer"><span>Перевести на другой банк<small>Кроме счетов «Основное», «Леша» и «Накопления»</small></span><strong>{formatMoney(result.transferTotal)}</strong></div>
+          <div className="salary-transfer"><span className="salary-transfer__label">Перевести на другой банк<small className="salary-transfer__note">Кроме счетов «Основное», «Леша» и «Накопления»</small></span><strong className="salary-transfer__amount">{formatMoney(result.transferTotal)}</strong></div>
         </>
       ) : <p className="empty">Введите сумму, чтобы увидеть распределение</p>}
     </Modal>

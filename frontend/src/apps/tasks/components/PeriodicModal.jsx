@@ -33,7 +33,7 @@ export default function PeriodicModal({ tasks, onClose, onDelete }) {
                 <p className="periodic-empty">Пока не выполнялось</p>
               ) : (
                 <ul className="periodic-dates">
-                  {dates.map((date, index) => <li key={index}><Icon name="check" size={14} /> {formatDate(date)}</li>)}
+                  {dates.map((date, index) => <li className="periodic-dates__item" key={index}><Icon name="check" size={14} /> {formatDate(date)}</li>)}
                 </ul>
               )}
             </div>

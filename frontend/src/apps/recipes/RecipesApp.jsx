@@ -66,7 +66,6 @@ export default function RecipesApp() {
   return (
     <>
       <Header
-        eyebrow="Семейная кухня"
         title="Рецепты"
         description="Любимые блюда, проверенные идеи и вдохновение для ужина."
         actions={(
@@ -84,6 +83,7 @@ export default function RecipesApp() {
                 setSubmittedSearch(search.trim());
               }}>
                 <input
+                  className="form-input recipes__search-input"
                   type="text"
                   value={search}
                   onChange={event => setSearch(event.target.value)}
@@ -97,7 +97,7 @@ export default function RecipesApp() {
               </Button>
             </div>
             {error && <p className="form-error" role="alert">{error}</p>}
-            {loading && <div className="loading"><span className="spinner" /><span>Загрузка</span></div>}
+            {loading && <div className="loading"><span className="spinner" /><span className="loading__text">Загрузка</span></div>}
             {!loading && !recipes.length && (
               <p className="empty">
                 {submittedSearch || onlyFavorite ? "По вашему запросу ничего не найдено" : "Рецептов пока нет. Добавьте первый через кнопку в шапке."}
@@ -107,14 +107,14 @@ export default function RecipesApp() {
               {recipes.map(recipe => (
                 <button type="button" className="recipe-card" key={recipe.id} onClick={() => setEditor(recipe)}>
                   <span className="recipe-card__top">
-                    <h2>{recipe.title}</h2>
+                    <h2 className="recipe-card__title">{recipe.title}</h2>
                     {recipe.is_favorite && <span className="recipe-card__favorite">Избранное</span>}
                   </span>
                   {recipe.description && <span className="recipe-card__description">{recipe.description}</span>}
                   <span className="recipe-card__meta">
-                    {recipe.cooking_minutes !== null && <span>{recipe.cooking_minutes} мин</span>}
-                    {recipe.servings !== null && <span>{recipe.servings} порций</span>}
-                    <span>{recipe.ingredients.length} ингредиентов</span>
+                    {recipe.cooking_minutes !== null && <span className="recipe-card__meta-item">{recipe.cooking_minutes} мин</span>}
+                    {recipe.servings !== null && <span className="recipe-card__meta-item">{recipe.servings} порций</span>}
+                    <span className="recipe-card__meta-item">{recipe.ingredients.length} ингредиентов</span>
                   </span>
                   {!!recipe.tags.length && <span className="recipe-card__tags">{recipe.tags.map(tag => `#${tag}`).join(" ")}</span>}
                 </button>
