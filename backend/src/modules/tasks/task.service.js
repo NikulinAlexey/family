@@ -79,6 +79,7 @@ export async function createTask(familyId, payload) {
     const created = await Task.insertMany(
       texts.map((text, index) => ({
         text,
+        category: payload.category || "Без категории",
         family_id: familyId,
         repeat_days: repeatDays,
         next_due_at: null,
@@ -107,16 +108,25 @@ export async function updateTask(familyId, taskId, payload) {
     const urgency = payload.urgency ?? task.urgency;
     const urgencyChanged = urgency !== task.urgency;
     if (payload.text !== undefined) task.text = payload.text;
+    if (payload.category !== undefined) task.category = payload.category;
     if (payload.urgency !== undefined) task.urgency = urgency;
     if (urgencyChanged) task.urgent_started_at = new Date();
     if (payload.repeat_days !== undefined) task.repeat_days = payload.repeat_days;
 
-    if (task.chain_id && payload.repeat_days !== undefined) {
-      await Task.updateMany(
-        { family_id: familyId, chain_id: task.chain_id },
-        { $set: { repeat_days: payload.repeat_days, chain_repeat_days: payload.repeat_days } },
-        { session },
-      );
+    if (task.chain_id) {
+      const chainUpdate = {};
+      if (payload.repeat_days !== undefined) {
+        chainUpdate.repeat_days = payload.repeat_days;
+        chainUpdate.chain_repeat_days = payload.repeat_days;
+      }
+      if (payload.category !== undefined) chainUpdate.category = payload.category;
+      if (Object.keys(chainUpdate).length) {
+        await Task.updateMany(
+          { family_id: familyId, chain_id: task.chain_id },
+          { $set: chainUpdate },
+          { session },
+        );
+      }
     }
 
     await task.save({ session });

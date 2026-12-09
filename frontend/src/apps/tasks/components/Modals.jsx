@@ -10,6 +10,7 @@ import PeriodicModal from "./PeriodicModal.jsx";
 export default function Modals({
   taskModal,
   editTask,
+  categories,
   actionError,
   onSaveTask,
   onCloseTask,
@@ -31,6 +32,7 @@ export default function Modals({
       {taskModal && (
         <TaskModal
           editTask={editTask}
+          categories={categories}
           error={actionError}
           onSave={onSaveTask}
           onCancel={onCloseTask}

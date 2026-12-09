@@ -8,16 +8,22 @@ export const apps = [
     component: lazy(() => import("../apps/tasks/TasksApp.jsx")),
   },
   {
+    id: "notes",
+    label: "Заметки",
+    icon: "note",
+    component: lazy(() => import("../apps/notes/NotesApp.jsx")),
+  },
+  {
+    id: "shopping",
+    label: "Покупки",
+    icon: "shopping-cart",
+    component: lazy(() => import("../apps/shopping/ShoppingApp.jsx")),
+  },
+  {
     id: "expenses",
     label: "Расходы",
     icon: "wallet",
     component: lazy(() => import("../apps/expenses/ExpensesApp.jsx")),
-  },
-  {
-    id: "dates",
-    label: "Семейные даты",
-    icon: "calendar-heart",
-    component: lazy(() => import("../apps/dates/DatesApp.jsx")),
   },
   {
     id: "recipes",

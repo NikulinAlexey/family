@@ -3,6 +3,7 @@ import { NavLink } from "react-router";
 import { cn } from "@/shared/lib/cn";
 import Button from "@/shared/ui/Button.jsx";
 import Icon from "@/shared/ui/Icon.jsx";
+import FamilyCalendar from "@/apps/dates/FamilyCalendar.jsx";
 import { apps } from "./apps.js";
 import { useAuth } from "./AuthContext.jsx";
 
@@ -69,6 +70,8 @@ export default function Sidebar({ className, collapsed, onToggle }) {
               </NavLink>
             ))}
           </nav>
+
+          <FamilyCalendar variant="month" />
 
           <details className="account">
             <summary className="account__summary">

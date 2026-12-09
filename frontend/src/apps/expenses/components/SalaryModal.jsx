@@ -26,7 +26,7 @@ function downloadCalculation(result) {
   const color = name => styles.getPropertyValue(name).trim();
   const fill = value => { context.fillStyle = value; };
   const text = (value, x, y, size = 20, weight = 500, align = "left") => {
-    context.font = `${weight} ${size}px Manrope, sans-serif`;
+    context.font = `${weight} ${size}px Jost, sans-serif`;
     context.textAlign = align;
     context.fillText(value, x, y);
   };

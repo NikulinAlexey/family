@@ -27,7 +27,7 @@ export function getNextOccurrence(eventDate, now = new Date()) {
 
 export function decorateEvent(event, now = new Date()) {
   const json = event.toPublicJSON();
-  const nextOccurrence = getNextOccurrence(event.event_date, now);
+  const nextOccurrence = event.is_recurring === false ? new Date(event.event_date) : getNextOccurrence(event.event_date, now);
   return {
     ...json,
     next_occurrence: nextOccurrence,

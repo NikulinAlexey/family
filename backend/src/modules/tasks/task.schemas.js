@@ -12,6 +12,7 @@ export const createTaskSchema = z
   .object({
     text: z.string().trim().min(1, "Введите текст задания").max(500).optional(),
     texts: z.array(z.string().trim().min(1).max(500)).min(1).max(20).optional(),
+    category: z.string().trim().min(1, "Укажите категорию").max(60).optional(),
     repeat_days: z.number().int().min(1).max(365).nullable().optional(),
     urgency: z.enum(["not_urgent", "urgent"]).optional(),
   })
@@ -23,6 +24,7 @@ export const createTaskSchema = z
 export const updateTaskSchema = z
   .object({
     text: z.string().trim().min(1, "Введите текст задания").max(500).optional(),
+    category: z.string().trim().min(1, "Укажите категорию").max(60).optional(),
     repeat_days: z.number().int().min(1).max(365).nullable().optional(),
     urgency: z.enum(["not_urgent", "urgent"]).optional(),
   })

@@ -3,12 +3,13 @@ import Modal from "@/shared/ui/Modal.jsx";
 import Button from "@/shared/ui/Button.jsx";
 import Icon from "@/shared/ui/Icon.jsx";
 
-export default function TaskModal({ editTask, error, onSave, onCancel, onAskDelete }) {
+export default function TaskModal({ editTask, categories, error, onSave, onCancel, onAskDelete }) {
   const isEdit = Boolean(editTask);
   const [chainTexts, setChainTexts] = useState(() => [editTask ? editTask.text : ""]);
   const [repeatMode, setRepeatMode] = useState(() => (editTask?.repeat_days ? "days" : ""));
   const [days, setDays] = useState(() => String(editTask?.repeat_days || 7));
   const [urgency, setUrgency] = useState(() => (editTask?.urgency === "urgent" ? "urgent" : "not_urgent"));
+  const [category, setCategory] = useState(() => editTask?.category || "Без категории");
   const [submitting, setSubmitting] = useState(false);
   const fieldsRef = useRef(null);
 
@@ -33,6 +34,7 @@ export default function TaskModal({ editTask, error, onSave, onCancel, onAskDele
       repeatMode,
       days,
       urgency,
+      category,
     });
     setSubmitting(false);
   };
@@ -87,6 +89,26 @@ export default function TaskModal({ editTask, error, onSave, onCancel, onAskDele
               <Icon name="plus" size={16} /> Добавить следующее задание
             </Button>
           )}
+        </label>
+        <label className="form-label">
+          Категория
+          <input
+            className="form-input"
+            type="text"
+            list="task-category-options"
+            required
+            maxLength="60"
+            placeholder="Например, Дом или Новый год"
+            value={category}
+            onFocus={() => {
+              if (category === "Без категории") setCategory("");
+            }}
+            onChange={event => setCategory(event.target.value)}
+          />
+          <datalist id="task-category-options">
+            {categories.map(item => <option key={item} value={item} />)}
+          </datalist>
+          <span className="form-hint">Выберите существующую категорию или введите новую.</span>
         </label>
         <label className="form-label">
           Повторение

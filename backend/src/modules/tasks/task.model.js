@@ -17,6 +17,7 @@ const nullableRepeatDays = {
 const taskSchema = new mongoose.Schema(
   {
     text: { type: String, required: true, trim: true, maxlength: 500 },
+    category: { type: String, trim: true, maxlength: 60, default: "Без категории" },
     family_id: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Family",
@@ -54,6 +55,7 @@ taskSchema.methods.toPublicJSON = function toPublicJSON() {
   return {
     id: this._id.toString(),
     text: this.text,
+    category: this.category || "Без категории",
     family_id: this.family_id.toString(),
     created_at: this.createdAt,
     repeat_days: this.repeat_days ?? null,

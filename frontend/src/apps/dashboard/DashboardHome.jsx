@@ -5,7 +5,7 @@ import Button from "@/shared/ui/Button.jsx";
 import Icon from "@/shared/ui/Icon.jsx";
 import { apiRequest } from "@/shared/api/client.js";
 import { useAuth } from "@/app/AuthContext.jsx";
-import { countdownLabel, formatEventDate, getEventTypeLabel, pluralDays } from "@/apps/dates/dateUtils.js";
+import FamilyCalendar from "@/apps/dates/FamilyCalendar.jsx";
 import { currentMonthKey, formatMoney } from "@/apps/expenses/expenseUtils.js";
 import "./dashboard.scss";
 
@@ -25,15 +25,13 @@ export default function DashboardHome() {
     setError("");
     try {
       const month = currentMonthKey();
-      const [taskData, eventData, recipeData, expenseData] = await Promise.all([
+      const [taskData, recipeData, expenseData] = await Promise.all([
         apiRequest(`/families/${familyId}/tasks`),
-        apiRequest(`/families/${familyId}/events`),
         apiRequest(`/families/${familyId}/recipes?limit=100`),
         apiRequest(`/families/${familyId}/expenses?month=${month}`),
       ]);
       setSnapshot({
         tasks: taskData.items,
-        events: eventData.items,
         recipes: recipeData.items,
         monthExpenses: expenseData.total_amount,
       });
@@ -53,8 +51,6 @@ export default function DashboardHome() {
     if (!snapshot) return null;
     return {
       urgentTasks: snapshot.tasks.filter(task => task.is_due && task.urgency === "urgent"),
-      nextEvent: snapshot.events[0] || null,
-      upcomingEvents: snapshot.events.slice(0, 4),
       featuredRecipe: snapshot.recipes.find(recipe => recipe.is_favorite) || snapshot.recipes[0] || null,
     };
   }, [snapshot]);
@@ -63,10 +59,10 @@ export default function DashboardHome() {
     <>
       <Header
         title={family?.name || "Семья"}
+        className="dashboard-header"
         actions={(
-          <Button className="btn--text-md" onClick={refresh} disabled={loading} aria-label="Обновить данные" title="Обновить данные">
+          <Button className="dashboard-refresh" isSquare variant="ghost" onClick={refresh} disabled={loading} aria-label="Обновить данные" title="Обновить данные">
             <Icon name="refresh" size={18} className={loading ? "icon--spinning" : undefined} />
-            <span className="btn__label">Обновить</span>
           </Button>
         )}
       />
@@ -82,6 +78,8 @@ export default function DashboardHome() {
             )}
             {loading && !snapshot && <div className="loading"><span className="spinner" /><span className="loading__text">Загрузка</span></div>}
 
+            <FamilyCalendar variant="weeks" />
+
             {content && (
               <div className="home-layout">
                 <section className="home-panel home-panel--expense">
@@ -92,32 +90,6 @@ export default function DashboardHome() {
                     <span className="expense-tip__action">Открыть семейный бюджет <Icon name="arrow-right" size={17} /></span>
                   </Link>
                 </section>
-
-                {content.nextEvent ? (
-                  <section className="home-next">
-                    <div className="home-next__content">
-                      <span className="home-next__label">Ближайший семейный праздник</span>
-                      <h2 className="home-next__title">{content.nextEvent.title}</h2>
-                      <p className="home-next__meta">{formatEventDate(content.nextEvent.next_occurrence)} · {getEventTypeLabel(content.nextEvent.event_type)}</p>
-                      <Button to="/dates" className="home-next__link">Все семейные даты <Icon name="arrow-right" size={18} /></Button>
-                    </div>
-                    <div className="home-next__count">
-                      <strong className="home-next__count-value">{content.nextEvent.days_until}</strong>
-                      <span className="home-next__count-label">{pluralDays(content.nextEvent.days_until)}</span>
-                      <small className="home-next__count-caption">до события</small>
-                    </div>
-                  </section>
-                ) : (
-                  <section className="home-next home-next--empty">
-                    <div className="home-next__content">
-                      <span className="home-next__label">Семейный календарь</span>
-                      <h2 className="home-next__title">Добавьте важную дату</h2>
-                      <p className="home-next__meta">Дни рождения и годовщины будут появляться здесь заранее.</p>
-                      <Button to="/dates" className="home-next__link">Добавить первую дату <Icon name="arrow-right" size={18} /></Button>
-                    </div>
-                    <span className="home-next__empty-icon"><Icon name="calendar-heart" size={56} /></span>
-                  </section>
-                )}
 
                 <section className="home-panel home-panel--urgent">
                   <header className="home-panel__header">
@@ -144,25 +116,6 @@ export default function DashboardHome() {
                 </section>
 
                 <div className="home-column">
-                  <section className="home-panel home-panel--dates">
-                    <header className="home-panel__header">
-                      <div className="home-panel__heading"><span className="home-panel__kicker">Скоро</span><h2 className="home-panel__title">Семейные даты</h2></div>
-                      <Icon className="home-panel__header-icon" name="calendar-heart" size={25} />
-                    </header>
-                    {content.upcomingEvents.length ? (
-                      <ul className="home-events">
-                        {content.upcomingEvents.map(event => (
-                          <li className="home-events__item" key={event.id}>
-                            <Link className="home-events__link" to="/dates">
-                              <span className="home-events__info"><strong className="home-events__title">{event.title}</strong><small className="home-events__date">{formatEventDate(event.next_occurrence, false)}</small></span>
-                              <span className="home-events__countdown">{countdownLabel(event.days_until)}</span>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : <p className="home-panel__empty">Добавьте первую важную дату</p>}
-                  </section>
-
                   <section className="home-panel home-panel--recipe">
                     <span className="home-panel__kicker">Идея для семейного меню</span>
                     {content.featuredRecipe ? (

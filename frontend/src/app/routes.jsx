@@ -16,6 +16,7 @@ export const routes = [
         const Component = app.component;
         return { path: `${app.id}/*`, element: <Component /> };
       }),
+      { path: "dates/*", element: <Navigate to="/" replace /> },
       { path: "reciept/*", element: <Navigate to="/recipes" replace /> },
       { path: "*", element: <NotFoundPage /> },
     ],

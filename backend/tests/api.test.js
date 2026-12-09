@@ -177,6 +177,31 @@ test("новые задачи возвращаются выше старых", a
     .set(authorized(token));
   assert.equal(list.status, 200);
   assert.deepEqual(list.body.items.slice(0, 2).map(item => item.text), ["Новая задача", "Старая задача"]);
+  assert.equal(list.body.items[0].category, "Без категории");
+});
+
+test("категории создаются вместе с задачами и обновляются у всей цепочки", async () => {
+  const { token, familyId } = await ownerContext();
+  const created = await request(app)
+    .post(`/api/v1/families/${familyId}/tasks`)
+    .set(authorized(token))
+    .send({ texts: ["Купить ёлку", "Украсить ёлку"], category: "Новый год" });
+
+  assert.equal(created.status, 201, JSON.stringify(created.body));
+  assert.ok(created.body.items.every(task => task.category === "Новый год"));
+
+  const updated = await request(app)
+    .patch(`/api/v1/families/${familyId}/tasks/${created.body.items[0].id}`)
+    .set(authorized(token))
+    .send({ category: "Дом" });
+  assert.equal(updated.status, 200);
+  assert.equal(updated.body.task.category, "Дом");
+
+  const secondStep = await request(app)
+    .get(`/api/v1/families/${familyId}/tasks/${created.body.items[1].id}`)
+    .set(authorized(token));
+  assert.equal(secondStep.status, 200);
+  assert.equal(secondStep.body.task.category, "Дом");
 });
 
 test("обычная задача выполняется один раз и оставляет одну запись истории", async () => {
@@ -371,6 +396,114 @@ test("семейные даты ежегодно повторяются, сор�
     .set(authorized(token))
     .send({ title: "Ошибка", event_date: "not-a-date", event_type: "other" });
   assert.equal(invalidDate.status, 422);
+});
+
+test("разовые календарные заметки сохраняют исходную дату и не повторяются", async () => {
+  const { token, familyId } = await ownerContext();
+  const now = new Date();
+  const noteDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - 1));
+
+  const created = await request(app)
+    .post(`/api/v1/families/${familyId}/events`)
+    .set(authorized(token))
+    .send({ title: "Разовая заметка", event_date: noteDate, event_type: "other", is_recurring: false });
+
+  assert.equal(created.status, 201, JSON.stringify(created.body));
+  assert.equal(created.body.event.is_recurring, false);
+  assert.equal(created.body.event.days_until, -1);
+  assert.equal(new Date(created.body.event.next_occurrence).toISOString(), noteDate.toISOString());
+
+  const updated = await request(app)
+    .patch(`/api/v1/families/${familyId}/events/${created.body.event.id}`)
+    .set(authorized(token))
+    .send({ notes: "Только текст изменился" });
+  assert.equal(updated.status, 200);
+  assert.equal(updated.body.event.is_recurring, false);
+  assert.equal(updated.body.event.notes, "Только текст изменился");
+
+  const list = await request(app)
+    .get(`/api/v1/families/${familyId}/events`)
+    .set(authorized(token));
+  assert.equal(list.status, 200);
+  assert.ok(list.body.items.some(item => item.id === created.body.event.id));
+});
+
+test("семейные заметки содержат только текст и поддерживают CRUD", async () => {
+  const { token, familyId } = await ownerContext();
+  const created = await request(app)
+    .post(`/api/v1/families/${familyId}/notes`)
+    .set(authorized(token))
+    .send({ text: "Купить:\n— молоко\n— хлеб" });
+
+  assert.equal(created.status, 201, JSON.stringify(created.body));
+  assert.equal(created.body.note.text, "Купить:\n— молоко\n— хлеб");
+
+  const list = await request(app)
+    .get(`/api/v1/families/${familyId}/notes`)
+    .set(authorized(token));
+  assert.equal(list.status, 200);
+  assert.ok(list.body.items.some(note => note.id === created.body.note.id));
+
+  const updated = await request(app)
+    .patch(`/api/v1/families/${familyId}/notes/${created.body.note.id}`)
+    .set(authorized(token))
+    .send({ text: "Важная запись" });
+  assert.equal(updated.status, 200);
+  assert.equal(updated.body.note.text, "Важная запись");
+
+  const removed = await request(app)
+    .delete(`/api/v1/families/${familyId}/notes/${created.body.note.id}`)
+    .set(authorized(token));
+  assert.equal(removed.status, 200);
+  assert.equal(removed.body.deleted, true);
+
+  const empty = await request(app)
+    .post(`/api/v1/families/${familyId}/notes`)
+    .set(authorized(token))
+    .send({ text: "   " });
+  assert.equal(empty.status, 422);
+});
+
+test("каталог покупок редактируется и формирует сохранённый список", async () => {
+  const { token, familyId } = await ownerContext();
+  const initial = await request(app)
+    .get(`/api/v1/families/${familyId}/shopping/catalog`)
+    .set(authorized(token));
+  assert.equal(initial.status, 200, JSON.stringify(initial.body));
+  assert.equal(initial.body.categories.length, 11);
+  assert.ok(initial.body.categories[0].items.some(item => item.name === "Молоко"));
+
+  const categories = [{
+    id: "category-home",
+    name: "Дом",
+    items: [{ id: "item-soap", name: "Мыло" }, { id: "item-sponges", name: "Губки" }],
+  }];
+  const catalog = await request(app)
+    .put(`/api/v1/families/${familyId}/shopping/catalog`)
+    .set(authorized(token))
+    .send({ categories });
+  assert.equal(catalog.status, 200, JSON.stringify(catalog.body));
+  assert.deepEqual(catalog.body.categories, categories);
+
+  const items = [{ id: "item-soap", name: "Мыло", category: "Дом", checked: false }];
+  const list = await request(app)
+    .put(`/api/v1/families/${familyId}/shopping/list`)
+    .set(authorized(token))
+    .send({ items });
+  assert.equal(list.status, 200, JSON.stringify(list.body));
+  assert.deepEqual(list.body.items, items);
+
+  const checked = await request(app)
+    .put(`/api/v1/families/${familyId}/shopping/list`)
+    .set(authorized(token))
+    .send({ items: [{ ...items[0], checked: true }] });
+  assert.equal(checked.body.items[0].checked, true);
+
+  const cleared = await request(app)
+    .delete(`/api/v1/families/${familyId}/shopping/list`)
+    .set(authorized(token));
+  assert.equal(cleared.status, 200);
+  assert.deepEqual(cleared.body.items, []);
 });
 
 test("расходы поддерживают CRUD, месячные суммы, бюджеты и импорт без дублей", async () => {

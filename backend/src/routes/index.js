@@ -5,6 +5,8 @@ import taskRoutes from "../modules/tasks/task.routes.js";
 import recipeRoutes from "../modules/recipes/recipe.routes.js";
 import eventRoutes from "../modules/events/event.routes.js";
 import expenseRoutes from "../modules/expenses/expense.routes.js";
+import noteRoutes from "../modules/notes/note.routes.js";
+import shoppingRoutes from "../modules/shopping/shopping.routes.js";
 
 const router = Router();
 
@@ -19,5 +21,7 @@ router.use("/families", taskRoutes);
 router.use("/families", recipeRoutes);
 router.use("/families", eventRoutes);
 router.use("/families", expenseRoutes);
+router.use("/families", noteRoutes);
+router.use("/families", shoppingRoutes);
 
 export default router;

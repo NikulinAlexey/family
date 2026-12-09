@@ -12,6 +12,7 @@ const eventSchema = new mongoose.Schema(
     event_date: { type: Date, required: true },
     event_type: { type: String, required: true, trim: true, maxlength: 60, default: "other" },
     notes: { type: String, trim: true, maxlength: 500, default: "" },
+    is_recurring: { type: Boolean, default: true },
   },
   {
     timestamps: true,
@@ -29,6 +30,7 @@ eventSchema.methods.toPublicJSON = function toPublicJSON() {
     event_date: this.event_date,
     event_type: this.event_type,
     notes: this.notes,
+    is_recurring: this.is_recurring !== false,
     created_at: this.createdAt,
     updated_at: this.updatedAt,
   };

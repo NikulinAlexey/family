@@ -26,16 +26,38 @@ function TaskRow({ task, pending, onToggle, onEdit }) {
 }
 
 export default function TaskList({ tasks, pendingIds, onToggle, onEdit }) {
+  const groups = new Map();
+  for (const task of tasks) {
+    const category = task.category || "Без категории";
+    if (!groups.has(category)) groups.set(category, []);
+    groups.get(category).push(task);
+  }
+  const sortedGroups = [...groups.entries()].sort(([a], [b]) => {
+    if (a === "Без категории") return 1;
+    if (b === "Без категории") return -1;
+    return a.localeCompare(b, "ru");
+  });
+
   return (
-    <div className="task-list">
-      {tasks.map(task => (
-        <TaskRow
-          key={task.id}
-          task={task}
-          pending={pendingIds.has(task.id)}
-          onToggle={onToggle}
-          onEdit={onEdit}
-        />
+    <div className="task-categories">
+      {sortedGroups.map(([category, categoryTasks]) => (
+        <section className="task-category" key={category} aria-label={`Категория: ${category}`}>
+          <header className="task-category__header">
+            <h2 className="task-category__title">{category}</h2>
+            <span className="task-category__count">{categoryTasks.length}</span>
+          </header>
+          <div className="task-list">
+            {categoryTasks.map(task => (
+              <TaskRow
+                key={task.id}
+                task={task}
+                pending={pendingIds.has(task.id)}
+                onToggle={onToggle}
+                onEdit={onEdit}
+              />
+            ))}
+          </div>
+        </section>
       ))}
     </div>
   );

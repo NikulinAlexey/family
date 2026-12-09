@@ -10,6 +10,7 @@ import {
   updateEventSchema,
 } from "./event.schemas.js";
 import * as eventService from "./event.service.js";
+import { publishFamily } from "../../config/realtime.js";
 
 const router = Router();
 
@@ -30,6 +31,7 @@ router.post(
   withFamily,
   async (req, res) => {
     const event = await eventService.createEvent(req.familyId, req.body);
+    publishFamily(req.familyId, { type: "events:changed" });
     res.status(201).json({ event });
   },
 );
@@ -48,7 +50,9 @@ router.patch(
   validate({ params: eventParamsSchema, body: updateEventSchema }),
   withFamily,
   async (req, res) => {
-    res.json({ event: await eventService.updateEvent(req.familyId, req.params.eventId, req.body) });
+    const event = await eventService.updateEvent(req.familyId, req.params.eventId, req.body);
+    publishFamily(req.familyId, { type: "events:changed" });
+    res.json({ event });
   },
 );
 
@@ -57,7 +61,9 @@ router.delete(
   validate({ params: eventParamsSchema }),
   withFamily,
   async (req, res) => {
-    res.json(await eventService.deleteEvent(req.familyId, req.params.eventId));
+    const result = await eventService.deleteEvent(req.familyId, req.params.eventId);
+    publishFamily(req.familyId, { type: "events:changed" });
+    res.json(result);
   },
 );
 

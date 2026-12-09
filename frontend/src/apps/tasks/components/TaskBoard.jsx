@@ -76,7 +76,11 @@ export default function TaskBoard({
       return;
     }
 
-    const payload = { repeat_days: repeatDays, urgency: form.urgency };
+    if (!form.category.trim()) {
+      setError("Укажите категорию");
+      return;
+    }
+    const payload = { category: form.category.trim(), repeat_days: repeatDays, urgency: form.urgency };
     const saved = await runAction(async () => {
       if (form.editId) {
         await apiRequest(`/families/${familyId}/tasks/${form.editId}`, {
@@ -157,6 +161,7 @@ export default function TaskBoard({
   };
 
   const visibleTasks = useMemo(() => tasks.filter(task => task.is_due), [tasks]);
+  const categories = useMemo(() => [...new Set(tasks.map(task => task.category || "Без категории"))].sort((a, b) => a.localeCompare(b, "ru")), [tasks]);
   const editTask = taskModal?.editId ? tasks.find(task => task.id === taskModal.editId) || null : null;
 
   return (
@@ -180,6 +185,7 @@ export default function TaskBoard({
       <Modals
         taskModal={taskModal}
         editTask={editTask}
+        categories={categories}
         actionError={error}
         onSaveTask={handleSaveTask}
         onCloseTask={onCloseTask}
