@@ -230,15 +230,21 @@ export default function ExpensesApp() {
       ),
     };
   });
-  const monthExpenses = expenses.filter((expense) =>
-    expense.date.startsWith(selectedMonth),
-  );
   const categoryRows = categories
     .map((category) => {
+      const categoryExpenses = expenses.filter((expense) => expense.category === category);
       const amount = expenseTotal(
-        monthExpenses.filter((expense) => expense.category === category),
+        categoryExpenses.filter((expense) => expense.date.startsWith(selectedMonth)),
       );
-      return { category, amount, budget: Number(budgets[category] || 0) };
+      const budget = Number(budgets[category] || 0);
+      const firstMonth = categoryExpenses.map((expense) => expense.date.slice(0, 7)).sort()[0] || selectedMonth;
+      const [selectedYear, selectedMonthNumber] = selectedMonth.split("-").map(Number);
+      const [firstYear, firstMonthNumber] = firstMonth.split("-").map(Number);
+      const monthsCount = Math.max(1, (selectedYear * 12 + selectedMonthNumber) - (firstYear * 12 + firstMonthNumber) + 1);
+      const spentThroughMonth = expenseTotal(categoryExpenses.filter((expense) => expense.date.slice(0, 7) <= selectedMonth));
+      const remaining = budget > 0 ? budget - amount : null;
+      const totalRemaining = budget > 0 ? budget * monthsCount - spentThroughMonth : null;
+      return { category, amount, budget, remaining, totalRemaining };
     })
     .sort(
       (a, b) =>
@@ -376,7 +382,7 @@ export default function ExpensesApp() {
                   className="expense-summary"
                   aria-label="Расходы за последние месяцы"
                 >
-                  {summaryMonths.map((item, index) => (
+                  {summaryMonths.map((item) => (
                     <button
                       type="button"
                       key={item.month}
@@ -388,15 +394,8 @@ export default function ExpensesApp() {
                       onClick={() => setSelectedMonth(item.month)}
                     >
                       <span className="expense-summary__label">
-                        {index === 0
-                          ? "Этот месяц"
-                          : index === 1
-                            ? "Предыдущий месяц"
-                            : "Позапрошлый месяц"}
-                      </span>
-                      <small className="expense-summary__month">
                         {monthLabel(item.month)}
-                      </small>
+                      </span>
                       <strong className="expense-summary__amount">
                         {formatMoney(item.total)}
                       </strong>
@@ -426,15 +425,14 @@ export default function ExpensesApp() {
                         ))}
                       </select>
                     </header>
-                    <div className="expense-panel__total">
-                      <span className="expense-panel__total-label">
-                        Потрачено
-                      </span>
-                      <strong className="expense-panel__total-value">
-                        {formatMoney(expenseTotal(monthExpenses))}
-                      </strong>
-                    </div>
                     <div className="expense-categories">
+                      <div className="expense-categories__header" aria-hidden="true">
+                        <span>Категория</span>
+                        <span className="expense-categories__track-heading" />
+                        <span>Потрачено</span>
+                        <span>Осталось</span>
+                        <span>Общий остаток</span>
+                      </div>
                       {categoryRows.map((row) => {
                         const percent =
                           row.budget > 0
@@ -442,6 +440,7 @@ export default function ExpensesApp() {
                             : (row.amount / maxCategoryAmount) * 100;
                         const overBudget =
                           row.budget > 0 && row.amount > row.budget;
+                        const remaining = row.remaining;
                         const marker = overBudget
                           ? Math.min((row.budget / row.amount) * 100, 100)
                           : 0;
@@ -465,6 +464,15 @@ export default function ExpensesApp() {
                             <strong className="expense-category__name">
                               {row.category}
                             </strong>
+                            <span className="expense-category__amount">
+                              {formatMoney(row.amount)}
+                            </span>
+                            <span className={remaining !== null && remaining < 0 ? "expense-category__remaining expense-category__remaining--negative" : "expense-category__remaining"}>
+                              {remaining === null ? "—" : formatMoney(remaining)}
+                            </span>
+                            <span className={row.totalRemaining !== null && row.totalRemaining < 0 ? "expense-category__total-remaining expense-category__remaining--negative" : "expense-category__total-remaining"}>
+                              {row.totalRemaining === null ? "—" : formatMoney(row.totalRemaining)}
+                            </span>
                             <span className="expense-category__track">
                               <span
                                 className="expense-category__progress"
@@ -476,9 +484,6 @@ export default function ExpensesApp() {
                                   style={{ "--budget-marker": `${marker}%` }}
                                 />
                               )}
-                            </span>
-                            <span className="expense-category__amount">
-                              {formatMoney(row.amount)}
                             </span>
                           </button>
                         );

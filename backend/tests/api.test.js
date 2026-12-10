@@ -464,6 +464,42 @@ test("семейные заметки содержат только текст �
   assert.equal(empty.status, 422);
 });
 
+test("события повторяются ежемесячно и через заданное число дней", async () => {
+  const { token, familyId } = await ownerContext();
+  const originalDate = new Date(Date.UTC(2024, 0, 31));
+  const monthly = await request(app)
+    .post(`/api/v1/families/${familyId}/events`)
+    .set(authorized(token))
+    .send({ title: "Оплата", event_date: originalDate, event_type: "payments", recurrence_type: "monthly" });
+
+  assert.equal(monthly.status, 201, JSON.stringify(monthly.body));
+  assert.equal(monthly.body.event.recurrence_type, "monthly");
+  assert.ok(monthly.body.event.days_until >= 0 && monthly.body.event.days_until <= 31);
+
+  const interval = await request(app)
+    .post(`/api/v1/families/${familyId}/events`)
+    .set(authorized(token))
+    .send({ title: "Интервал", event_date: "2026-01-01", event_type: "other", recurrence_type: "interval", repeat_interval_days: 10 });
+
+  assert.equal(interval.status, 201, JSON.stringify(interval.body));
+  assert.equal(interval.body.event.recurrence_type, "interval");
+  assert.equal(interval.body.event.repeat_interval_days, 10);
+  assert.ok(interval.body.event.days_until >= 0 && interval.body.event.days_until < 10);
+
+  const updated = await request(app)
+    .patch(`/api/v1/families/${familyId}/events/${monthly.body.event.id}`)
+    .set(authorized(token))
+    .send({ notes: "Текст изменился" });
+  assert.equal(updated.status, 200);
+  assert.equal(updated.body.event.recurrence_type, "monthly");
+
+  const invalid = await request(app)
+    .post(`/api/v1/families/${familyId}/events`)
+    .set(authorized(token))
+    .send({ title: "Без интервала", event_date: "2026-01-01", recurrence_type: "interval" });
+  assert.equal(invalid.status, 422);
+});
+
 test("каталог покупок редактируется и формирует сохранённый список", async () => {
   const { token, familyId } = await ownerContext();
   const initial = await request(app)

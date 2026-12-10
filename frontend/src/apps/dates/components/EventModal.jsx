@@ -1,45 +1,62 @@
 import { useState } from "react";
 import Modal from "@/shared/ui/Modal.jsx";
 import Button from "@/shared/ui/Button.jsx";
-import { EVENT_TYPE_OPTIONS, formatFullDate, formatRussianDateInput, fromRussianDate, getEventTypeLabel, toRussianDate } from "../dateUtils.js";
+import {
+  EVENT_TYPE_OPTIONS,
+  formatFullDate,
+  formatRussianDateInput,
+  fromRussianDate,
+  getEventRecurrenceLabel,
+  getEventTypeLabel,
+  toRussianDate,
+} from "../dateUtils.js";
+
+const REPEAT_OPTIONS = [
+  { value: "none", label: "Не повторять" },
+  { value: "yearly", label: "Повторять каждый год" },
+  { value: "monthly", label: "Повторять каждый месяц" },
+  { value: "interval", label: "Повторять через N дней" },
+];
 
 export default function EventModal({ event, date, dayEvents, error, onSave, onCancel, onEdit, onAskDelete }) {
-  const [form, setForm] = useState(() => {
-    const hasCustomType = event?.event_type && !EVENT_TYPE_OPTIONS.some(item => item.value === event.event_type);
-    return {
-      title: event?.title || "",
-      event_date: toRussianDate(event?.event_date || date),
-      event_type: hasCustomType ? "custom" : event?.event_type || "other",
-      custom_type: hasCustomType ? event.event_type : "",
-      notes: event?.notes || "",
-      is_recurring: event?.is_recurring ?? false,
-    };
-  });
+  const [form, setForm] = useState(() => ({
+    title: event?.title || "",
+    event_date: toRussianDate(event?.event_date || date),
+    event_type: EVENT_TYPE_OPTIONS.some(item => item.value === event?.event_type) ? event.event_type : "other",
+    notes: event?.notes || "",
+    recurrence_type: event?.recurrence_type || (event?.is_recurring === false ? "none" : event ? "yearly" : "none"),
+    repeat_interval_days: String(event?.repeat_interval_days || 7),
+  }));
   const [submitting, setSubmitting] = useState(false);
-  const [dateError, setDateError] = useState("");
+  const [validationError, setValidationError] = useState("");
   const update = (field, value) => setForm(current => ({ ...current, [field]: value }));
 
   const handleSubmit = async submitEvent => {
     submitEvent.preventDefault();
     const eventDate = fromRussianDate(form.event_date);
     if (!eventDate) {
-      setDateError("Введите корректную дату в формате дд.мм.гггг");
+      setValidationError("Введите корректную дату в формате дд.мм.гггг");
       return;
     }
-    setDateError("");
+    const intervalDays = Number(form.repeat_interval_days);
+    if (form.recurrence_type === "interval" && (!Number.isInteger(intervalDays) || intervalDays < 1)) {
+      setValidationError("Введите целое число дней больше 0");
+      return;
+    }
+    setValidationError("");
     setSubmitting(true);
-    const { custom_type, ...payload } = form;
     await onSave({
-      ...payload,
+      ...form,
       event_date: eventDate,
-      event_type: form.event_type === "custom" ? custom_type : form.event_type,
+      is_recurring: form.recurrence_type !== "none",
+      repeat_interval_days: form.recurrence_type === "interval" ? intervalDays : null,
     });
     setSubmitting(false);
   };
 
   return (
     <Modal
-      title={event ? "Редактировать запись" : formatFullDate(new Date(`${date}T12:00:00`))}
+      title={event ? "Редактировать запись" : formatFullDate(new Date(`${date}T12:00:00`), false)}
       onClose={onCancel}
       className="modal--event"
       footer={(
@@ -59,7 +76,7 @@ export default function EventModal({ event, date, dayEvents, error, onSave, onCa
             {dayEvents.map(item => (
               <button className="calendar-day-event" type="button" key={item.id} onClick={() => onEdit(item)}>
                 <strong className="calendar-day-event__name">{item.title}</strong>
-                <span className="calendar-day-event__meta">{getEventTypeLabel(item.event_type)}{item.is_recurring !== false ? " · каждый год" : ""}</span>
+                <span className="calendar-day-event__meta">{getEventTypeLabel(item.event_type)} · {getEventRecurrenceLabel(item)}</span>
                 {item.notes && <span className="calendar-day-event__notes">{item.notes}</span>}
               </button>
             ))}
@@ -70,7 +87,7 @@ export default function EventModal({ event, date, dayEvents, error, onSave, onCa
       <form className="event-form" id="event-form" onSubmit={handleSubmit}>
         {!event && dayEvents.length > 0 && <h3 className="event-form__new-title">Новая запись</h3>}
         <label className="form-label">
-          Название
+          Событие
           <input
             className="form-input"
             type="text"
@@ -95,7 +112,7 @@ export default function EventModal({ event, date, dayEvents, error, onSave, onCa
               placeholder="дд.мм.гггг"
               value={form.event_date}
               onChange={inputEvent => {
-                setDateError("");
+                setValidationError("");
                 update("event_date", formatRussianDateInput(inputEvent.target.value));
               }}
             />
@@ -104,24 +121,9 @@ export default function EventModal({ event, date, dayEvents, error, onSave, onCa
             Тип события
             <select className="form-select" value={form.event_type} onChange={inputEvent => update("event_type", inputEvent.target.value)}>
               {EVENT_TYPE_OPTIONS.map(item => <option className="form-select__option" key={item.value} value={item.value}>{item.label}</option>)}
-              <option className="form-select__option" value="custom">Свой тип…</option>
             </select>
           </label>
         </div>
-        {form.event_type === "custom" && (
-          <label className="form-label event-form__custom-type">
-            Свой тип события
-            <input
-              className="form-input"
-              type="text"
-              required
-              maxLength="60"
-              placeholder="Например, день знакомства"
-              value={form.custom_type}
-              onChange={inputEvent => update("custom_type", inputEvent.target.value)}
-            />
-          </label>
-        )}
         <label className="form-label">
           Подробности
           <textarea
@@ -133,12 +135,39 @@ export default function EventModal({ event, date, dayEvents, error, onSave, onCa
             onChange={inputEvent => update("notes", inputEvent.target.value)}
           />
         </label>
-        <label className="form-label radio-option">
-          <input className="radio-option__input" type="checkbox" checked={form.is_recurring} onChange={inputEvent => update("is_recurring", inputEvent.target.checked)} />
-          <span className="radio-option__label">Повторять каждый год</span>
-        </label>
-        <p className="form-hint">{form.is_recurring ? "Подходит для дней рождения и годовщин." : "Запись появится только в выбранный день."}</p>
-        {(dateError || error) && <p className="form-error" role="alert">{dateError || error}</p>}
+        <fieldset className="event-repeat">
+          <legend className="urgency__legend">Повторение</legend>
+          <div className="event-repeat__options">
+            {REPEAT_OPTIONS.map(option => (
+              <label className="form-label radio-option" key={option.value}>
+                <input
+                  className="radio-option__input"
+                  type="radio"
+                  name="recurrence_type"
+                  value={option.value}
+                  checked={form.recurrence_type === option.value}
+                  onChange={() => update("recurrence_type", option.value)}
+                />
+                <span className="radio-option__label">{option.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        {form.recurrence_type === "interval" && (
+          <label className="form-label event-form__interval">
+            Количество дней
+            <input
+              className="form-input"
+              type="number"
+              min="1"
+              max="3650"
+              required
+              value={form.repeat_interval_days}
+              onChange={inputEvent => update("repeat_interval_days", inputEvent.target.value)}
+            />
+          </label>
+        )}
+        {(validationError || error) && <p className="form-error" role="alert">{validationError || error}</p>}
       </form>
     </Modal>
   );

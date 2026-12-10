@@ -1,23 +1,29 @@
 export const EVENT_TYPE_OPTIONS = [
-  { value: "birthday", label: "День рождения" },
-  { value: "wedding", label: "Годовщина свадьбы" },
-  { value: "anniversary", label: "Годовщина" },
-  { value: "graduation", label: "Выпускной" },
-  { value: "vacation", label: "Отпуск" },
   { value: "holiday", label: "Праздник" },
-  { value: "memorial", label: "Дата памяти" },
-  { value: "other", label: "Семейная дата" },
+  { value: "payments", label: "Оплаты" },
+  { value: "nastya", label: "Настя" },
+  { value: "lesha", label: "Леша" },
+  { value: "children", label: "Дети" },
+  { value: "other", label: "Другое" },
 ];
 
 export const EVENT_TYPE_LABELS = Object.fromEntries(EVENT_TYPE_OPTIONS.map(item => [item.value, item.label]));
 export const WEEKDAY_LABELS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 
 export function getEventTypeLabel(type) {
-  return EVENT_TYPE_LABELS[type] || type || EVENT_TYPE_LABELS.other;
+  return EVENT_TYPE_LABELS[type] || EVENT_TYPE_LABELS.other;
 }
 
 export function getEventTypeClass(type) {
   return EVENT_TYPE_LABELS[type] ? `family-calendar__event--${type}` : "family-calendar__event--custom";
+}
+
+export function getEventRecurrenceLabel(event) {
+  const type = event.recurrence_type || (event.is_recurring === false ? "none" : "yearly");
+  if (type === "monthly") return "каждый месяц";
+  if (type === "interval") return `каждые ${event.repeat_interval_days} дн.`;
+  if (type === "yearly") return "каждый год";
+  return "один раз";
 }
 
 export function toInputDate(value) {
@@ -64,12 +70,12 @@ export function formatEventDate(value, withYear = true) {
   }).format(new Date(value));
 }
 
-export function formatFullDate(value) {
+export function formatFullDate(value, withYear = true) {
   return new Intl.DateTimeFormat("ru-RU", {
     weekday: "long",
     day: "numeric",
     month: "long",
-    year: "numeric",
+    ...(withYear ? { year: "numeric" } : {}),
   }).format(value);
 }
 
@@ -104,12 +110,31 @@ export function getMonthDays(month) {
   return Array.from({ length: 42 }, (_, index) => addDays(start, index));
 }
 
+function utcDayFromKey(key) {
+  const [year, month, day] = key.split("-").map(Number);
+  return Date.UTC(year, month - 1, day);
+}
+
 export function getEventsForDate(events, date) {
   const key = toDateKey(date);
   const monthDay = key.slice(5);
+  const targetUtcDay = utcDayFromKey(key);
   return events.filter(event => {
     const eventKey = toInputDate(event.event_date);
-    if (event.is_recurring === false) return eventKey === key;
+    const eventUtcDay = utcDayFromKey(eventKey);
+    const recurrenceType = event.recurrence_type || (event.is_recurring === false ? "none" : "yearly");
+    if (recurrenceType === "none") return eventKey === key;
+    if (recurrenceType === "monthly") {
+      const originalDay = Number(eventKey.slice(8, 10));
+      const daysInMonth = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+      return Number(key.slice(8, 10)) === Math.min(originalDay, daysInMonth) && targetUtcDay >= eventUtcDay;
+    }
+    if (recurrenceType === "interval") {
+      const interval = Number(event.repeat_interval_days);
+      if (!Number.isInteger(interval) || interval < 1) return false;
+      const difference = (targetUtcDay - eventUtcDay) / 86_400_000;
+      return difference >= 0 && difference % interval === 0;
+    }
     const eventMonthDay = eventKey.slice(5);
     if (eventMonthDay === "02-29" && monthDay === "02-28") {
       const nextDay = new Date(date.getFullYear(), 1, 29);

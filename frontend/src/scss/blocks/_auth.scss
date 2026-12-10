@@ -31,8 +31,10 @@
 
 .auth-card__title {
   margin-bottom: var(--spacing-16);
-  font-size: var(--hero-title-font-size);
+  font-size: clamp(24px, 8vw, var(--hero-title-font-size));
   line-height: var(--title-line-height);
+  overflow-wrap: normal;
+  white-space: nowrap;
 }
 
 .auth-card__form,

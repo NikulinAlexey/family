@@ -214,15 +214,28 @@
   white-space: nowrap;
 }
 
-.family-calendar__event--wedding,
-.family-calendar__event--anniversary,
 .family-calendar__event--holiday {
-  --event-color: var(--color-secondary-accent);
+  --event-color: var(--core-coral-500);
+}
+
+.family-calendar__event--payments {
+  --event-color: var(--core-orange-500);
+}
+
+.family-calendar__event--nastya {
+  --event-color: var(--core-teal-700);
+}
+
+.family-calendar__event--lesha {
+  --event-color: var(--core-teal-600);
+}
+
+.family-calendar__event--children {
+  --event-color: var(--core-red-600);
 }
 
 .family-calendar__event--other,
-.family-calendar__event--custom,
-.family-calendar__event--memorial {
+.family-calendar__event--custom {
   --event-color: var(--color-text-heading);
 }
 
@@ -315,6 +328,25 @@
   @include sm {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.modal--event .modal__title {
+  font-size: 18px;
+  white-space: nowrap;
+
+  @include sm {
+    font-size: 22px;
+  }
+}
+
+.event-repeat__options {
+  display: grid;
+  gap: var(--spacing-12);
+  margin-top: var(--spacing-8);
+}
+
+.event-form__interval {
+  max-width: 220px;
 }
 
 .form-hint {
