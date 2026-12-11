@@ -54,7 +54,7 @@ export function formatMoney(value) {
     style: "currency",
     currency: "RUB",
     minimumFractionDigits: 0,
-    maximumFractionDigits: 2,
+    maximumFractionDigits: 0,
   }).format(Number(value) || 0);
 }
 

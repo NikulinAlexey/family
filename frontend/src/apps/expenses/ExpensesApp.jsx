@@ -11,6 +11,7 @@ import BudgetModal from "./components/BudgetModal.jsx";
 import ExpenseHistoryModal from "./components/ExpenseHistoryModal.jsx";
 import CategoryDetailsModal from "./components/CategoryDetailsModal.jsx";
 import SalaryModal from "./components/SalaryModal.jsx";
+import RefundModal from "./components/RefundModal.jsx";
 import {
   DEFAULT_CATEGORIES,
   currentMonthKey,
@@ -35,6 +36,7 @@ export default function ExpensesApp() {
   const [historyOpen, setHistoryOpen] = useState(false);
   const [budgetOpen, setBudgetOpen] = useState(false);
   const [salaryOpen, setSalaryOpen] = useState(false);
+  const [refundOpen, setRefundOpen] = useState(false);
   const [actionsOpen, setActionsOpen] = useState(false);
   const [deleteId, setDeleteId] = useState(null);
   const importRef = useRef(null);
@@ -281,6 +283,15 @@ export default function ExpensesApp() {
             >
               <Icon name="calculator" size={18} />
               <span className="btn__label">Расчёт зарплаты</span>
+            </Button>
+            <Button
+              className="btn--text-md"
+              onClick={() => setRefundOpen(true)}
+              aria-label="Возврат средств"
+              title="Возврат средств"
+            >
+              <Icon name="refresh" size={18} />
+              <span className="btn__label">Возврат</span>
             </Button>
             <Button
               className="btn--text-md"
@@ -538,6 +549,13 @@ export default function ExpensesApp() {
           categories={categories}
           budgets={budgets}
           onCancel={() => setSalaryOpen(false)}
+        />
+      )}
+      {refundOpen && (
+        <RefundModal
+          expenses={expenses}
+          categories={categories}
+          onCancel={() => setRefundOpen(false)}
         />
       )}
       {selectedCategory && (

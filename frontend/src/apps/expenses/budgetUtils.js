@@ -1,3 +1,5 @@
+import { expenseTotal } from "./expenseUtils.js";
+
 export const SALARY_POCKETS = [
   { name: "Оплаты", categories: ["Коммунальные услуги", "Услуги", "Кредиты", "Подписки", "Транспорт"] },
   { name: "Развлечения", categories: ["Вредности", "Развлечения", "Питание вне дома"] },
@@ -73,6 +75,36 @@ export function getAverageMonthlySpending(expenses, categories) {
   return { averages, monthsCount };
 }
 
+export function getSalaryPockets(categories) {
+  const known = new Set(SALARY_POCKETS.flatMap(pocket => pocket.categories));
+  return SALARY_POCKETS.map(pocket => ({
+    ...pocket,
+    categories: pocket.name === "Прочее"
+      ? [...pocket.categories, ...categories.filter(category => !known.has(category))]
+      : pocket.categories,
+  }));
+}
+
+export function getRefundBreakdown(expenses, categories, startDate, endDate) {
+  const selectedExpenses = expenses.filter(expense => expense.date >= startDate && expense.date <= endDate);
+  const pockets = getSalaryPockets(categories).map(pocket => {
+    const categoryRows = pocket.categories.map(category => ({
+      name: category,
+      amount: expenseTotal(selectedExpenses.filter(expense => expense.category === category)),
+    })).filter(category => category.amount > 0);
+    return {
+      name: pocket.name,
+      categories: categoryRows,
+      total: categoryRows.reduce((sum, category) => sum + category.amount, 0),
+    };
+  });
+  return {
+    pockets,
+    total: pockets.reduce((sum, pocket) => sum + pocket.total, 0),
+    count: selectedExpenses.length,
+  };
+}
+
 export function calculateSalary(salaryInput, categories, budgets) {
   const salary = Math.max(0, Math.floor(Number(salaryInput) || 0));
   const budgetTotal = categories.reduce((sum, category) => sum + Math.max(0, Number(budgets[category]) || 0), 0);
@@ -85,13 +117,7 @@ export function calculateSalary(salaryInput, categories, budgets) {
   const remainder = salary - exact.reduce((sum, item) => sum + item.amount, 0);
   [...exact].sort((a, b) => b.remainder - a.remainder).slice(0, remainder).forEach(item => { item.amount += 1; });
   const amounts = Object.fromEntries(exact.map(item => [item.category, item.amount]));
-  const known = new Set(SALARY_POCKETS.flatMap(pocket => pocket.categories));
-  const pockets = SALARY_POCKETS.map(pocket => ({
-    ...pocket,
-    categories: pocket.name === "Прочее"
-      ? [...pocket.categories, ...categories.filter(category => !known.has(category))]
-      : pocket.categories,
-  })).map(pocket => {
+  const pockets = getSalaryPockets(categories).map(pocket => {
     const pocketCategories = pocket.categories.map(category => ({
       name: category,
       amount: amounts[category] || 0,

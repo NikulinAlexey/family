@@ -478,8 +478,44 @@
   color: var(--color-text-label);
 }
 
-.modal--salary .modal__card {
+.modal--salary .modal__card,
+.modal--refund .modal__card {
   max-width: 1100px;
+}
+
+.refund-period {
+  display: grid;
+  gap: var(--spacing-12);
+
+  @include sm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.refund-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  margin-block: var(--spacing-20);
+  padding: var(--spacing-16);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-accent-soft);
+}
+
+.refund-summary__period {
+  color: var(--color-text-secondary);
+}
+
+.refund-summary__total {
+  color: var(--color-text-heading);
+  font-size: var(--heading-font-size-mobile);
+  white-space: nowrap;
+}
+
+.refund-pocket__empty {
+  color: var(--color-text-subtle);
+  font-size: var(--caption-font-size-mobile);
 }
 
 .salary-pockets {

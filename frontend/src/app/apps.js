@@ -14,6 +14,12 @@ export const apps = [
     component: lazy(() => import("../apps/notes/NotesApp.jsx")),
   },
   {
+    id: "content",
+    label: "Контент",
+    icon: "content",
+    component: lazy(() => import("../apps/content/ContentApp.jsx")),
+  },
+  {
     id: "shopping",
     label: "Покупки",
     icon: "shopping-cart",

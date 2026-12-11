@@ -542,6 +542,41 @@ test("каталог покупок редактируется и формиру
   assert.deepEqual(cleared.body.items, []);
 });
 
+test("карточки контента создаются, перемещаются между колонками и удаляются", async () => {
+  const { token, familyId } = await ownerContext();
+  const created = await request(app)
+    .post(`/api/v1/families/${familyId}/content`)
+    .set(authorized(token))
+    .send({ text: "Снять семейное видео", column: "idea" });
+  assert.equal(created.status, 201, JSON.stringify(created.body));
+  assert.equal(created.body.item.column, "idea");
+
+  const moved = await request(app)
+    .patch(`/api/v1/families/${familyId}/content/${created.body.item.id}`)
+    .set(authorized(token))
+    .send({ column: "shooting" });
+  assert.equal(moved.status, 200);
+  assert.equal(moved.body.item.column, "shooting");
+
+  const list = await request(app)
+    .get(`/api/v1/families/${familyId}/content`)
+    .set(authorized(token));
+  assert.equal(list.status, 200);
+  assert.ok(list.body.items.some(item => item.id === created.body.item.id && item.column === "shooting"));
+
+  const removed = await request(app)
+    .delete(`/api/v1/families/${familyId}/content/${created.body.item.id}`)
+    .set(authorized(token));
+  assert.equal(removed.status, 200);
+  assert.equal(removed.body.deleted, true);
+
+  const empty = await request(app)
+    .post(`/api/v1/families/${familyId}/content`)
+    .set(authorized(token))
+    .send({ text: "   ", column: "idea" });
+  assert.equal(empty.status, 422);
+});
+
 test("расходы поддерживают CRUD, месячные суммы, бюджеты и импорт без дублей", async () => {
   const { token, familyId } = await ownerContext();
   const created = await request(app)
