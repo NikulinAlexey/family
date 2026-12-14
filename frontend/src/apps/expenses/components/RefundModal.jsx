@@ -5,6 +5,7 @@ import { apiRequest } from "@/shared/api/client.js";
 import { useAuth } from "@/app/AuthContext.jsx";
 import { expenseTotal, formatExpenseDate, formatMoney } from "../expenseUtils.js";
 import { getRefundBreakdown } from "../budgetUtils.js";
+import RefundDayModal from "./RefundDayModal.jsx";
 
 export default function RefundModal({ expenses, categories, onCancel }) {
   const { familyId } = useAuth();
@@ -56,6 +57,10 @@ export default function RefundModal({ expenses, categories, onCancel }) {
     }
   };
 
+  const handleCompletedChange = async (date, completed) => {
+    if (completedDates.has(date) !== completed) await toggleCompleted(date);
+  };
+
   return (
     <Modal
       title="Возврат средств"
@@ -93,29 +98,12 @@ export default function RefundModal({ expenses, categories, onCancel }) {
         </div>
       ) : <p className="empty">Пока нет расходов</p>}
       {selectedResult && (
-        <Modal
-          title={`Возврат за ${formatExpenseDate(selectedDate)}`}
-          onClose={() => setSelectedDate(null)}
-          className="modal--refund-details"
-          footer={<Button variant="primary" onClick={() => setSelectedDate(null)}>Закрыть</Button>}
-        >
-          <div className="salary-pockets refund-pockets">
-            {selectedResult.pockets.filter(pocket => pocket.total > 0).map(pocket => (
-              <section className="salary-pocket" key={pocket.name}>
-                <header className="salary-pocket__header">
-                  <strong className="salary-pocket__title">{pocket.name}</strong>
-                  <span className="salary-pocket__total">{formatMoney(pocket.total)}</span>
-                </header>
-                {pocket.categories.map(category => (
-                  <div className="salary-pocket__row" key={category.name}>
-                    <span className="salary-pocket__category">{category.name}</span>
-                    <strong className="salary-pocket__amount">{formatMoney(category.amount)}</strong>
-                  </div>
-                ))}
-              </section>
-            ))}
-          </div>
-        </Modal>
+        <RefundDayModal
+          result={selectedResult}
+          date={selectedDate}
+          onCancel={() => setSelectedDate(null)}
+          onCompletedChange={handleCompletedChange}
+        />
       )}
     </Modal>
   );

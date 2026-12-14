@@ -637,6 +637,59 @@ test("записи сверх бюджета создаются, редакти�
   assert.equal(removed.body.deleted, true);
 });
 
+test("возврат делится на части, а превышение обновляет долг перед Основным", async () => {
+  const { token, familyId } = await ownerContext();
+  const payload = { date: "2026-12-10", account: "Леша", total: 1000, refunded_amount: 300, overbudget_amount: 200 };
+  const created = await request(app)
+    .put(`/api/v1/families/${familyId}/refunds/allocations`)
+    .set(authorized(token))
+    .send(payload);
+  assert.equal(created.status, 200, JSON.stringify(created.body));
+  assert.equal(created.body.refunded_amount, 300);
+
+  const firstDebt = await request(app)
+    .get(`/api/v1/families/${familyId}/overspending`)
+    .set(authorized(token));
+  assert.equal(firstDebt.body.items.length, 1);
+  assert.equal(firstDebt.body.items[0].amount, 200);
+  assert.equal(firstDebt.body.items[0].target_category, "Основное");
+
+  const increased = await request(app)
+    .put(`/api/v1/families/${familyId}/refunds/allocations`)
+    .set(authorized(token))
+    .send({ ...payload, refunded_amount: 400, overbudget_amount: 500, completed: true });
+  assert.equal(increased.status, 200);
+  assert.equal(increased.body.completed, true);
+
+  const secondDebt = await request(app)
+    .get(`/api/v1/families/${familyId}/overspending`)
+    .set(authorized(token));
+  assert.equal(secondDebt.body.items.length, 1);
+  assert.equal(secondDebt.body.items[0].amount, 500);
+
+  const allocations = await request(app)
+    .get(`/api/v1/families/${familyId}/refunds/allocations`)
+    .set(authorized(token));
+  assert.equal(allocations.body.items[0].overbudget_amount, 500);
+
+  const cleared = await request(app)
+    .put(`/api/v1/families/${familyId}/refunds/allocations`)
+    .set(authorized(token))
+    .send({ ...payload, refunded_amount: 0, overbudget_amount: 0 });
+  assert.equal(cleared.status, 200);
+
+  const emptyDebt = await request(app)
+    .get(`/api/v1/families/${familyId}/overspending`)
+    .set(authorized(token));
+  assert.deepEqual(emptyDebt.body.items, []);
+
+  const invalid = await request(app)
+    .put(`/api/v1/families/${familyId}/refunds/allocations`)
+    .set(authorized(token))
+    .send({ ...payload, refunded_amount: 900, overbudget_amount: 200 });
+  assert.equal(invalid.status, 422);
+});
+
 test("расходы поддерживают CRUD, месячные суммы, бюджеты и импорт без дублей", async () => {
   const { token, familyId } = await ownerContext();
   const created = await request(app)

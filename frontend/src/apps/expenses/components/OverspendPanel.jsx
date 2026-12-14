@@ -37,6 +37,12 @@ export default function OverspendPanel() {
     return () => { active = false; };
   }, [refresh]);
 
+  useEffect(() => {
+    const handleChange = () => refresh().catch(requestError => setError(requestError.message));
+    window.addEventListener("family:overspending-changed", handleChange);
+    return () => window.removeEventListener("family:overspending-changed", handleChange);
+  }, [refresh]);
+
   const saveEntry = async payload => {
     setError("");
     try {
