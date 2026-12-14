@@ -15,6 +15,10 @@ export default function RefundModal({ expenses, categories, onCancel }) {
     () => [...new Set(expenses.map(expense => expense.date))].sort((a, b) => b.localeCompare(a)),
     [expenses],
   );
+  const visibleDates = useMemo(() => [
+    ...dates.filter(date => !completedDates.has(date)),
+    ...dates.filter(date => completedDates.has(date)).slice(0, 3),
+  ].sort((a, b) => b.localeCompare(a)), [dates, completedDates]);
   const selectedResult = useMemo(
     () => selectedDate ? getRefundBreakdown(expenses, categories, selectedDate, selectedDate) : null,
     [expenses, categories, selectedDate],
@@ -62,7 +66,7 @@ export default function RefundModal({ expenses, categories, onCancel }) {
       {statusError && <p className="form-error" role="alert">{statusError}</p>}
       {dates.length ? (
         <div className="refund-days">
-          {dates.map(date => {
+          {visibleDates.map(date => {
             const completed = completedDates.has(date);
             const dayTotal = expenseTotal(expenses.filter(expense => expense.date === date));
             return (
@@ -89,25 +93,29 @@ export default function RefundModal({ expenses, categories, onCancel }) {
         </div>
       ) : <p className="empty">Пока нет расходов</p>}
       {selectedResult && (
-        <section className="refund-day-detail">
-          <h3 className="refund-day-detail__title">{formatExpenseDate(selectedDate)}</h3>
+        <Modal
+          title={`Возврат за ${formatExpenseDate(selectedDate)}`}
+          onClose={() => setSelectedDate(null)}
+          className="modal--refund-details"
+          footer={<Button variant="primary" onClick={() => setSelectedDate(null)}>Закрыть</Button>}
+        >
           <div className="salary-pockets refund-pockets">
-            {selectedResult.pockets.map(pocket => (
+            {selectedResult.pockets.filter(pocket => pocket.total > 0).map(pocket => (
               <section className="salary-pocket" key={pocket.name}>
                 <header className="salary-pocket__header">
                   <strong className="salary-pocket__title">{pocket.name}</strong>
                   <span className="salary-pocket__total">{formatMoney(pocket.total)}</span>
                 </header>
-                {pocket.categories.length ? pocket.categories.map(category => (
+                {pocket.categories.map(category => (
                   <div className="salary-pocket__row" key={category.name}>
                     <span className="salary-pocket__category">{category.name}</span>
                     <strong className="salary-pocket__amount">{formatMoney(category.amount)}</strong>
                   </div>
-                )) : <p className="refund-pocket__empty">Трат нет</p>}
+                ))}
               </section>
             ))}
           </div>
-        </section>
+        </Modal>
       )}
     </Modal>
   );

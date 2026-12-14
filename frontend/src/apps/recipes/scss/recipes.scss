@@ -85,12 +85,126 @@
   margin-top: auto;
 }
 
-.recipe-form__numbers {
+.recipe-form {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-12);
+  gap: var(--spacing-8);
+}
+
+.recipe-fields {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.recipe-fields__list {
+  display: grid;
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-8);
+}
+
+.recipe-ingredient {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(90px, 140px) auto;
+  align-items: center;
+  gap: var(--spacing-8);
+
+  .form-input {
+    margin: 0;
+  }
+}
+
+.recipe-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--spacing-8);
+
+  .form-textarea {
+    margin-top: 0;
+  }
+}
+
+.recipe-fields__add {
+  margin-top: var(--spacing-8);
 }
 
 .modal--recipe .modal__card {
   max-width: 720px;
+}
+
+.modal--recipe-details .modal__card {
+  position: relative;
+  max-width: 760px;
+}
+
+.recipe-details__edit {
+  position: absolute;
+  top: 78px;
+  right: var(--spacing-20);
+  z-index: 1;
+}
+
+.recipe-details__type {
+  color: var(--color-accent);
+  font-weight: var(--font-weight-bold);
+}
+
+.recipe-details__description {
+  margin-top: var(--spacing-12);
+  color: var(--color-text-secondary);
+  white-space: pre-wrap;
+}
+
+.recipe-details__section {
+  margin-top: var(--spacing-24);
+
+  h3 {
+    margin-bottom: var(--spacing-12);
+    text-transform: uppercase;
+  }
+}
+
+.recipe-details__ingredients {
+  display: grid;
+  gap: var(--spacing-8);
+  list-style: none;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-16);
+    padding-bottom: var(--spacing-8);
+    border-bottom: 1px solid var(--color-border-subtle);
+
+    span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    strong {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+  }
+}
+
+.recipe-details__steps {
+  display: grid;
+  gap: var(--spacing-12);
+  padding-left: var(--spacing-24);
+
+  li {
+    padding-left: var(--spacing-4);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+}
+
+.recipe-details__amount-input {
+  flex: 0 0 110px;
+  width: 110px;
+  min-height: 36px;
+  margin: 0;
+  padding: var(--spacing-4) var(--spacing-8);
+  text-align: right;
 }

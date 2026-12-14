@@ -12,6 +12,7 @@ import ExpenseHistoryModal from "./components/ExpenseHistoryModal.jsx";
 import CategoryDetailsModal from "./components/CategoryDetailsModal.jsx";
 import SalaryModal from "./components/SalaryModal.jsx";
 import RefundModal from "./components/RefundModal.jsx";
+import OverspendPanel from "./components/OverspendPanel.jsx";
 import {
   DEFAULT_CATEGORIES,
   currentMonthKey,
@@ -244,9 +245,8 @@ export default function ExpensesApp() {
       const [firstYear, firstMonthNumber] = firstMonth.split("-").map(Number);
       const monthsCount = Math.max(1, (selectedYear * 12 + selectedMonthNumber) - (firstYear * 12 + firstMonthNumber) + 1);
       const spentThroughMonth = expenseTotal(categoryExpenses.filter((expense) => expense.date.slice(0, 7) <= selectedMonth));
-      const remaining = budget > 0 ? budget - amount : null;
       const totalRemaining = budget > 0 ? budget * monthsCount - spentThroughMonth : null;
-      return { category, amount, budget, remaining, totalRemaining };
+      return { category, amount, budget, totalRemaining };
     })
     .sort(
       (a, b) =>
@@ -442,7 +442,6 @@ export default function ExpensesApp() {
                         <span className="expense-categories__track-heading" />
                         <span>Потрачено</span>
                         <span>Осталось</span>
-                        <span>Общий остаток</span>
                       </div>
                       {categoryRows.map((row) => {
                         const percent =
@@ -451,7 +450,6 @@ export default function ExpensesApp() {
                             : (row.amount / maxCategoryAmount) * 100;
                         const overBudget =
                           row.budget > 0 && row.amount > row.budget;
-                        const remaining = row.remaining;
                         const marker = overBudget
                           ? Math.min((row.budget / row.amount) * 100, 100)
                           : 0;
@@ -478,9 +476,6 @@ export default function ExpensesApp() {
                             <span className="expense-category__amount">
                               {formatMoney(row.amount)}
                             </span>
-                            <span className={remaining !== null && remaining < 0 ? "expense-category__remaining expense-category__remaining--negative" : "expense-category__remaining"}>
-                              {remaining === null ? "—" : formatMoney(remaining)}
-                            </span>
                             <span className={row.totalRemaining !== null && row.totalRemaining < 0 ? "expense-category__total-remaining expense-category__remaining--negative" : "expense-category__total-remaining"}>
                               {row.totalRemaining === null ? "—" : formatMoney(row.totalRemaining)}
                             </span>
@@ -502,6 +497,7 @@ export default function ExpensesApp() {
                     </div>
                   </section>
                 </div>
+                <OverspendPanel />
               </>
             )}
           </div>

@@ -26,6 +26,7 @@ export const createRecipeSchema = z.object({
   cooking_minutes: z.number().int().min(0).max(10_000).nullable().default(null),
   servings: z.number().int().min(1).max(100).nullable().default(null),
   tags: z.array(z.string().trim().min(1).max(40)).max(20).default([]),
+  dish_type: z.enum(["breakfast", "main", "dessert", "drink"]).default("main"),
   is_favorite: z.boolean().default(false),
 });
 

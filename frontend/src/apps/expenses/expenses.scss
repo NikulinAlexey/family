@@ -175,12 +175,12 @@
 .expense-categories__header,
 .expense-category {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+  grid-template-columns: minmax(0, 1fr) repeat(2, auto);
   align-items: center;
   gap: var(--spacing-4);
 
   @include xl {
-    grid-template-columns: minmax(140px, 200px) minmax(80px, 1fr) repeat(3, minmax(90px, auto));
+    grid-template-columns: minmax(140px, 200px) minmax(80px, 1fr) repeat(2, minmax(90px, auto));
     gap: var(--spacing-12);
   }
 }
@@ -192,7 +192,7 @@
   font-size: var(--tag-font-size-mobile);
   font-weight: var(--font-weight-bold);
 
-  > span:nth-last-child(-n + 3) {
+  > span:nth-last-child(-n + 2) {
     text-align: right;
   }
 }
@@ -225,7 +225,6 @@
 }
 
 .expense-category__amount,
-.expense-category__remaining,
 .expense-category__total-remaining {
   color: var(--color-text-secondary);
   font-size: 11px;
@@ -244,18 +243,11 @@
   }
 }
 
-.expense-category__remaining {
-  @include xl {
-    grid-column: 4;
-    grid-row: 1;
-  }
-}
-
 .expense-category__total-remaining {
   font-weight: var(--font-weight-semibold);
 
   @include xl {
-    grid-column: 5;
+    grid-column: 4;
     grid-row: 1;
   }
 }
@@ -479,7 +471,8 @@
 }
 
 .modal--salary .modal__card,
-.modal--refund .modal__card {
+.modal--refund .modal__card,
+.modal--refund-details .modal__card {
   max-width: 1100px;
 }
 
@@ -536,17 +529,6 @@
 .refund-day--completed .refund-day__amount {
   color: var(--color-text-subtle);
   text-decoration: line-through;
-}
-
-.refund-day-detail {
-  margin-top: var(--spacing-24);
-  padding-top: var(--spacing-20);
-  border-top: 1px solid var(--color-border-subtle);
-}
-
-.refund-day-detail__title {
-  margin-bottom: var(--spacing-16);
-  text-transform: uppercase;
 }
 
 .refund-pocket__empty {
@@ -753,4 +735,100 @@
 
 .expense-form__add {
   margin-top: var(--spacing-12);
+}
+
+.overspend-panel {
+  margin-top: var(--spacing-20);
+  padding: var(--spacing-20);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.overspend-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  margin-bottom: var(--spacing-16);
+
+  h2 {
+    text-transform: uppercase;
+  }
+}
+
+.overspend-list {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.overspend-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-12);
+  width: 100%;
+  padding: var(--spacing-12);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+  text-align: left;
+  transition: border-color .2s, background .2s;
+
+  &:hover {
+    border-color: var(--color-accent);
+    background: var(--color-surface-accent-soft);
+  }
+}
+
+.overspend-entry__field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  small {
+    color: var(--color-text-subtle);
+    font-size: var(--tag-font-size-mobile);
+  }
+
+  strong {
+    overflow-wrap: anywhere;
+  }
+}
+
+.overspend-entry__field:nth-child(2),
+.overspend-entry__field:nth-child(3) {
+  text-align: right;
+}
+
+.overspend-entry__edit {
+  grid-column: 1 / -1;
+  color: var(--color-accent);
+  font-size: var(--caption-font-size-mobile);
+  font-weight: var(--font-weight-bold);
+}
+
+.overspend-form {
+  display: grid;
+  gap: var(--spacing-16);
+}
+
+@include sm {
+  .overspend-entry {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+  }
+
+  .overspend-entry__field:nth-child(2) {
+    text-align: right;
+  }
+
+  .overspend-entry__field:nth-child(3) {
+    text-align: left;
+  }
+
+  .overspend-entry__edit {
+    grid-column: auto;
+  }
 }

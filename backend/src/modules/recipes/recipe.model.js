@@ -36,6 +36,7 @@ const recipeSchema = new mongoose.Schema(
     cooking_minutes: { type: Number, min: 0, max: 10_000, default: null },
     servings: { type: Number, min: 1, max: 100, default: null },
     tags: { type: [String], default: [], index: true },
+    dish_type: { type: String, enum: ["breakfast", "main", "dessert", "drink"], default: "main" },
     is_favorite: { type: Boolean, default: false },
   },
   {
@@ -57,6 +58,7 @@ recipeSchema.methods.toPublicJSON = function toPublicJSON() {
     cooking_minutes: this.cooking_minutes ?? null,
     servings: this.servings ?? null,
     tags: this.tags,
+    dish_type: this.dish_type || "main",
     is_favorite: this.is_favorite,
     created_at: this.createdAt,
     updated_at: this.updatedAt,

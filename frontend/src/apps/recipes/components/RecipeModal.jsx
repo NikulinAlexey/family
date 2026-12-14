@@ -1,42 +1,40 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Modal from "@/shared/ui/Modal.jsx";
 import Button from "@/shared/ui/Button.jsx";
-
-function initialState(recipe) {
-  return {
-    title: recipe?.title || "",
-    description: recipe?.description || "",
-    ingredients: recipe?.ingredients.map(item => `${item.name} | ${item.amount}`).join("\n") || "",
-    steps: recipe?.steps.map(step => step.text).join("\n") || "",
-    cooking_minutes: recipe?.cooking_minutes ?? "",
-    servings: recipe?.servings ?? "",
-    tags: recipe?.tags.join(", ") || "",
-    is_favorite: recipe?.is_favorite || false,
-  };
-}
+import Icon from "@/shared/ui/Icon.jsx";
+import { DISH_TYPE_OPTIONS, scaleIngredients } from "../recipeUtils.js";
 
 export default function RecipeModal({ recipe, error, onSave, onCancel, onAskDelete }) {
-  const [form, setForm] = useState(() => initialState(recipe));
+  const [title, setTitle] = useState(recipe?.title || "");
+  const [ingredients, setIngredients] = useState(() => recipe?.ingredients.map(item => ({ ...item })) || [{ name: "", amount: "" }]);
+  const [steps, setSteps] = useState(() => recipe?.steps.map(step => ({ text: step.text })) || [{ text: "" }]);
+  const [dishType, setDishType] = useState(recipe?.dish_type || "main");
+  const [isFavorite, setIsFavorite] = useState(recipe?.is_favorite || false);
   const [submitting, setSubmitting] = useState(false);
-  const update = (field, value) => setForm(current => ({ ...current, [field]: value }));
+  const amountStartRef = useRef("");
+
+  const updateIngredient = (index, field, value) => {
+    setIngredients(current => current.map((item, currentIndex) => currentIndex === index ? { ...item, [field]: value } : item));
+  };
+
+  const updateStep = (index, value) => {
+    setSteps(current => current.map((step, currentIndex) => currentIndex === index ? { text: value } : step));
+  };
 
   const handleSubmit = async event => {
     event.preventDefault();
     setSubmitting(true);
-    const payload = {
-      title: form.title,
-      description: form.description,
-      ingredients: form.ingredients.split("\n").map(line => line.trim()).filter(Boolean).map(line => {
-        const [name, ...amount] = line.split("|");
-        return { name: name.trim(), amount: amount.join("|").trim() };
-      }),
-      steps: form.steps.split("\n").map(line => line.trim()).filter(Boolean).map((text, order) => ({ order, text })),
-      cooking_minutes: form.cooking_minutes === "" ? null : Number(form.cooking_minutes),
-      servings: form.servings === "" ? null : Number(form.servings),
-      tags: form.tags.split(",").map(tag => tag.trim()).filter(Boolean),
-      is_favorite: form.is_favorite,
-    };
-    await onSave(payload);
+    await onSave({
+      title,
+      description: "",
+      ingredients: ingredients.filter(item => item.name.trim()).map(item => ({ name: item.name.trim(), amount: item.amount.trim() })),
+      steps: steps.filter(step => step.text.trim()).map((step, order) => ({ order, text: step.text.trim() })),
+      cooking_minutes: null,
+      servings: null,
+      tags: [],
+      dish_type: dishType,
+      is_favorite: isFavorite,
+    });
     setSubmitting(false);
   };
 
@@ -45,7 +43,7 @@ export default function RecipeModal({ recipe, error, onSave, onCancel, onAskDele
       title={recipe ? "Редактировать рецепт" : "Новый рецепт"}
       onClose={onCancel}
       className="modal--recipe"
-      footer={
+      footer={(
         <>
           <Button onClick={onCancel}>Отмена</Button>
           {recipe && <Button variant="danger" onClick={onAskDelete}>Удалить</Button>}
@@ -53,23 +51,56 @@ export default function RecipeModal({ recipe, error, onSave, onCancel, onAskDele
             {submitting ? "Сохранение…" : "Сохранить"}
           </Button>
         </>
-      }
+      )}
     >
       <form className="recipe-form" id="recipe-form" onSubmit={handleSubmit}>
-        <label className="form-label">Название<input className="form-input" type="text" required maxLength="200" value={form.title} onChange={event => update("title", event.target.value)} /></label>
-        <label className="form-label">Описание<textarea className="form-textarea" rows="3" maxLength="2000" value={form.description} onChange={event => update("description", event.target.value)} /></label>
+        <label className="form-label">Название<input className="form-input" type="text" required maxLength="200" value={title} onChange={event => setTitle(event.target.value)} /></label>
         <label className="form-label">
-          Ингредиенты
-          <textarea className="form-textarea" rows="5" placeholder={"Свёкла | 2 шт.\nКапуста | 300 г"} value={form.ingredients} onChange={event => update("ingredients", event.target.value)} />
-          <small className="recipe-form__hint">Один ингредиент на строку, количество — после |</small>
+          Тип блюда
+          <select className="form-select" value={dishType} onChange={event => setDishType(event.target.value)}>
+            {DISH_TYPE_OPTIONS.map(item => <option className="form-select__option" key={item.value} value={item.value}>{item.label}</option>)}
+          </select>
         </label>
-        <label className="form-label">Приготовление<textarea className="form-textarea" rows="6" placeholder="Каждый шаг с новой строки" value={form.steps} onChange={event => update("steps", event.target.value)} /></label>
-        <div className="recipe-form__numbers">
-          <label className="form-label">Время, мин<input className="form-input" type="number" min="0" max="10000" value={form.cooking_minutes} onChange={event => update("cooking_minutes", event.target.value)} /></label>
-          <label className="form-label">Порций<input className="form-input" type="number" min="1" max="100" value={form.servings} onChange={event => update("servings", event.target.value)} /></label>
-        </div>
-        <label className="form-label">Теги через запятую<input className="form-input" type="text" maxLength="400" value={form.tags} onChange={event => update("tags", event.target.value)} /></label>
-        <label className="form-label radio-option"><input className="radio-option__input" type="checkbox" checked={form.is_favorite} onChange={event => update("is_favorite", event.target.checked)} /><span className="radio-option__label">В избранное</span></label>
+
+        <fieldset className="recipe-fields">
+          <legend className="urgency__legend">Ингредиенты</legend>
+          <div className="recipe-fields__list">
+            {ingredients.map((item, index) => (
+              <div className="recipe-ingredient" key={index}>
+                <input className="form-input" type="text" maxLength="120" aria-label={`Ингредиент ${index + 1}`} placeholder="Ингредиент" value={item.name} onChange={event => updateIngredient(index, "name", event.target.value)} />
+                <input
+                  className="form-input"
+                  type="text"
+                  inputMode="decimal"
+                  maxLength="60"
+                  aria-label={`Количество ингредиента ${index + 1}`}
+                  placeholder="2 шт."
+                  value={item.amount}
+                  onFocus={() => { amountStartRef.current = item.amount; }}
+                  onChange={event => updateIngredient(index, "amount", event.target.value)}
+                  onBlur={event => setIngredients(current => scaleIngredients(current, index, amountStartRef.current, event.target.value))}
+                />
+                <Button isSquare size="sm" variant="ghost" aria-label={`Удалить ингредиент ${index + 1}`} onClick={() => setIngredients(current => current.filter((_, currentIndex) => currentIndex !== index))}><Icon name="close" size={16} /></Button>
+              </div>
+            ))}
+          </div>
+          <Button className="recipe-fields__add" variant="text" onClick={() => setIngredients(current => [...current, { name: "", amount: "" }])}><Icon name="plus" size={16} />Добавить ингредиент</Button>
+        </fieldset>
+
+        <fieldset className="recipe-fields">
+          <legend className="urgency__legend">Приготовление</legend>
+          <div className="recipe-fields__list">
+            {steps.map((step, index) => (
+              <div className="recipe-step" key={index}>
+                <textarea className="form-textarea" rows="2" maxLength="1000" aria-label={`Этап приготовления ${index + 1}`} placeholder={`Этап ${index + 1}`} value={step.text} onChange={event => updateStep(index, event.target.value)} />
+                <Button isSquare size="sm" variant="ghost" aria-label={`Удалить этап ${index + 1}`} onClick={() => setSteps(current => current.filter((_, currentIndex) => currentIndex !== index))}><Icon name="close" size={16} /></Button>
+              </div>
+            ))}
+          </div>
+          <Button className="recipe-fields__add" variant="text" onClick={() => setSteps(current => [...current, { text: "" }])}><Icon name="plus" size={16} />Добавить этап</Button>
+        </fieldset>
+
+        <label className="form-label radio-option"><input className="radio-option__input" type="checkbox" checked={isFavorite} onChange={event => setIsFavorite(event.target.checked)} /><span className="radio-option__label">В избранное</span></label>
         {error && <p className="form-error" role="alert">{error}</p>}
       </form>
     </Modal>

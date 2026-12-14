@@ -42,21 +42,11 @@ export default function Sidebar({ className, collapsed, onToggle }) {
           <div className="sidebar__top">
             <NavLink to="/" className="sidebar-brand" onClick={handleNavClick} aria-label="Семья — на главную">
               <span className="sidebar-brand__mark"><Icon name="pulse" size={25} /></span>
-              <span className="sidebar-brand__text"><strong className="sidebar-brand__name">Семья</strong><small className="sidebar-brand__caption">общее пространство</small></span>
+              <span className="sidebar-brand__text"><strong className="sidebar-brand__name">{family?.name || "Семья"}</strong></span>
             </NavLink>
           </div>
 
           <nav className="sidebar__nav" id="sidebar-nav" aria-label="Разделы">
-            <NavLink
-              to="/"
-              end
-              onClick={handleNavClick}
-              className={({ isActive }) => cn("sidebar-link", isActive && "sidebar-link--active")}
-            >
-              <span className="sidebar-link__icon"><Icon name="pulse" size={22} /></span>
-              <span className="sidebar-link__text"><strong className="sidebar-link__label">Главная</strong></span>
-            </NavLink>
-            <span className="sidebar__section-label">Приложения</span>
             {apps.filter(app => !app.utility).map(app => (
               <NavLink
                 key={app.id}

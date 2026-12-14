@@ -303,6 +303,7 @@ test("рецепты поддерживают CRUD, поиск, фильтры �
     cooking_minutes: 120,
     servings: 4,
     tags: ["суп"],
+    dish_type: "main",
     is_favorite: true,
   };
   const created = await request(app)
@@ -311,6 +312,7 @@ test("рецепты поддерживают CRUD, поиск, фильтры �
     .send(payload);
   assert.equal(created.status, 201, JSON.stringify(created.body));
   const recipe = created.body.recipe;
+  assert.equal(recipe.dish_type, "main");
 
   const found = await request(app)
     .get(`/api/v1/families/${familyId}/recipes?search=${encodeURIComponent("[домашний]")}&only_favorite=true&limit=1`)
@@ -603,6 +605,36 @@ test("оформленные возвраты сохраняются и сним
     .get(`/api/v1/families/${familyId}/refunds`)
     .set(authorized(token));
   assert.deepEqual(empty.body.items, []);
+});
+
+test("записи сверх бюджета создаются, редактируются и удаляются", async () => {
+  const { token, familyId } = await ownerContext();
+  const created = await request(app)
+    .post(`/api/v1/families/${familyId}/overspending`)
+    .set(authorized(token))
+    .send({ category: "Развлечения", amount: 1500, target_category: "Прочее" });
+  assert.equal(created.status, 201, JSON.stringify(created.body));
+  assert.equal(created.body.entry.amount, 1500);
+
+  const updated = await request(app)
+    .patch(`/api/v1/families/${familyId}/overspending/${created.body.entry.id}`)
+    .set(authorized(token))
+    .send({ amount: 2000, target_category: "Накопления" });
+  assert.equal(updated.status, 200);
+  assert.equal(updated.body.entry.amount, 2000);
+  assert.equal(updated.body.entry.target_category, "Накопления");
+
+  const list = await request(app)
+    .get(`/api/v1/families/${familyId}/overspending`)
+    .set(authorized(token));
+  assert.equal(list.status, 200);
+  assert.equal(list.body.items.length, 1);
+
+  const removed = await request(app)
+    .delete(`/api/v1/families/${familyId}/overspending/${created.body.entry.id}`)
+    .set(authorized(token));
+  assert.equal(removed.status, 200);
+  assert.equal(removed.body.deleted, true);
 });
 
 test("расходы поддерживают CRUD, месячные суммы, бюджеты и импорт без дублей", async () => {

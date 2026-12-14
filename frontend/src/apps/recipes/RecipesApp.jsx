@@ -6,6 +6,8 @@ import ConfirmModal from "@/shared/ui/ConfirmModal.jsx";
 import { apiRequest } from "@/shared/api/client.js";
 import { useAuth } from "@/app/AuthContext.jsx";
 import RecipeModal from "./components/RecipeModal.jsx";
+import RecipeDetailsModal from "./components/RecipeDetailsModal.jsx";
+import { getDishTypeLabel } from "./recipeUtils.js";
 import "./scss/recipes.scss";
 
 export default function RecipesApp() {
@@ -17,6 +19,7 @@ export default function RecipesApp() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [editor, setEditor] = useState(null);
+  const [selectedRecipe, setSelectedRecipe] = useState(null);
   const [deleteId, setDeleteId] = useState(null);
 
   const refresh = useCallback(async () => {
@@ -53,6 +56,21 @@ export default function RecipesApp() {
     }
   };
 
+  const saveIngredients = async ingredients => {
+    if (!selectedRecipe) return;
+    setError("");
+    try {
+      const data = await apiRequest(`/families/${familyId}/recipes/${selectedRecipe.id}`, {
+        method: "PATCH",
+        body: { ...selectedRecipe, ingredients },
+      });
+      setSelectedRecipe(data.recipe);
+      await refresh();
+    } catch (requestError) {
+      setError(requestError.message);
+    }
+  };
+
   const removeRecipe = async () => {
     try {
       await apiRequest(`/families/${familyId}/recipes/${deleteId}`, { method: "DELETE" });
@@ -67,7 +85,6 @@ export default function RecipesApp() {
     <>
       <Header
         title="Рецепты"
-        description="Любимые блюда, проверенные идеи и вдохновение для ужина."
         actions={(
           <Button variant="primary" className="btn--text-md" onClick={() => setEditor({})} aria-label="Добавить рецепт" title="Добавить рецепт">
             <Icon name="plus" size={18} /> <span className="btn__label">Добавить рецепт</span>
@@ -105,24 +122,33 @@ export default function RecipesApp() {
             )}
             <div className="recipes__grid">
               {recipes.map(recipe => (
-                <button type="button" className="recipe-card" key={recipe.id} onClick={() => setEditor(recipe)}>
+                <button type="button" className="recipe-card" key={recipe.id} onClick={() => setSelectedRecipe(recipe)}>
                   <span className="recipe-card__top">
                     <h2 className="recipe-card__title">{recipe.title}</h2>
                     {recipe.is_favorite && <span className="recipe-card__favorite">Избранное</span>}
                   </span>
                   {recipe.description && <span className="recipe-card__description">{recipe.description}</span>}
                   <span className="recipe-card__meta">
-                    {recipe.cooking_minutes !== null && <span className="recipe-card__meta-item">{recipe.cooking_minutes} мин</span>}
-                    {recipe.servings !== null && <span className="recipe-card__meta-item">{recipe.servings} порций</span>}
-                    <span className="recipe-card__meta-item">{recipe.ingredients.length} ингредиентов</span>
+                    <span className="recipe-card__meta-item">{getDishTypeLabel(recipe.dish_type)}</span>
                   </span>
-                  {!!recipe.tags.length && <span className="recipe-card__tags">{recipe.tags.map(tag => `#${tag}`).join(" ")}</span>}
                 </button>
               ))}
             </div>
           </div>
         </div>
       </main>
+      {selectedRecipe && (
+        <RecipeDetailsModal
+          recipe={selectedRecipe}
+          error={error}
+          onSaveIngredients={saveIngredients}
+          onCancel={() => setSelectedRecipe(null)}
+          onEdit={() => {
+            setEditor(selectedRecipe);
+            setSelectedRecipe(null);
+          }}
+        />
+      )}
       {editor && (
         <RecipeModal
           recipe={editor.id ? editor : null}
