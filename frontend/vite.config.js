@@ -59,8 +59,8 @@ export default defineConfig({
         start_url: "/",
         scope: "/",
         display: "standalone",
-        theme_color: "#f4f0e5",
-        background_color: "#f4f0e5",
+        theme_color: "#DAF5F9",
+        background_color: "#DAF5F9",
         icons: [
           {
             src: "/pwa-192x192.png",

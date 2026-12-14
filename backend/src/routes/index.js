@@ -8,6 +8,7 @@ import expenseRoutes from "../modules/expenses/expense.routes.js";
 import noteRoutes from "../modules/notes/note.routes.js";
 import shoppingRoutes from "../modules/shopping/shopping.routes.js";
 import contentRoutes from "../modules/content/content.routes.js";
+import refundRoutes from "../modules/refunds/refund.routes.js";
 
 const router = Router();
 
@@ -25,5 +26,6 @@ router.use("/families", expenseRoutes);
 router.use("/families", noteRoutes);
 router.use("/families", shoppingRoutes);
 router.use("/families", contentRoutes);
+router.use("/families", refundRoutes);
 
 export default router;

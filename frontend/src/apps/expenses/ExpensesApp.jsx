@@ -287,11 +287,11 @@ export default function ExpensesApp() {
             <Button
               className="btn--text-md"
               onClick={() => setRefundOpen(true)}
-              aria-label="Возврат средств"
-              title="Возврат средств"
+              aria-label="Открыть возвраты"
+              title="Возвраты"
             >
               <Icon name="refresh" size={18} />
-              <span className="btn__label">Возврат</span>
+              <span className="btn__label">Возвраты</span>
             </Button>
             <Button
               className="btn--text-md"

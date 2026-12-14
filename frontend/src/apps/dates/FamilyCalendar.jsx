@@ -21,17 +21,14 @@ import "./dates.scss";
 
 export default function FamilyCalendar({ variant = "weeks" }) {
   const { familyId } = useAuth();
-  const { events, loading, error, setError, refresh } = useFamilyEvents(familyId);
-  const [visibleMonth, setVisibleMonth] = useState(() => {
-    const now = new Date();
-    return new Date(now.getFullYear(), now.getMonth(), 1);
-  });
+  const { events, loading, error, setError } = useFamilyEvents(familyId);
+  const [visibleMonth, setVisibleMonth] = useState(() => new Date());
   const [editor, setEditor] = useState(null);
   const [deleteEvent, setDeleteEvent] = useState(null);
   const isMonth = variant === "month";
 
   const days = useMemo(
-    () => isMonth ? getMonthDays(visibleMonth) : getFourWeekDays(),
+    () => isMonth ? getMonthDays(visibleMonth) : getFourWeekDays(visibleMonth),
     [isMonth, visibleMonth],
   );
 
@@ -43,7 +40,16 @@ export default function FamilyCalendar({ variant = "weeks" }) {
   };
 
   const changeMonth = offset => {
-    setVisibleMonth(current => new Date(current.getFullYear(), current.getMonth() + offset, 1));
+    setVisibleMonth(current => {
+      if (!isMonth) {
+        const target = new Date(current);
+        target.setDate(target.getDate() + offset * 28);
+        return target;
+      }
+      const target = new Date(current.getFullYear(), current.getMonth() + offset, 1);
+      const daysInTargetMonth = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+      return new Date(target.getFullYear(), target.getMonth(), isMonth ? 1 : Math.min(current.getDate(), daysInTargetMonth));
+    });
   };
 
   const saveEvent = async payload => {
@@ -81,21 +87,14 @@ export default function FamilyCalendar({ variant = "weeks" }) {
     <>
       <section className={`family-calendar family-calendar--${variant}`} aria-label="Семейный календарь" aria-busy={loading}>
         <header className="family-calendar__header">
-          <div className="family-calendar__heading">
-            <h2 className="family-calendar__title">{isMonth ? formatMonth(visibleMonth) : "Семейный календарь"}</h2>
-            {isMonth && <p className="family-calendar__caption">Выберите день для заметки</p>}
-          </div>
           <div className="family-calendar__actions">
-            {isMonth && (
-              <>
-                <Button isSquare variant="ghost" size="sm" onClick={() => changeMonth(-1)} aria-label="Предыдущий месяц"><Icon name="chevron-left" size={18} /></Button>
-                <Button variant="ghost" size="sm" onClick={() => setVisibleMonth(new Date(new Date().getFullYear(), new Date().getMonth(), 1))}>Сегодня</Button>
-                <Button isSquare variant="ghost" size="sm" onClick={() => changeMonth(1)} aria-label="Следующий месяц"><Icon name="chevron-right" size={18} /></Button>
-              </>
-            )}
-            {!isMonth && (
-              <Button isSquare variant="ghost" size="sm" onClick={refresh} disabled={loading} aria-label="Обновить календарь"><Icon name="refresh" size={18} /></Button>
-            )}
+            <Button isSquare variant="ghost" size="sm" onClick={() => changeMonth(-1)} aria-label="Предыдущие четыре недели"><Icon name="chevron-left" size={18} /></Button>
+          </div>
+          <div className="family-calendar__heading">
+            <h2 className="family-calendar__title">{formatMonth(visibleMonth)}</h2>
+          </div>
+          <div className="family-calendar__actions family-calendar__actions--next">
+            <Button isSquare variant="ghost" size="sm" onClick={() => changeMonth(1)} aria-label="Следующие четыре недели"><Icon name="chevron-right" size={18} /></Button>
           </div>
         </header>
 
@@ -107,7 +106,7 @@ export default function FamilyCalendar({ variant = "weeks" }) {
           {days.map(date => {
             const key = toDateKey(date);
             const dayEvents = getEventsForDate(events, date);
-            const outside = isMonth && date.getMonth() !== visibleMonth.getMonth();
+            const outside = date.getMonth() !== visibleMonth.getMonth() || date.getFullYear() !== visibleMonth.getFullYear();
             const label = `${formatFullDate(date)}${dayEvents.length ? `. Записей: ${dayEvents.length}` : ". Нет записей"}`;
             return (
               <button

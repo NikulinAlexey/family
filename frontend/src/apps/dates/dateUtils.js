@@ -100,8 +100,8 @@ function addDays(date, count) {
   return result;
 }
 
-export function getFourWeekDays() {
-  const start = startOfWeek(new Date());
+export function getFourWeekDays(referenceDate = new Date()) {
+  const start = startOfWeek(referenceDate);
   return Array.from({ length: 28 }, (_, index) => addDays(start, index));
 }
 

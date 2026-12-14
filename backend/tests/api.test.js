@@ -577,6 +577,34 @@ test("карточки контента создаются, перемещают
   assert.equal(empty.status, 422);
 });
 
+test("оформленные возвраты сохраняются и снимаются по дате", async () => {
+  const { token, familyId } = await ownerContext();
+  const completed = await request(app)
+    .put(`/api/v1/families/${familyId}/refunds/2026-12-10`)
+    .set(authorized(token))
+    .send({ completed: true });
+  assert.equal(completed.status, 200, JSON.stringify(completed.body));
+  assert.equal(completed.body.completed, true);
+
+  const list = await request(app)
+    .get(`/api/v1/families/${familyId}/refunds`)
+    .set(authorized(token));
+  assert.equal(list.status, 200);
+  assert.deepEqual(list.body.items, [{ date: "2026-12-10", completed: true }]);
+
+  const reopened = await request(app)
+    .put(`/api/v1/families/${familyId}/refunds/2026-12-10`)
+    .set(authorized(token))
+    .send({ completed: false });
+  assert.equal(reopened.status, 200);
+  assert.equal(reopened.body.completed, false);
+
+  const empty = await request(app)
+    .get(`/api/v1/families/${familyId}/refunds`)
+    .set(authorized(token));
+  assert.deepEqual(empty.body.items, []);
+});
+
 test("расходы поддерживают CRUD, месячные суммы, бюджеты и импорт без дублей", async () => {
   const { token, familyId } = await ownerContext();
   const created = await request(app)

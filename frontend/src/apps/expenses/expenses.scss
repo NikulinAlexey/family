@@ -483,34 +483,70 @@
   max-width: 1100px;
 }
 
-.refund-period {
+.refund-days {
   display: grid;
-  gap: var(--spacing-12);
-
-  @include sm {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  gap: var(--spacing-8);
 }
 
-.refund-summary {
+.refund-day {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  padding: var(--spacing-4) var(--spacing-12);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-card);
+}
+
+.refund-day__checkbox {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.refund-day__button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex: 1;
   gap: var(--spacing-16);
-  margin-block: var(--spacing-20);
-  padding: var(--spacing-16);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-accent-soft);
+  min-width: 0;
+  padding: var(--spacing-8) 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  text-align: left;
 }
 
-.refund-summary__period {
-  color: var(--color-text-secondary);
+.refund-day__button:hover {
+  color: var(--color-accent);
 }
 
-.refund-summary__total {
-  color: var(--color-text-heading);
-  font-size: var(--heading-font-size-mobile);
+.refund-day__date {
+  overflow-wrap: anywhere;
+}
+
+.refund-day__amount {
+  flex: 0 0 auto;
   white-space: nowrap;
+}
+
+.refund-day--completed .refund-day__date,
+.refund-day--completed .refund-day__amount {
+  color: var(--color-text-subtle);
+  text-decoration: line-through;
+}
+
+.refund-day-detail {
+  margin-top: var(--spacing-24);
+  padding-top: var(--spacing-20);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.refund-day-detail__title {
+  margin-bottom: var(--spacing-16);
+  text-transform: uppercase;
 }
 
 .refund-pocket__empty {

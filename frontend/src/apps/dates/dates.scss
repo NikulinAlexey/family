@@ -23,9 +23,9 @@
 }
 
 .family-calendar__header {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: var(--spacing-12);
   margin-bottom: var(--spacing-16);
 }
@@ -39,6 +39,7 @@
 
 .family-calendar__heading {
   min-width: 0;
+  text-align: center;
 }
 
 .family-calendar__title {
@@ -53,17 +54,15 @@
   line-height: var(--heading-line-height);
 }
 
-.family-calendar__caption {
-  margin-top: var(--spacing-4);
-  color: var(--color-text-subtle);
-  font-size: var(--caption-font-size-mobile);
-}
-
 .family-calendar__actions {
   display: flex;
   align-items: center;
   flex: 0 0 auto;
   gap: var(--spacing-4);
+}
+
+.family-calendar__actions--next {
+  justify-content: flex-end;
 }
 
 .family-calendar__error {
@@ -137,7 +136,8 @@
 }
 
 .family-calendar__day--outside {
-  opacity: .42;
+  color: var(--color-text-muted);
+  opacity: .55;
 }
 
 .family-calendar__day--today {
@@ -215,23 +215,23 @@
 }
 
 .family-calendar__event--holiday {
-  --event-color: var(--core-coral-500);
+  --event-color: #EC1864;
 }
 
 .family-calendar__event--payments {
-  --event-color: var(--core-orange-500);
+  --event-color: #CFD72A;
 }
 
 .family-calendar__event--nastya {
-  --event-color: var(--core-teal-700);
+  --event-color: #6077D4;
 }
 
 .family-calendar__event--lesha {
-  --event-color: var(--core-teal-600);
+  --event-color: #3F4F9F;
 }
 
 .family-calendar__event--children {
-  --event-color: var(--core-red-600);
+  --event-color: #9DAA22;
 }
 
 .family-calendar__event--other,
