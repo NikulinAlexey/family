@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Button from "@/shared/ui/Button.jsx";
 import Icon from "@/shared/ui/Icon.jsx";
 import ConfirmModal from "@/shared/ui/ConfirmModal.jsx";
@@ -69,6 +69,15 @@ export default function OverspendPanel() {
     }
   };
 
+  const groupedEntries = useMemo(() => {
+    const groups = new Map();
+    entries.forEach(entry => {
+      if (!groups.has(entry.category)) groups.set(entry.category, []);
+      groups.get(entry.category).push(entry);
+    });
+    return [...groups.entries()];
+  }, [entries]);
+
   return (
     <>
       <section className="overspend-panel">
@@ -79,13 +88,19 @@ export default function OverspendPanel() {
         {error && !editor && <p className="form-error" role="alert">{error}</p>}
         {loading ? <div className="loading"><span className="spinner" /><span className="loading__text">Загрузка</span></div> : (
           <div className="overspend-list">
-            {entries.map(entry => (
-              <button type="button" className="overspend-entry" key={entry.id} onClick={() => setEditor(entry)}>
-                <span className="overspend-entry__field"><small>Счёт</small><strong>{entry.category}</strong></span>
-                <span className="overspend-entry__field"><small>Сумма</small><strong>{formatMoney(entry.amount)}</strong></span>
-                <span className="overspend-entry__field"><small>Должен счёту</small><strong>{entry.target_category}</strong></span>
-                <span className="overspend-entry__edit">Изменить</span>
-              </button>
+            {groupedEntries.map(([category, categoryEntries]) => (
+              <section className="overspend-group" key={category}>
+                <h3 className="overspend-group__title">{category}</h3>
+                <div className="overspend-group__entries">
+                  {categoryEntries.map(entry => (
+                    <button type="button" className="overspend-entry" key={entry.id} onClick={() => setEditor(entry)}>
+                      <strong className="overspend-entry__amount">{formatMoney(entry.amount)}</strong>
+                      <span className="overspend-entry__target">должен счёту {entry.target_category}</span>
+                      <span className="overspend-entry__edit">Изменить</span>
+                    </button>
+                  ))}
+                </div>
+              </section>
             ))}
             {!entries.length && <p className="empty">Записей пока нет</p>}
           </div>
