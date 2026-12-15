@@ -5,6 +5,7 @@ import ConfirmModal from "@/shared/ui/ConfirmModal.jsx";
 import { apiRequest } from "@/shared/api/client.js";
 import { useAuth } from "@/app/AuthContext.jsx";
 import EventModal from "./components/EventModal.jsx";
+import DayEventsModal from "./components/DayEventsModal.jsx";
 import { notifyEventsChanged, useFamilyEvents } from "./useFamilyEvents.js";
 import {
   WEEKDAY_LABELS,
@@ -12,7 +13,6 @@ import {
   formatMonth,
   getEventTypeClass,
   getEventsForDate,
-  getFourWeekDays,
   getMonthDays,
   isToday,
   toDateKey,
@@ -24,11 +24,12 @@ export default function FamilyCalendar({ variant = "weeks" }) {
   const { events, loading, error, setError } = useFamilyEvents(familyId);
   const [visibleMonth, setVisibleMonth] = useState(() => new Date());
   const [editor, setEditor] = useState(null);
+  const [dayPanel, setDayPanel] = useState(null);
   const [deleteEvent, setDeleteEvent] = useState(null);
   const isMonth = variant === "month";
 
   const days = useMemo(
-    () => isMonth ? getMonthDays(visibleMonth) : getFourWeekDays(visibleMonth),
+    () => getMonthDays(visibleMonth),
     [isMonth, visibleMonth],
   );
 
@@ -36,20 +37,11 @@ export default function FamilyCalendar({ variant = "weeks" }) {
 
   const openDay = date => {
     setError("");
-    setEditor({ date: toDateKey(date), event: null });
+    setDayPanel(toDateKey(date));
   };
 
   const changeMonth = offset => {
-    setVisibleMonth(current => {
-      if (!isMonth) {
-        const target = new Date(current);
-        target.setDate(target.getDate() + offset * 28);
-        return target;
-      }
-      const target = new Date(current.getFullYear(), current.getMonth() + offset, 1);
-      const daysInTargetMonth = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
-      return new Date(target.getFullYear(), target.getMonth(), isMonth ? 1 : Math.min(current.getDate(), daysInTargetMonth));
-    });
+    setVisibleMonth(current => new Date(current.getFullYear(), current.getMonth() + offset, 1));
   };
 
   const saveEvent = async payload => {
@@ -80,7 +72,7 @@ export default function FamilyCalendar({ variant = "weeks" }) {
     }
   };
 
-  const selectedDate = editor ? new Date(`${editor.date}T12:00:00`) : null;
+  const selectedDate = dayPanel ? new Date(`${dayPanel}T12:00:00`) : editor ? new Date(`${editor.date}T12:00:00`) : null;
   const selectedEvents = selectedDate ? getEventsForDate(events, selectedDate) : [];
 
   return (
@@ -105,20 +97,19 @@ export default function FamilyCalendar({ variant = "weeks" }) {
         <div className="family-calendar__grid family-calendar__days">
           {days.map(date => {
             const key = toDateKey(date);
-            const dayEvents = getEventsForDate(events, date);
+            const dayEvents = [...getEventsForDate(events, date)].sort((a, b) => Number(b.event_type === "holiday") - Number(a.event_type === "holiday"));
             const outside = date.getMonth() !== visibleMonth.getMonth() || date.getFullYear() !== visibleMonth.getFullYear();
             const label = `${formatFullDate(date)}${dayEvents.length ? `. Записей: ${dayEvents.length}` : ". Нет записей"}`;
             return (
               <button
                 type="button"
-                className={`family-calendar__day${isToday(date) ? " family-calendar__day--today" : ""}${outside ? " family-calendar__day--outside" : ""}${dayEvents.length ? " family-calendar__day--has-events" : ""}`}
+                className={`family-calendar__day${isToday(date) ? " family-calendar__day--today" : ""}${outside ? " family-calendar__day--outside" : ""}${dayEvents.some(event => event.event_type === "holiday") ? " family-calendar__day--has-events" : ""}`}
                 key={key}
                 onClick={() => openDay(date)}
                 aria-label={label}
               >
                 <span className="family-calendar__day-date">
                   <span className="family-calendar__day-number">{date.getDate()}</span>
-                  {!isMonth && <span className="family-calendar__day-month">{date.toLocaleDateString("ru-RU", { month: "short" }).replace(".", "")}</span>}
                 </span>
                 {isMonth ? (
                   <span className="family-calendar__dots" aria-hidden="true">
@@ -136,16 +127,29 @@ export default function FamilyCalendar({ variant = "weeks" }) {
         </div>
       </section>
 
+      {dayPanel && selectedDate && (
+        <DayEventsModal
+          date={dayPanel}
+          events={selectedEvents}
+          onCancel={() => setDayPanel(null)}
+          onAdd={() => {
+            setEditor({ date: dayPanel, event: null });
+            setDayPanel(null);
+          }}
+          onEdit={event => {
+            setEditor({ date: dayPanel, event });
+            setDayPanel(null);
+          }}
+        />
+      )}
       {editor && (
         <EventModal
           key={editor.event?.id || editor.date}
           event={editor.event}
           date={editor.date}
-          dayEvents={selectedEvents}
           error={error}
           onSave={saveEvent}
           onCancel={() => setEditor(null)}
-          onEdit={event => setEditor(current => ({ ...current, event }))}
           onAskDelete={() => {
             setDeleteEvent(editor.event);
             setEditor(null);

@@ -113,7 +113,7 @@
   padding: var(--spacing-8);
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-sm);
-  background: var(--color-surface-page);
+  background: var(--core-white);
   color: var(--color-text-primary);
   text-align: left;
   transition: border-color .2s, background .2s;
@@ -135,6 +135,44 @@
   text-align: center;
 }
 
+.family-calendar__day--has-events {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  border-color: var(--color-accent);
+  background: var(--color-surface-accent-soft);
+
+  .family-calendar__day-date {
+    flex: 0 0 auto;
+  }
+
+  .family-calendar__day-events {
+    display: contents;
+  }
+
+  .family-calendar__event--holiday {
+    flex: 1 1 auto;
+    font-size: 14px;
+  }
+
+  .family-calendar__event:not(.family-calendar__event--holiday),
+  .family-calendar__more {
+    flex-basis: 100%;
+  }
+
+  &:hover {
+    border-color: var(--color-accent);
+    background: var(--color-surface-accent-soft);
+  }
+
+  .family-calendar__event--holiday {
+    border-left: 0;
+    background: var(--color-surface-accent-soft);
+    color: var(--color-accent);
+    text-align: center;
+  }
+}
+
 .family-calendar__day--outside {
   color: var(--color-text-muted);
   opacity: .55;
@@ -151,13 +189,6 @@
   align-self: flex-start;
   gap: 2px;
   min-width: 0;
-}
-
-.family-calendar__day-month {
-  color: var(--color-text-subtle);
-  font-size: 10px;
-  font-weight: var(--font-weight-regular);
-  line-height: 1;
 }
 
 .family-calendar__day-number {
@@ -187,10 +218,6 @@
   font-size: 11px;
 }
 
-.family-calendar--month .family-calendar__day-month {
-  font-size: 8px;
-}
-
 .family-calendar__day-events {
   display: flex;
   flex-direction: column;
@@ -205,7 +232,7 @@
   overflow: hidden;
   border-left: 3px solid var(--event-color);
   border-radius: 3px;
-  background: var(--color-surface-accent-soft);
+  background: transparent;
   color: var(--color-text-primary);
   font-size: 11px;
   font-weight: var(--font-weight-semibold);
@@ -371,10 +398,6 @@
     min-width: 18px;
     height: 22px;
     font-size: 12px;
-  }
-
-  .family-calendar--weeks .family-calendar__day-month {
-    font-size: 8px;
   }
 
   .family-calendar--weeks .family-calendar__day-events {

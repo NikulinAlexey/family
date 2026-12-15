@@ -6,8 +6,6 @@ import {
   formatFullDate,
   formatRussianDateInput,
   fromRussianDate,
-  getEventRecurrenceLabel,
-  getEventTypeLabel,
   toRussianDate,
 } from "../dateUtils.js";
 
@@ -18,7 +16,7 @@ const REPEAT_OPTIONS = [
   { value: "interval", label: "Повторять через N дней" },
 ];
 
-export default function EventModal({ event, date, dayEvents, error, onSave, onCancel, onEdit, onAskDelete }) {
+export default function EventModal({ event, date, error, onSave, onCancel, onAskDelete }) {
   const [form, setForm] = useState(() => ({
     title: event?.title || "",
     event_date: toRussianDate(event?.event_date || date),
@@ -69,23 +67,7 @@ export default function EventModal({ event, date, dayEvents, error, onSave, onCa
         </>
       )}
     >
-      {!event && dayEvents.length > 0 && (
-        <section className="calendar-day-events" aria-label="Записи на этот день">
-          <h3 className="calendar-day-events__title">Записи на этот день</h3>
-          <div className="calendar-day-events__list">
-            {dayEvents.map(item => (
-              <button className="calendar-day-event" type="button" key={item.id} onClick={() => onEdit(item)}>
-                <strong className="calendar-day-event__name">{item.title}</strong>
-                <span className="calendar-day-event__meta">{getEventTypeLabel(item.event_type)} · {getEventRecurrenceLabel(item)}</span>
-                {item.notes && <span className="calendar-day-event__notes">{item.notes}</span>}
-              </button>
-            ))}
-          </div>
-          <p className="calendar-day-events__hint">Выберите запись для изменения или добавьте новую ниже.</p>
-        </section>
-      )}
       <form className="event-form" id="event-form" onSubmit={handleSubmit}>
-        {!event && dayEvents.length > 0 && <h3 className="event-form__new-title">Новая запись</h3>}
         <label className="form-label">
           Событие
           <input

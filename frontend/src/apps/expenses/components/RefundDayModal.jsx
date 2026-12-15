@@ -6,6 +6,7 @@ import { useAuth } from "@/app/AuthContext.jsx";
 import { formatExpenseDate, formatMoney } from "../expenseUtils.js";
 
 const EMPTY_ALLOCATION = { refunded_amount: "", overbudget_amount: "", completed: false };
+const EXCLUDED_ACCOUNTS = new Set(["Основное", "Накопления"]);
 
 export default function RefundDayModal({ result, date, onCancel, onCompletedChange }) {
   const { familyId } = useAuth();
@@ -13,6 +14,7 @@ export default function RefundDayModal({ result, date, onCancel, onCompletedChan
   const [loading, setLoading] = useState(true);
   const [savingAccount, setSavingAccount] = useState(null);
   const [error, setError] = useState("");
+  const pockets = result.pockets.filter(pocket => pocket.total > 0 && !EXCLUDED_ACCOUNTS.has(pocket.name));
 
   useEffect(() => {
     let active = true;
@@ -94,7 +96,7 @@ export default function RefundDayModal({ result, date, onCancel, onCompletedChan
       {error && <p className="form-error" role="alert">{error}</p>}
       {loading ? <div className="loading"><span className="spinner" /><span className="loading__text">Загрузка</span></div> : (
         <div className="salary-pockets refund-pockets">
-          {result.pockets.filter(pocket => pocket.total > 0).map(pocket => {
+          {pockets.map(pocket => {
             const allocation = { ...EMPTY_ALLOCATION, ...allocations[pocket.name] };
             return (
               <section className={allocation.completed ? "salary-pocket refund-account refund-account--completed" : "salary-pocket refund-account"} key={pocket.name}>
@@ -141,7 +143,7 @@ export default function RefundDayModal({ result, date, onCancel, onCompletedChan
                     disabled={savingAccount === pocket.name}
                     onClick={() => saveAllocation(pocket, { ...allocation, completed: true })}
                   >
-                    Возврат совершен
+                    {allocation.completed ? "Возврат завершен" : "Совершить возврат"}
                   </Button>
                 </div>
               </section>

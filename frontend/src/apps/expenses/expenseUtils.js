@@ -59,8 +59,9 @@ export function formatMoney(value) {
 }
 
 export function formatExpenseDate(value) {
-  return new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "short", year: "numeric" })
-    .format(new Date(`${value}T12:00:00`));
+  return new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric" })
+    .format(new Date(`${value}T12:00:00`))
+    .replace(/\s*г\.$/, "");
 }
 
 export function expenseTotal(expenses) {
