@@ -59,7 +59,6 @@ export default function EventModal({ event, date, error, onSave, onCancel, onAsk
       className="modal--event"
       footer={(
         <>
-          <Button onClick={onCancel}>Отмена</Button>
           {event && <Button variant="danger" onClick={onAskDelete}>Удалить</Button>}
           <Button type="submit" form="event-form" variant="primary" disabled={submitting}>
             {submitting ? "Сохранение…" : "Сохранить"}
@@ -106,17 +105,6 @@ export default function EventModal({ event, date, error, onSave, onCancel, onAsk
             </select>
           </label>
         </div>
-        <label className="form-label">
-          Подробности
-          <textarea
-            className="form-textarea"
-            rows="3"
-            maxLength="500"
-            placeholder="Адрес, время, подарок или важная деталь"
-            value={form.notes}
-            onChange={inputEvent => update("notes", inputEvent.target.value)}
-          />
-        </label>
         <fieldset className="event-repeat">
           <legend className="urgency__legend">Повторение</legend>
           <div className="event-repeat__options">

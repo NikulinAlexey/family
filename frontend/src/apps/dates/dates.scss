@@ -242,23 +242,23 @@
 }
 
 .family-calendar__event--holiday {
-  --event-color: #EC1864;
+  --event-color: #D32F2F;
 }
 
 .family-calendar__event--payments {
-  --event-color: #CFD72A;
+  --event-color: #181A1B;
 }
 
 .family-calendar__event--nastya {
-  --event-color: #6077D4;
+  --event-color: #EC1864;
 }
 
 .family-calendar__event--lesha {
-  --event-color: #3F4F9F;
+  --event-color: #6077D4;
 }
 
 .family-calendar__event--children {
-  --event-color: #9DAA22;
+  --event-color: #2E9E5B;
 }
 
 .family-calendar__event--other,
@@ -341,7 +341,7 @@
 
 .event-form {
   display: grid;
-  gap: var(--spacing-16);
+  gap: var(--spacing-8);
 }
 
 .event-form__new-title {
@@ -350,7 +350,7 @@
 
 .event-form__row {
   display: grid;
-  gap: var(--spacing-16) var(--spacing-12);
+  gap: var(--spacing-8) var(--spacing-12);
 
   @include sm {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -366,10 +366,15 @@
   }
 }
 
+.event-repeat {
+  padding: 0;
+  border: 0;
+}
+
 .event-repeat__options {
   display: grid;
-  gap: var(--spacing-12);
-  margin-top: var(--spacing-8);
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-4);
 }
 
 .event-form__interval {
@@ -384,14 +389,16 @@
 
 @media (max-width: 647px) {
   .family-calendar--weeks .family-calendar__day {
-    align-items: center;
-    min-height: 58px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: var(--spacing-4);
+    min-height: 96px;
     padding: var(--spacing-4) 2px;
   }
 
   .family-calendar--weeks .family-calendar__day-date {
-    align-self: center;
-    gap: 1px;
+    align-self: flex-start;
   }
 
   .family-calendar--weeks .family-calendar__day-number {
@@ -401,19 +408,39 @@
   }
 
   .family-calendar--weeks .family-calendar__day-events {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    gap: 2px;
   }
 
   .family-calendar--weeks .family-calendar__event {
-    width: 6px;
-    height: 6px;
-    padding: 0;
-    border: 0;
-    border-radius: var(--radius-circle);
-    background: var(--event-color);
-    font-size: 0;
+    display: block;
+    width: auto;
+    height: auto;
+    padding: 1px 2px;
+    border-left-width: 2px;
+    border-radius: 2px;
+    background: transparent;
+    font-size: 8px;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    white-space: normal;
   }
+
+  .family-calendar--weeks .family-calendar__day--has-events .family-calendar__event--holiday {
+    font-size: 9px;
+    text-align: center;
+  }
+}
+
+.modal--event .modal__head {
+  margin-bottom: var(--spacing-12);
+}
+
+.modal--event .modal__footer {
+  margin-top: var(--spacing-16);
 }

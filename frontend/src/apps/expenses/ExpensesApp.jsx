@@ -284,12 +284,11 @@ export default function ExpensesApp() {
     const rows = categoryRows.filter(row => pocket.categories.includes(row.category));
     const hasBudget = rows.some(row => row.totalRemaining !== null);
     const remaining = hasBudget ? rows.reduce((sum, row) => sum + (row.totalRemaining || 0), 0) : null;
-    return { name: pocket.name, rows, remaining };
+    const spent = rows.reduce((sum, row) => sum + row.amount, 0);
+    const budget = rows.reduce((sum, row) => sum + row.budget, 0);
+    const percent = budget > 0 ? Math.min(spent / budget * 100, 100) : 0;
+    return { name: pocket.name, rows, remaining, budget, percent, overBudget: budget > 0 && spent > budget };
   }).filter(group => group.rows.length > 0);
-  const maxCategoryAmount = Math.max(
-    ...categoryRows.map((row) => row.amount),
-    1,
-  );
 
   return (
     <>
@@ -425,22 +424,18 @@ export default function ExpensesApp() {
                   <section className="expense-panel">
                     <div className="expense-categories">
                       {categoryGroups.map(group => (
-                        <section className="expense-account" key={group.name}>
+                        <section className={group.overBudget ? "expense-account expense-account--over" : "expense-account"} key={group.name}>
                           <header className="expense-account__header">
                             <h3>{group.name}</h3>
                             <strong>{group.remaining === null ? "—" : formatMoney(group.remaining)}</strong>
                           </header>
+                          {group.budget > 0 && (
+                            <span className="expense-account__track" title={`Потрачено ${formatMoney(group.rows.reduce((sum, row) => sum + row.amount, 0))} из ${formatMoney(group.budget)}`}>
+                              <span className="expense-account__progress" style={{ "--account-progress": `${group.percent}%` }} />
+                            </span>
+                          )}
                           <div className="expense-account__rows">
                       {group.rows.map((row) => {
-                        const percent =
-                          row.budget > 0
-                            ? Math.min((row.amount / row.budget) * 100, 100)
-                            : (row.amount / maxCategoryAmount) * 100;
-                        const overBudget =
-                          row.budget > 0 && row.amount > row.budget;
-                        const marker = overBudget
-                          ? Math.min((row.budget / row.amount) * 100, 100)
-                          : 0;
                         const title =
                           row.budget > 0
                             ? `${formatMoney(row.amount)} из ${formatMoney(row.budget)}`
@@ -448,11 +443,7 @@ export default function ExpensesApp() {
                         return (
                           <button
                             type="button"
-                            className={
-                              overBudget
-                                ? "expense-category expense-category--over"
-                                : "expense-category"
-                            }
+                            className="expense-category"
                             key={row.category}
                             onClick={() => setSelectedCategory(row.category)}
                             aria-label={`Покупки категории ${row.category}`}
@@ -463,18 +454,6 @@ export default function ExpensesApp() {
                             </strong>
                             <span className={row.totalRemaining !== null && row.totalRemaining < 0 ? "expense-category__summary expense-category__remaining--negative" : "expense-category__summary"}>
                               потрачено {formatMoney(row.amount)} из {row.totalRemaining === null ? "—" : formatMoney(row.totalRemaining)}
-                            </span>
-                            <span className="expense-category__track">
-                              <span
-                                className="expense-category__progress"
-                                style={{ "--expense-progress": `${percent}%` }}
-                              />
-                              {overBudget && (
-                                <i
-                                  className="expense-category__budget-marker"
-                                  style={{ "--budget-marker": `${marker}%` }}
-                                />
-                              )}
                             </span>
                           </button>
                         );

@@ -80,7 +80,7 @@ export function formatFullDate(value, withYear = true) {
 }
 
 export function formatMonth(date) {
-  const label = new Intl.DateTimeFormat("ru-RU", { month: "long", year: "numeric" }).format(date);
+  const label = new Intl.DateTimeFormat("ru-RU", { month: "long", year: "numeric" }).format(date).replace(/\s*г\.$/, "");
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 

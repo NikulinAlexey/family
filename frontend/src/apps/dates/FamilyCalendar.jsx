@@ -117,8 +117,7 @@ export default function FamilyCalendar({ variant = "weeks" }) {
                   </span>
                 ) : (
                   <span className="family-calendar__day-events">
-                    {dayEvents.slice(0, 2).map(event => <span className={`family-calendar__event ${getEventTypeClass(event.event_type)}`} key={event.id}>{event.title}</span>)}
-                    {dayEvents.length > 2 && <span className="family-calendar__more">Ещё {dayEvents.length - 2}</span>}
+                    {dayEvents.map(event => <span className={`family-calendar__event ${getEventTypeClass(event.event_type)}`} key={event.id}>{event.title}</span>)}
                   </span>
                 )}
               </button>
