@@ -68,7 +68,14 @@ jobs:
               } else {
                 const families = await db.collection("families").find({}).limit(2).toArray();
                 if (families.length !== 1) {
-                  for (const item of families) console.log(`Семья: ${item.name}; ID: ${item._id}`);
+                  for (const item of families) {
+                    const [expenseCount, allocationCount, familyBudget] = await Promise.all([
+                      db.collection("expenses").countDocuments({ family_id: item._id }),
+                      db.collection("salaryallocations").countDocuments({ family_id: item._id }),
+                      db.collection("familybudgets").findOne({ family_id: item._id }),
+                    ]);
+                    console.log(`Семья: ${item.name}; ID: ${item._id}; расходов: ${expenseCount}; распределений: ${allocationCount}; бюджетов: ${familyBudget?.categories?.length || 0}`);
+                  }
                   throw new Error("Укажите FAMILY_ID: в базе несколько семей или семья не найдена");
                 }
                 family = families[0];
