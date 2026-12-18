@@ -67,7 +67,10 @@ jobs:
                 family = await db.collection("families").findOne({ _id: new mongoose.Types.ObjectId(process.env.FAMILY_ID) });
               } else {
                 const families = await db.collection("families").find({}).limit(2).toArray();
-                if (families.length !== 1) throw new Error("Укажите FAMILY_ID: в базе несколько семей или семья не найдена");
+                if (families.length !== 1) {
+                  for (const item of families) console.log(`Семья: ${item.name}; ID: ${item._id}`);
+                  throw new Error("Укажите FAMILY_ID: в базе несколько семей или семья не найдена");
+                }
                 family = families[0];
               }
               if (!family) throw new Error("Семья не найдена");
