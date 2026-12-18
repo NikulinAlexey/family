@@ -138,7 +138,7 @@
 }
 
 .expenses__layout {
-  margin-top: var(--spacing-20);
+  margin-top: 0;
 }
 
 .expense-panel {
@@ -169,18 +169,18 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-8);
-  margin-top: var(--spacing-12);
+  margin-top: 0;
 }
 
 .expense-categories__header,
 .expense-category {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) repeat(2, auto);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--spacing-4);
 
   @include xl {
-    grid-template-columns: minmax(140px, 200px) minmax(80px, 1fr) repeat(2, minmax(90px, auto));
+    grid-template-columns: minmax(140px, 200px) minmax(80px, 1fr) minmax(240px, auto);
     gap: var(--spacing-12);
   }
 }
@@ -929,4 +929,62 @@
       display: none;
     }
   }
+}
+
+.expense-account {
+  margin-top: var(--spacing-8);
+  padding-top: var(--spacing-8);
+  border-top: 1px solid var(--color-accent);
+}
+
+.expense-account:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.expense-account__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  margin-bottom: var(--spacing-8);
+
+  h3 {
+    color: var(--color-text-heading);
+    font-size: 18px;
+    text-transform: uppercase;
+  }
+
+  strong {
+    color: var(--color-accent);
+    white-space: nowrap;
+  }
+}
+
+.expense-account__rows {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.expense-category__summary {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  text-align: right;
+  white-space: nowrap;
+
+  @include xl {
+    grid-column: 3;
+    grid-row: 1;
+    font-size: var(--label-font-size-mobile);
+  }
+}
+
+.separate-salary-form {
+  display: grid;
+  gap: var(--spacing-16);
+}
+
+.separate-salary-result {
+  margin-top: var(--spacing-20);
 }

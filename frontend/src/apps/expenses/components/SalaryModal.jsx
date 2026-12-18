@@ -4,6 +4,7 @@ import Button from "@/shared/ui/Button.jsx";
 import Icon from "@/shared/ui/Icon.jsx";
 import { formatMoney } from "../expenseUtils.js";
 import { calculateSalary } from "../budgetUtils.js";
+import SeparateSalaryModal from "./SeparateSalaryModal.jsx";
 
 function downloadCalculation(result) {
   if (!result) return;
@@ -93,8 +94,10 @@ function downloadCalculation(result) {
   }, "image/png");
 }
 
-export default function SalaryModal({ categories, budgets, onCancel }) {
+export default function SalaryModal({ categories, budgets, error, onDistribute, onDistributeSeparate, onCancel }) {
   const [salary, setSalary] = useState("");
+  const [distributing, setDistributing] = useState(false);
+  const [separateOpen, setSeparateOpen] = useState(false);
   const result = useMemo(() => calculateSalary(salary, categories, budgets), [salary, categories, budgets]);
   const hasBudget = Object.values(budgets).some(value => Number(value) > 0);
 
@@ -106,7 +109,13 @@ export default function SalaryModal({ categories, budgets, onCancel }) {
       footer={(
         <>
           <Button onClick={onCancel}>Закрыть</Button>
-          <Button variant="primary" disabled={!result} onClick={() => downloadCalculation(result)}><Icon name="download" size={18} />Скачать PNG</Button>
+          <Button onClick={() => setSeparateOpen(true)}>Добавить отдельно</Button>
+          <Button disabled={!result || distributing} onClick={() => downloadCalculation(result)}><Icon name="download" size={18} />Скачать PNG</Button>
+          <Button variant="primary" disabled={!result || distributing} onClick={async () => {
+            setDistributing(true);
+            await onDistribute(result);
+            setDistributing(false);
+          }}>{distributing ? "Распределение…" : "Распределить зарплату"}</Button>
         </>
       )}
     >
@@ -131,6 +140,16 @@ export default function SalaryModal({ categories, budgets, onCancel }) {
           <div className="salary-transfer"><span className="salary-transfer__label">Перевести на другой банк<small className="salary-transfer__note">Кроме счетов «Основное», «Леша» и «Накопления»</small></span><strong className="salary-transfer__amount">{formatMoney(result.transferTotal)}</strong></div>
         </>
       ) : <p className="empty">Введите сумму, чтобы увидеть распределение</p>}
+      {error && <p className="form-error" role="alert">{error}</p>}
+      {separateOpen && (
+        <SeparateSalaryModal
+          categories={categories}
+          budgets={budgets}
+          error={error}
+          onDistribute={onDistributeSeparate}
+          onCancel={() => setSeparateOpen(false)}
+        />
+      )}
     </Modal>
   );
 }

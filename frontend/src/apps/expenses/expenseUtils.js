@@ -68,6 +68,14 @@ export function expenseTotal(expenses) {
   return expenses.reduce((total, expense) => total + Number(expense.amount), 0);
 }
 
+export function categoryBalanceThroughMonth(expenses, allocations, category, month) {
+  const allocated = allocations
+    .filter(item => item.category === category && item.month <= month)
+    .reduce((sum, item) => sum + Number(item.amount), 0);
+  const spent = expenseTotal(expenses.filter(expense => expense.category === category && expense.date.slice(0, 7) <= month));
+  return allocated - spent;
+}
+
 export function normalizeItem(value) {
   return value.toLocaleLowerCase("ru-RU").replace(/ё/g, "е").replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/\s+/g, " ");
 }

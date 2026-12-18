@@ -13,14 +13,14 @@ import CategoryDetailsModal from "./components/CategoryDetailsModal.jsx";
 import SalaryModal from "./components/SalaryModal.jsx";
 import RefundModal from "./components/RefundModal.jsx";
 import OverspendPanel from "./components/OverspendPanel.jsx";
+import { getSalaryPockets } from "./budgetUtils.js";
 import {
   DEFAULT_CATEGORIES,
   currentMonthKey,
+  categoryBalanceThroughMonth,
   expenseTotal,
   formatMoney,
   localDateInput,
-  monthLabel,
-  shiftMonth,
 } from "./expenseUtils.js";
 import "./expenses.scss";
 
@@ -28,10 +28,11 @@ export default function ExpensesApp() {
   const { familyId } = useAuth();
   const [expenses, setExpenses] = useState([]);
   const [budgetItems, setBudgetItems] = useState([]);
+  const [salaryAllocations, setSalaryAllocations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [selectedMonth, setSelectedMonth] = useState(currentMonthKey);
+  const selectedMonth = currentMonthKey();
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [editor, setEditor] = useState(null);
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -45,12 +46,14 @@ export default function ExpensesApp() {
 
   const refresh = useCallback(async () => {
     if (!familyId) return;
-    const [expenseData, budgetData] = await Promise.all([
+    const [expenseData, budgetData, salaryAllocationData] = await Promise.all([
       apiRequest(`/families/${familyId}/expenses?limit=5000`),
       apiRequest(`/families/${familyId}/expenses-budgets`),
+      apiRequest(`/families/${familyId}/salary-allocations`),
     ]);
     setExpenses(expenseData.items);
     setBudgetItems(budgetData.items);
+    setSalaryAllocations(salaryAllocationData.items);
   }, [familyId]);
 
   useFamilyRealtime(familyId, refresh);
@@ -59,6 +62,7 @@ export default function ExpensesApp() {
     let active = true;
     setExpenses([]);
     setBudgetItems([]);
+    setSalaryAllocations([]);
     setLoading(true);
     setError("");
     setNotice("");
@@ -174,6 +178,42 @@ export default function ExpensesApp() {
     }
   };
 
+  const distributeSalary = async result => {
+    setError("");
+    try {
+      const items = result.pockets.flatMap(pocket => pocket.categories
+        .filter(category => category.amount > 0)
+        .map(category => ({ category: category.name, amount: category.amount })));
+      await apiRequest(`/families/${familyId}/salary-allocations`, {
+        method: "POST",
+        body: { month: currentMonthKey(), items },
+      });
+      await refresh();
+      setSalaryOpen(false);
+      setNotice("Зарплата распределена");
+    } catch (requestError) {
+      setError(requestError.message);
+    }
+  };
+
+  const distributeSeparateSalary = async result => {
+    setError("");
+    try {
+      const items = result.categories.filter(category => category.amount > 0)
+        .map(category => ({ category: category.name, amount: category.amount }));
+      await apiRequest(`/families/${familyId}/salary-allocations`, {
+        method: "POST",
+        body: { month: currentMonthKey(), items },
+      });
+      await refresh();
+      setNotice(`Средства добавлены на счёт «${result.name}»`);
+      return true;
+    } catch (requestError) {
+      setError(requestError.message);
+      return false;
+    }
+  };
+
   const exportData = () => {
     setActionsOpen(false);
     const backup = {
@@ -224,15 +264,6 @@ export default function ExpensesApp() {
     }
   };
 
-  const summaryMonths = [0, -1, -2].map((offset) => {
-    const month = shiftMonth(currentMonthKey(), offset);
-    return {
-      month,
-      total: expenseTotal(
-        expenses.filter((expense) => expense.date.startsWith(month)),
-      ),
-    };
-  });
   const categoryRows = categories
     .map((category) => {
       const categoryExpenses = expenses.filter((expense) => expense.category === category);
@@ -240,12 +271,7 @@ export default function ExpensesApp() {
         categoryExpenses.filter((expense) => expense.date.startsWith(selectedMonth)),
       );
       const budget = Number(budgets[category] || 0);
-      const firstMonth = categoryExpenses.map((expense) => expense.date.slice(0, 7)).sort()[0] || selectedMonth;
-      const [selectedYear, selectedMonthNumber] = selectedMonth.split("-").map(Number);
-      const [firstYear, firstMonthNumber] = firstMonth.split("-").map(Number);
-      const monthsCount = Math.max(1, (selectedYear * 12 + selectedMonthNumber) - (firstYear * 12 + firstMonthNumber) + 1);
-      const spentThroughMonth = expenseTotal(categoryExpenses.filter((expense) => expense.date.slice(0, 7) <= selectedMonth));
-      const totalRemaining = budget > 0 ? budget * monthsCount - spentThroughMonth : null;
+      const totalRemaining = budget > 0 ? categoryBalanceThroughMonth(expenses, salaryAllocations, category, selectedMonth) : null;
       return { category, amount, budget, totalRemaining };
     })
     .sort(
@@ -254,6 +280,12 @@ export default function ExpensesApp() {
         DEFAULT_CATEGORIES.indexOf(a.category) -
           DEFAULT_CATEGORIES.indexOf(b.category),
     );
+  const categoryGroups = getSalaryPockets(categories).map(pocket => {
+    const rows = categoryRows.filter(row => pocket.categories.includes(row.category));
+    const hasBudget = rows.some(row => row.totalRemaining !== null);
+    const remaining = hasBudget ? rows.reduce((sum, row) => sum + (row.totalRemaining || 0), 0) : null;
+    return { name: pocket.name, rows, remaining };
+  }).filter(group => group.rows.length > 0);
   const maxCategoryAmount = Math.max(
     ...categoryRows.map((row) => row.amount),
     1,
@@ -389,61 +421,17 @@ export default function ExpensesApp() {
               </div>
             ) : (
               <>
-                <section
-                  className="expense-summary"
-                  aria-label="Расходы за последние месяцы"
-                >
-                  {summaryMonths.map((item) => (
-                    <button
-                      type="button"
-                      key={item.month}
-                      className={
-                        selectedMonth === item.month
-                          ? "expense-summary__card expense-summary__card--active"
-                          : "expense-summary__card"
-                      }
-                      onClick={() => setSelectedMonth(item.month)}
-                    >
-                      <span className="expense-summary__label">
-                        {monthLabel(item.month)}
-                      </span>
-                      <strong className="expense-summary__amount">
-                        {formatMoney(item.total)}
-                      </strong>
-                    </button>
-                  ))}
-                </section>
-
                 <div className="expenses__layout">
                   <section className="expense-panel">
-                    <header className="expense-panel__header">
-                      <select
-                        className="form-select expense-panel__month-select"
-                        aria-label="Месяц для структуры расходов"
-                        value={selectedMonth}
-                        onChange={(event) =>
-                          setSelectedMonth(event.target.value)
-                        }
-                      >
-                        {months.map((month) => (
-                          <option
-                            className="form-select__option"
-                            key={month}
-                            value={month}
-                          >
-                            {monthLabel(month)}
-                          </option>
-                        ))}
-                      </select>
-                    </header>
                     <div className="expense-categories">
-                      <div className="expense-categories__header" aria-hidden="true">
-                        <span>Категория</span>
-                        <span className="expense-categories__track-heading" />
-                        <span>Потрачено</span>
-                        <span>Осталось</span>
-                      </div>
-                      {categoryRows.map((row) => {
+                      {categoryGroups.map(group => (
+                        <section className="expense-account" key={group.name}>
+                          <header className="expense-account__header">
+                            <h3>{group.name}</h3>
+                            <strong>{group.remaining === null ? "—" : formatMoney(group.remaining)}</strong>
+                          </header>
+                          <div className="expense-account__rows">
+                      {group.rows.map((row) => {
                         const percent =
                           row.budget > 0
                             ? Math.min((row.amount / row.budget) * 100, 100)
@@ -473,11 +461,8 @@ export default function ExpensesApp() {
                             <strong className="expense-category__name">
                               {row.category}
                             </strong>
-                            <span className="expense-category__amount">
-                              {formatMoney(row.amount)}
-                            </span>
-                            <span className={row.totalRemaining !== null && row.totalRemaining < 0 ? "expense-category__total-remaining expense-category__remaining--negative" : "expense-category__total-remaining"}>
-                              {row.totalRemaining === null ? "—" : formatMoney(row.totalRemaining)}
+                            <span className={row.totalRemaining !== null && row.totalRemaining < 0 ? "expense-category__summary expense-category__remaining--negative" : "expense-category__summary"}>
+                              потрачено {formatMoney(row.amount)} из {row.totalRemaining === null ? "—" : formatMoney(row.totalRemaining)}
                             </span>
                             <span className="expense-category__track">
                               <span
@@ -494,6 +479,9 @@ export default function ExpensesApp() {
                           </button>
                         );
                       })}
+                          </div>
+                        </section>
+                      ))}
                     </div>
                   </section>
                 </div>
@@ -544,6 +532,9 @@ export default function ExpensesApp() {
         <SalaryModal
           categories={categories}
           budgets={budgets}
+          error={error}
+          onDistribute={distributeSalary}
+          onDistributeSeparate={distributeSeparateSalary}
           onCancel={() => setSalaryOpen(false)}
         />
       )}

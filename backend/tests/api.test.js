@@ -488,6 +488,15 @@ test("события повторяются ежемесячно и через �
   assert.equal(interval.body.event.repeat_interval_days, 10);
   assert.ok(interval.body.event.days_until >= 0 && interval.body.event.days_until < 10);
 
+  const today = new Date();
+  const exactDate = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - 10));
+  const exactOccurrence = await request(app)
+    .post(`/api/v1/families/${familyId}/events`)
+    .set(authorized(token))
+    .send({ title: "Повторение сегодня", event_date: exactDate, event_type: "other", recurrence_type: "interval", repeat_interval_days: 10 });
+  assert.equal(exactOccurrence.status, 201);
+  assert.equal(exactOccurrence.body.event.days_until, 0);
+
   const updated = await request(app)
     .patch(`/api/v1/families/${familyId}/events/${monthly.body.event.id}`)
     .set(authorized(token))
@@ -688,6 +697,29 @@ test("возврат делится на части, а превышение о�
     .set(authorized(token))
     .send({ ...payload, refunded_amount: 900, overbudget_amount: 200 });
   assert.equal(invalid.status, 422);
+});
+
+test("распределения зарплаты сохраняются по месяцу и категориям", async () => {
+  const { token, familyId } = await ownerContext();
+  const created = await request(app)
+    .post(`/api/v1/families/${familyId}/salary-allocations`)
+    .set(authorized(token))
+    .send({ month: "2026-12", items: [{ category: "Продукты питания", amount: 500 }, { category: "Одежда Леша", amount: 200 }] });
+  assert.equal(created.status, 201, JSON.stringify(created.body));
+  assert.equal(created.body.items.length, 2);
+
+  const list = await request(app)
+    .get(`/api/v1/families/${familyId}/salary-allocations`)
+    .set(authorized(token));
+  assert.equal(list.status, 200);
+  assert.ok(list.body.items.some(item => item.category === "Продукты питания" && item.amount === 500));
+  assert.ok(list.body.items.some(item => item.category === "Одежда Леша" && item.amount === 200));
+
+  const empty = await request(app)
+    .post(`/api/v1/families/${familyId}/salary-allocations`)
+    .set(authorized(token))
+    .send({ month: "2026-12", items: [] });
+  assert.equal(empty.status, 422);
 });
 
 test("расходы поддерживают CRUD, месячные суммы, бюджеты и импорт без дублей", async () => {

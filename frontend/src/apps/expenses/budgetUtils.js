@@ -105,6 +105,29 @@ export function getRefundBreakdown(expenses, categories, startDate, endDate) {
   };
 }
 
+export function calculatePocketAllocation(salaryInput, categories, budgets, pocketName) {
+  const salary = Math.max(0, Math.floor(Number(salaryInput) || 0));
+  const pocket = getSalaryPockets(categories).find(item => item.name === pocketName);
+  if (!pocket) return null;
+  const budgetTotal = pocket.categories.reduce((sum, category) => sum + Math.max(0, Number(budgets[category]) || 0), 0);
+  if (!salary || !budgetTotal) return null;
+  const exact = pocket.categories.map(category => {
+    const raw = salary * Number(budgets[category] || 0) / budgetTotal;
+    return { category, amount: Math.floor(raw), remainder: raw - Math.floor(raw) };
+  });
+  const remainder = salary - exact.reduce((sum, item) => sum + item.amount, 0);
+  [...exact].sort((a, b) => b.remainder - a.remainder).slice(0, remainder).forEach(item => { item.amount += 1; });
+  return {
+    name: pocket.name,
+    total: salary,
+    categories: exact.map(item => ({
+      name: item.category,
+      amount: item.amount,
+      share: Number(budgets[item.category] || 0) / budgetTotal * 100,
+    })),
+  };
+}
+
 export function calculateSalary(salaryInput, categories, budgets) {
   const salary = Math.max(0, Math.floor(Number(salaryInput) || 0));
   const budgetTotal = categories.reduce((sum, category) => sum + Math.max(0, Number(budgets[category]) || 0), 0);

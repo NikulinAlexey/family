@@ -10,6 +10,7 @@ import shoppingRoutes from "../modules/shopping/shopping.routes.js";
 import contentRoutes from "../modules/content/content.routes.js";
 import refundRoutes from "../modules/refunds/refund.routes.js";
 import overspendRoutes from "../modules/overspending/overspend.routes.js";
+import salaryAllocationRoutes from "../modules/salary-allocations/salary-allocation.routes.js";
 
 const router = Router();
 
@@ -29,5 +30,6 @@ router.use("/families", shoppingRoutes);
 router.use("/families", contentRoutes);
 router.use("/families", refundRoutes);
 router.use("/families", overspendRoutes);
+router.use("/families", salaryAllocationRoutes);
 
 export default router;

@@ -47,7 +47,7 @@ export function getNextOccurrence(eventDate, now = new Date(), recurrenceType = 
   if (recurrenceType === "monthly") return new Date(getNextMonthlyOccurrence(original, today));
   if (recurrenceType === "interval" && intervalDays > 0) {
     if (original >= today) return new Date(original);
-    const steps = Math.floor((today - original) / (intervalDays * DAY_MS)) + 1;
+    const steps = Math.ceil((today - original) / (intervalDays * DAY_MS));
     return new Date(original + steps * intervalDays * DAY_MS);
   }
   return new Date(getNextYearlyOccurrence(original, today));

@@ -30,6 +30,10 @@ export default function RefundDayModal({ result, date, onCancel, onCompletedChan
           };
         });
         setAllocations(byAccount);
+        onCompletedChange(date, pockets.length > 0 && pockets.every(pocket => byAccount[pocket.name]?.completed === true))
+          .catch(requestError => {
+            if (active) setError(requestError.message);
+          });
       })
       .catch(requestError => {
         if (active) setError(requestError.message);
@@ -74,7 +78,7 @@ export default function RefundDayModal({ result, date, onCancel, onCompletedChan
         },
       });
       setAllocations(current => ({ ...current, [pocket.name]: data }));
-      const allCompleted = result.pockets.filter(item => item.total > 0).every(item => (
+      const allCompleted = pockets.every(item => (
         item.name === pocket.name ? data.completed : allocations[item.name]?.completed === true
       ));
       await onCompletedChange(date, allCompleted);
@@ -141,6 +145,7 @@ export default function RefundDayModal({ result, date, onCancel, onCompletedChan
                   <Button
                     size="sm"
                     disabled={savingAccount === pocket.name}
+                    onMouseDown={event => event.preventDefault()}
                     onClick={() => saveAllocation(pocket, { ...allocation, completed: true })}
                   >
                     {allocation.completed ? "Возврат завершен" : "Совершить возврат"}
